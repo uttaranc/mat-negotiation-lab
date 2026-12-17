@@ -1,0 +1,9 @@
+[project]
+name = "mat-negotiation-lab"
+version = "0.1.0"
+description = "Reference lab for The Machine Across the Table, Part 2"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["institutional_gate"]
+testpaths = ["tests"]

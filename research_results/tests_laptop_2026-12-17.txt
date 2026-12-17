@@ -1,0 +1,16 @@
+Laptop run, December 17, 2026, 2:27 PM EST
+Machine: author's MacBook (708cf2bf3bae), run inside the Quick on-device sandbox (sandbox Python 3.12.15; the Mac's own python3 is 3.9.6)
+negotiation_gate.py SHA-256 starts 301091b48c01f5c4 (matches baseline)
+test_negotiation_gate.py SHA-256 starts ae735e232fe3c5c3 (matches baseline)
+Demo: PASS at 222,410.96; FAIL at 78,410.96; audit chain verifies
+Ran 35 tests: OK (0 failures, 0 errors)
+Run method: tests loaded via unittest inside the Quick on-device sandbox, not via pytest.
+Still pending: the author's own clean install (venv + pip install -r requirements.txt + pytest).
+2:37 PM EST: author's first Terminal attempt collected 0 tests (a pasted comment was passed to pytest as a path). Rerun pending.
+
+INDEPENDENT RUN, December 17, 2026, 2:55 PM EST
+Run by the author in Terminal on the MacBook, clean virtual environment (.venv314)
+Python 3.14.11, pytest 9.2.0, pluggy 1.7.0, cryptography 51.0.1, cffi 2.1.1
+Command: pytest (from repository root; testpaths = tests)
+Result: collected 35 items, 35 passed in 0.34s
+Status: baseline independently reproduced.
