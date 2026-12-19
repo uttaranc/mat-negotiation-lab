@@ -111,3 +111,15 @@ Tag v0.1.0-dev5-sprint4 (commit 1261f4a), Python 3.14.11, macOS 26.7.3, signed p
 
 Finding F-S4-01 (cosmetic): the E03 grid report says breakdowns are in "cells.json"; the runner writes them to results.json. Fix the report wording with the next tooling change; do not edit the tagged code.
 Open: F-E02-01 (eight-round limit not yet in the signed policy).
+
+## Sprint 5: E04 extension and E05 under the policy (December 19, 2026)
+
+Specs frozen before any run: docs/specs/E04.md (verbatim Chapter 5 box) and docs/specs/E04_extension.md v1.0 (inputs; limit +5 pts over the public baseline, from the locked text's example and the Chapter 7 catalog). Preliminary cloud run (not citable):
+- Deterministic: E04-01 run 1 reproduced exactly; E04-06, E04-07 (structural), E04-09 pass. E05-P1 to P5 pass.
+- Over the limit (findings, reported in full): E04-02 varied agent that stops at its floor, attacker 73.9% vs public 49.9% (+24.0 pts; stop detected in 56.6%). E04-05 holding messages: +79.9, +51.4, +35.2, +18.1 pts at 0, 10, 20, 40% sampling.
+- Within the limit: E04-04 fixed 2.0 s interval (+0.0 pts; variable replies +39.6 pts). E04-03 final block +0.0 pts, but see F-E04-01.
+- E04-08: varied concessions beat regular on value per attempt ($445,956 vs $404,668) with less leak (+15.6 vs +45.3 pts).
+- Lab latency (lab hardware, unpadded): p50 about 0.07 ms, p99 about 0.5 ms.
+
+Finding F-E04-01: E04-03 is uninformative as frozen. The agent margin drawn once (0.452) sits near the public prior mean (0.5), so the public guess hits 98 to 100% and no learning advantage can show (ceiling effect). Not changed to fit; a recorded amendment (several agents with margins spread across the prior) is needed for an informative run 2.
+Harness bug fixed before any citable run: E05-P3 timing put the sixth rejection 0.5 s past the 30-day window; corrected to land exactly at 30 days.
