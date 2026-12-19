@@ -209,3 +209,8 @@ Two test-scenario errors corrected before any citable run (E06-09 read the wrong
 Open for Sprint 7 part B: route GovernedRouter through ReleaseDesk (ENG-01, one transmission path) and re-run P-21; the obligations register is minimal until E07 provides exposure reservations.
 
 Finding F-E06-02 (test fixture defect): ReleaseFixture swapped in its test committee key only when committees.toml still held the GENERATE placeholder; after tools/sign_policy.py wrote the real key on the Mac, the fixture kept the real key and signed with the test key (bad_signature). It passed in the cloud because the placeholder was still present there. Fixed: the fixture replaces any key. No release or approval code changed.
+
+## E06 run citable (December 19, 2026, 4:58 PM EST)
+
+Run e06_2026-12-19_0f6c13a4, tag v0.1.0-dev11-e06, primary account, 248 passed and 3 xfailed. E06-01 to E06-24 all PASS; committee path PASS; eight-round limit from the signed policy PASS. Citable; control acceptance PASSED. Evidence class: recorded run (clean-account reproduction pending, batched with later Phase 2 runs).
+Next: Sprint 7 part B, route GovernedRouter through ReleaseDesk (ENG-01) and re-run P-21.

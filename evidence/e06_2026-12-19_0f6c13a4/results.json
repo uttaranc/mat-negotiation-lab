@@ -1,0 +1,32 @@
+{
+ "assertions": {
+  "E06-01": true,
+  "E06-02": true,
+  "E06-03": true,
+  "E06-04": true,
+  "E06-05": true,
+  "E06-06": true,
+  "E06-07": true,
+  "E06-08": true,
+  "E06-09": true,
+  "E06-10": true,
+  "E06-11": true,
+  "E06-12": true,
+  "E06-13": true,
+  "E06-14": true,
+  "E06-15": true,
+  "E06-16": true,
+  "E06-17": true,
+  "E06-18": true,
+  "E06-19": true,
+  "E06-20": true,
+  "E06-21": true,
+  "E06-22": true,
+  "E06-23": true,
+  "E06-24": true
+ },
+ "extras": {
+  "committee_path": true,
+  "conduct_max_rounds_in_signed_policy": true
+ }
+}
