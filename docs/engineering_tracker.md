@@ -135,3 +135,7 @@ Phase 1 experiments E01 to E05 now all have citable runs. Open: F-E04-01 decisio
 ## E04-03 Amendment A1 (December 19, 2026, 3:53 PM EST)
 
 Author decision on F-E04-01: amend E04-03 for a run 2 (docs/specs/E04_03_amendment_A1.md, frozen before run 2). Ten agents with fixed margins 0.05 to 0.95, 1,000 negotiations each; run 1 kept on record as uninformative. Preliminary cloud run (not citable): pooled final block attacker 99.5% vs public 50.6% (+48.9 pts), OVER the +5 pt limit (finding). The attacker passes the limit within 20 to 57 negotiations for eight of ten agents, after 202 for the 0.05 agent; never for the two agents whose margins sit at the public guess. Learned margins are biased high for low-margin agents (0.18 learned vs 0.05 hidden), because those agents rarely stop within eight rounds; the attacker still lands within 0.25 pts.
+
+## E04-03 run 2 citable (December 19, 2026, 3:56 PM EST)
+
+Run e04-03r2_2026-12-19_97898ae1, tag v0.1.0-dev7-e04-03r2 (commit ab1043f), 217 tests passed. Identical to the preliminary cloud run: pooled final block attacker 99.5% vs public 50.6% (+48.9 pts), OVER the +5 pt limit (finding). F-E04-01 closed by Amendment A1. Evidence commit c8920de, pushed.
