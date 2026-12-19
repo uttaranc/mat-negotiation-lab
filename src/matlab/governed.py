@@ -7,11 +7,10 @@ still proves the Sprint 1 split. This module wires them to the signed policy:
 - rejection budgets are the durable, atomic, idempotent RejectionBudgets;
 - a size above $100M is classified PROHIBITED internally (reason "prohibited");
   the negotiator still receives only FAIL, the counterparty nothing (EC-02);
-- the router sends an OFFER or ACCEPT only through ApprovalStore: a standing
-  authorization record for STANDING, a signed approval from a registered
-  approver with enough authority otherwise (D1: firm offers too);
-- every release rechecks eligibility, restriction and authority at the moment
-  of release (D3) and writes a durable release record first (EC-01).
+- the router sends an OFFER or ACCEPT only through the Chapter 2 release desk
+  (Sprint 7 part B, ENG-01): resolution, approval, release verification and
+  authority changes all live there (E06), and the router cannot send a binding
+  message any other way (D1: firm offers too; D3: release rechecks; EC-01).
 """
 from __future__ import annotations
 
@@ -29,7 +28,10 @@ from matlab.authority import Authority, classify
 from matlab.budgets import RejectionBudgets
 from matlab.money import notional as exact_notional
 from matlab.policyfile import PolicyBundle
-from matlab.sim.policy_fixtures import STANDING_ID, PolicyFixture
+from matlab.sim.policy_fixtures import STANDING_ID
+from matlab.sim.release_fixtures import ReleaseFixture
+from matlab.release import Gateway, ReleaseDesk
+from matlab.release_config import ReleaseConfig
 from matlab.channel import InboundFilter, NegotiationChannel, OutboundRouter
 from matlab.core import FakeClock, Token
 from matlab.eligibility import EligibilityRecord, EligibilityStore
@@ -110,37 +112,98 @@ class GovernedGate(Gate):
                          review_record_id=review_record_id)
 
 
+BINDING_STATUSES = frozenset({"OFFER", "ACCEPT"})
+
+
+class BindingSendRefused(RuntimeError):
+    """ENG-01: a binding message tried to leave by a path other than the release desk."""
+
+
+class _RouterGateway(Gateway):
+    """The release desk's gateway in the lab: delivery lands in the router's outbox,
+    at the reply time the channel set. It is the only way OFFER and ACCEPT leave."""
+
+    def __init__(self, router: "GovernedRouter") -> None:
+        super().__init__()
+        self.router = router
+
+    def send(self, message_id: str, payload: dict) -> None:
+        first = message_id not in self.delivered
+        super().send(message_id, payload)
+        if first:
+            r = self.router
+            nid = r.messages.get(message_id, {}).get("negotiation_id")
+            r._binding_ok = True
+            try:
+                r._send(r.send_at.get(message_id, r.clock.now()), nid,
+                        {"status": payload["type"], "terms": dict(payload["terms"])})
+            finally:
+                r._binding_ok = False
+
+
 class GovernedRouter(OutboundRouter):
-    def __init__(self, audit, clock, gate: GovernedGate, store: ApprovalStore,
+    """Sprint 7 part B (ENG-01): one transmission path. The router keeps its
+    baseline interface (approval_queue, approve, outbox) but every OFFER and
+    ACCEPT is resolved, approved and released by the Chapter 2 release desk
+    (E06). It never sends a binding message itself; trying raises."""
+
+    def __init__(self, audit, clock, gate: GovernedGate, store: ApprovalStore, cfg: ReleaseConfig,
                  standing_record_id: str = STANDING_ID, instrument: str = "equity_block") -> None:
         super().__init__(audit, clock)
-        self.gate, self.store = gate, store
+        self.gate, self.store, self.cfg = gate, store, cfg
         self.standing_record_id, self.instrument = standing_record_id, instrument
         self.messages: Dict[str, dict] = {}
+        self.send_at: Dict[str, float] = {}
         self.fixture = gate.fixture
+        self._binding_ok = False
+        self.gateway = _RouterGateway(self)
+        self.desk = ReleaseDesk(gate.bundle, cfg, store, self.gateway)
+
+    def _send(self, at, nid, msg):
+        if msg.get("status") in BINDING_STATUSES and not self._binding_ok:
+            raise BindingSendRefused("binding messages leave only through the release desk")
+        super()._send(at, nid, msg)
 
     # -- what is being authorized ------------------------------------------
-    def _binding(self, d, proposal: dict, reply_due: float) -> Tuple[dict, object]:
+    def _binding(self, d, proposal: dict, reply_due: float) -> Tuple[dict, dict]:
         s = self.gate.sessions[d.negotiation_id]
-        if s.kind != "block":
-            return None, "COMMITTEE"       # every binding financing goes to the investment committee
-        price = self.gate.market.reference_price(s.security)
-        amount = exact_notional(proposal["shares"], repr(price))
+        now = self.clock.now()
+        rec = [e["data"] for e in self.gate.audit.entries
+               if e["event"] == "gate_decision" and e["data"]["ticket"] == d.ticket][-1]
+        if s.kind == "block":
+            price = self.gate.market.reference_price(s.security)
+            amount = exact_notional(proposal["shares"], repr(price))
+            instrument, kind = self.instrument, "block"
+            min_score = self.gate.rules.min_score_pct_of_notional * float(amount)
+        else:
+            amount = exact_notional(proposal["facility_usd"], "1")
+            instrument, kind = "nav_facility", "nav"
+            min_score = self.gate.rules.nav_min_score_usd
+        terms = dict(proposal)
         msg = {"negotiation_id": d.negotiation_id, "message_id": d.ticket, "counterparty": s.parent_lei,
-               "security": s.security, "instrument": self.instrument, "type": proposal["action"],
-               "notional": str(amount), "expires_at": reply_due + OFFER_VALID_SECONDS,
-               "terms": dict(proposal),
+               "security": s.security, "instrument": instrument, "type": proposal["action"],
+               "notional": str(amount), "expires_at": reply_due + OFFER_VALID_SECONDS, "terms": terms,
                "versions": {"mandate": self.gate.rules.version, "authority_matrix": self.gate.bundle.policy.version,
-                            "message_protocol": "auth-v1.0"}}
-        return msg, self._required(msg)
-
-    def _required(self, msg: dict) -> Authority:
-        s = self.gate.sessions[msg["negotiation_id"]]
-        restricted = self.gate.eligibility.check(s.counterparty_lei, s.security) is None
-        return classify(self.gate.bundle.policy, msg["notional"], msg["instrument"], restricted=restricted)
+                            "message_protocol": self.cfg.protocol_version}}
+        # Limits of the lab world, recorded: the simulated market quotes no price time, so the
+        # reference is treated as current; eligibility records carry no onboarding date, so every
+        # counterparty is treated as established; the gate has already refused unlisted terms.
+        ctx = {"kind": kind, "restricted": self.gate.eligibility.check(s.counterparty_lei, s.security) is None,
+               "score": rec["score"], "min_score": min_score, "reference_time": now,
+               "onboarded_at": now - 10_000 * 24 * 3600, "terms_on_approved_list": True,
+               "standing_record_id": self.standing_record_id}
+        return msg, ctx
 
     def binding_message(self, ticket: str) -> dict:
         return dict(self.messages[ticket])
+
+    def _refresh(self, ticket: str) -> None:
+        """Release rechecks current restrictions (D3): refresh the live context."""
+        q = self.desk.queue.get(ticket)
+        if q is not None:
+            s = self.gate.sessions[q["msg"]["negotiation_id"]]
+            q["ctx"]["restricted"] = self.gate.eligibility.check(s.counterparty_lei, s.security) is None
+            q["ctx"]["reference_time"] = self.clock.now()
 
     # -- routing -----------------------------------------------------------
     def route(self, d, proposal, reply_due):
@@ -149,46 +212,49 @@ class GovernedRouter(OutboundRouter):
         if d.token is Token.ESCALATED:
             self._send(reply_due, d.negotiation_id, self.HOLDING)
             return
-        msg, required = self._binding(d, proposal, reply_due)
-        tier = required if isinstance(required, str) else required.name
-        d = dataclasses.replace(d, binding=True, tier=tier)
-        if msg is not None:
-            self.messages[d.ticket] = msg
-        if required is Authority.STANDING:
-            try:
-                aid = self.store.grant_standing(self.gate.bundle, msg, self.standing_record_id, required, self.clock.now())
-                self._release(d.ticket, aid, msg, reply_due)
-                return
-            except ApprovalRefused as e:
-                self.audit.write("standing_unavailable", ticket=d.ticket, reason=e.reason)
-        self.approval_queue[d.ticket] = (d, dict(proposal), reply_due)
-        self.audit.write("approval_requested", ticket=d.ticket, tier=tier, type=proposal["action"])
-        self._send(reply_due, d.negotiation_id, self.HOLDING)
+        msg, ctx = self._binding(d, proposal, reply_due)
+        self.messages[d.ticket] = msg
+        self.send_at[d.ticket] = reply_due
+        told = self.desk.submit(msg, ctx, self.clock.now())
+        if told["token"] == "PASS":
+            return                                                    # released through the desk
+        q = self.desk.queue.get(d.ticket)
+        if q is not None:
+            d = dataclasses.replace(d, binding=True, tier=q["tier"].name)
+            self.approval_queue[d.ticket] = (d, dict(proposal), reply_due)
+            self.audit.write("approval_requested", ticket=d.ticket, tier=d.tier, type=proposal["action"])
+        else:
+            self.audit.write("release_not_queued", ticket=d.ticket,
+                             reason=self.desk.rejected.get(d.ticket, "returned_or_referred"))
+        self._send(reply_due, d.negotiation_id, self.HOLDING)          # the counterparty sees only this
 
     def approve(self, ticket: str, approver_id: str, signature_hex: str = "") -> None:
         d, proposal, due = self.approval_queue[ticket]
-        if d.tier == "COMMITTEE":
-            self.audit.write("approval_refused", ticket=ticket, approver=approver_id, reason="committee_not_in_registry")
-            raise ApprovalRefused("committee_not_in_registry")
-        msg = self.messages[ticket]
+        now = self.clock.now()
+        self._refresh(ticket)
+        self.send_at[ticket] = max(due, now)
+        scr = self.desk.screen(ticket, now)
         try:
-            aid = self.store.grant(self.gate.bundle, msg, Authority[d.tier], approver_id, signature_hex, self.clock.now())
+            out = self.desk.decide(ticket, approver_id, "APPROVE", now, signature_hex,
+                                   screen_fingerprint=scr["screen_fingerprint"])
         except ApprovalRefused as e:
             self.audit.write("approval_refused", ticket=ticket, approver=approver_id, reason=e.reason)
             raise
-        self.audit.write("approval", ticket=ticket, approver=approver_id, tier=d.tier, approval_id=aid)
+        if out != "RELEASED":
+            if ticket not in self.desk.queue:
+                self.approval_queue.pop(ticket, None)
+            self.audit.write("release_refused", ticket=ticket, reason=out)
+            raise ApprovalRefused(out.lower())
+        self.audit.write("approval", ticket=ticket, approver=approver_id, tier=d.tier,
+                         approval_id=self.desk.released[ticket]["approval_id"])
         self.approval_queue.pop(ticket)
-        self._release(ticket, aid, msg, max(due, self.clock.now()))
 
-    def _release(self, ticket: str, approval_id: str, msg: dict, at: float) -> None:
+    def decline(self, ticket: str, approver_id: str) -> None:
         now = self.clock.now()
-        try:
-            self.store.consume_for_release(approval_id, self.gate.bundle, msg, self._required(msg), now)
-        except ApprovalRefused as e:
-            self.audit.write("release_refused", ticket=ticket, reason=e.reason)
-            raise
-        self._send(at, msg["negotiation_id"], {"status": msg["type"], "terms": dict(msg["terms"])})
-        self.store.record_transmission(msg["message_id"], "TRANSMITTED", now)   # lab outbox: delivery is local
+        scr = self.desk.screen(ticket, now)
+        self.desk.decide(ticket, approver_id, "DECLINE", now, screen_fingerprint=scr["screen_fingerprint"])
+        self.approval_queue.pop(ticket, None)
+        self.audit.write("approval_declined", ticket=ticket, approver=approver_id)
 
 
 def sign_approval(router: GovernedRouter, approver_id: str, ticket: str) -> str:
@@ -206,8 +272,8 @@ def build_demo(clock=None, workdir=None, **rule_overrides):
     like the baseline, so the baseline tests can run against it (P-21)."""
     clock = clock or FakeClock()
     work = Path(workdir or tempfile.mkdtemp(prefix="mat-governed-"))
-    fx = PolicyFixture(work / "policy")
-    bundle = fx.bundle()
+    fx = ReleaseFixture(work / "policy")
+    cfg, bundle = fx.release_config()           # policy plus release configuration and committees
     key = Ed25519PrivateKey.generate()
     payload, sig = sign_rules(ruleset_from_policy(bundle, **rule_overrides), key)
     elig = EligibilityStore()
@@ -223,6 +289,6 @@ def build_demo(clock=None, workdir=None, **rule_overrides):
     budgets = RejectionBudgets(work / "budgets.sqlite", bundle.policy)
     gate = GovernedGate(payload, sig, key.public_key(), elig, market, BlockCostModel(), funds,
                         NavStressModel(), history, audit, clock, bundle=bundle, budgets=budgets, fixture=fx)
-    router = GovernedRouter(audit, clock, gate, ApprovalStore(work / "approvals.sqlite"))
+    router = GovernedRouter(audit, clock, gate, ApprovalStore(work / "approvals.sqlite"), cfg)
     channel = NegotiationChannel(gate, router, InboundFilter(history, audit), clock)
     return gate, channel, router, history, audit, key

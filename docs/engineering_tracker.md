@@ -214,3 +214,11 @@ Finding F-E06-02 (test fixture defect): ReleaseFixture swapped in its test commi
 
 Run e06_2026-12-19_0f6c13a4, tag v0.1.0-dev11-e06, primary account, 248 passed and 3 xfailed. E06-01 to E06-24 all PASS; committee path PASS; eight-round limit from the signed policy PASS. Citable; control acceptance PASSED. Evidence class: recorded run (clean-account reproduction pending, batched with later Phase 2 runs).
 Next: Sprint 7 part B, route GovernedRouter through ReleaseDesk (ENG-01) and re-run P-21.
+
+## Sprint 7 part B: one transmission path, ENG-01 (December 19, 2026)
+
+GovernedRouter now hands every OFFER and ACCEPT to the Chapter 2 release desk (src/matlab/release.py); its own _send refuses binding statuses (BindingSendRefused). The router keeps its baseline interface (approval_queue, approve, outbox), so the P-21 suite and PB tests are unchanged. build_demo signs the release configuration and committees as well (ReleaseFixture).
+Preliminary cloud run (not citable): P-21 35 of 35 with no outcome changed (no new logged change needed); PB-01 to PB-07 7 of 7; E06 24 of 24; E04 governed checks and E05 under the policy unchanged. New tests/test_one_transmission_path.py (4).
+Recorded limits of the lab world in the router context: the simulated market quotes no price time (reference treated as current), and eligibility records carry no onboarding date (counterparties treated as established). The repricing and new-counterparty rules are exercised in E06 directly; E11 adds onboarding dates.
+Note: src/ changed after tag v0.1.0-dev10-rep, so tools/reproduce_phase1.py reproduces Phase 1 only from that tag (REP-02 working as designed).
+ENG-01 status: implemented for the governed router; closes when the batched clean-account reproduction of Phase 2 runs passes.
