@@ -5,3 +5,6 @@ __pycache__/
 *.log
 .pre_sprint1_backup_*/
 evidence/register.sqlite-journal
+.venv*/
+.DS_Store
+evidence/*.sqlite-journal
