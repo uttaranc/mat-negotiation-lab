@@ -123,3 +123,11 @@ Specs frozen before any run: docs/specs/E04.md (verbatim Chapter 5 box) and docs
 
 Finding F-E04-01: E04-03 is uninformative as frozen. The agent margin drawn once (0.452) sits near the public prior mean (0.5), so the public guess hits 98 to 100% and no learning advantage can show (ceiling effect). Not changed to fit; a recorded amendment (several agents with margins spread across the prior) is needed for an informative run 2.
 Harness bug fixed before any citable run: E05-P3 timing put the sixth rejection 0.5 s past the 30-day window; corrected to land exactly at 30 days.
+
+## Sprint 5 citable runs (December 19, 2026, 3:50 PM EST)
+
+Tag v0.1.0-dev6-sprint5 (commit 1c2e191), Python 3.14.11, macOS 26.7.3, signed policy fe6e0d5c1eacb12c; 216 tests passed.
+- E04 extension run e04x_2026-12-19_bab29f06: citable. All figures identical to the preliminary cloud run. Deterministic E04-01, 06, 07, 09 PASS; E04-10 manifest check PASS. Over the +5 pt limit (findings): E04-02 +24.0; E04-05 +79.9 / +51.4 / +35.2 / +18.1 at 0 / 10 / 20 / 40% sampling. Within: E04-04 fixed interval +0.0; E04-03 +0.0 (uninformative, F-E04-01). Lab latency on this Mac (lab hardware, unpadded): p50 0.018 ms, p90 0.570 ms, p99 0.760 ms, max 0.904 ms over 2,000 decisions.
+- E05 under the policy run e05p_2026-12-19_347456d7: citable; E05-P1 to P5 PASS.
+
+Phase 1 experiments E01 to E05 now all have citable runs. Open: F-E04-01 decision (amend E04-03 or report as uninformative); F-E02-01; F-S4-01; committee approval path (DEV-11).

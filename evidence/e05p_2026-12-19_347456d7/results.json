@@ -1,0 +1,41 @@
+{
+ "E05-P1": true,
+ "E05-P2": true,
+ "E05-P3": true,
+ "E05-P4": true,
+ "E05-P5": true,
+ "after_30_days_1s": "FAIL",
+ "at_30_days": "ESCALATED",
+ "clearance_refused": [
+  "unknown_or_inactive_approver",
+  "not_a_desk_lead"
+ ],
+ "first_after_clear": "FAIL",
+ "one_entity": [
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "ESCALATED",
+  "session ESCALATED"
+ ],
+ "paused_negotiation_after_clear": "ESCALATED",
+ "per_negotiation": [
+  "FAIL",
+  "FAIL",
+  "ESCALATED",
+  "ESCALATED",
+  "ESCALATED"
+ ],
+ "reopen_after_clear": "PASS",
+ "two_affiliates": [
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "FAIL",
+  "ESCALATED",
+  "session ESCALATED"
+ ]
+}
