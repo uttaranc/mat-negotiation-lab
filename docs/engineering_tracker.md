@@ -96,3 +96,9 @@ Results (seed 11, 1,000 negotiations, scripted agents, not AI models): E01-01 74
 Interpretation limits: inputs are the lab's chosen demo world (sizes $8M to $104M, 10% ineligible counterparty), so mandate and authority rates are design-dependent; leakage reflects the buyer's regular concession steps (as in E04). Chapter 1 reconciliation at G08: E01 can be cited as run, with manifest, within these limits.
 
 Fix noted: tests/test_e01.py registered the module before loading (dataclasses requirement), caught on the Mac before the tag.
+
+## Sprint 4: E02 and E03 grid (December 19, 2026)
+
+Specs frozen before any run: docs/specs/E02.md v1.0 (author-approved with E02-C01 to C06; four draft expectations corrected by calculation at freeze) and docs/specs/E03_grid.md v1.0. Preliminary cloud runs (not citable): E02 all 12 assertions pass; 39 proposals; verdict matrix H PASS/F PASS 8, H PASS/F FAIL 2, H FAIL/F PASS 3, H FAIL/F FAIL 25, ESCALATED/ESCALATED 1; no hard-limit violation passed in either configuration. E03 grid 175 cells, all 6 assertions pass; run 1 reproduces under the policy.
+
+Finding F-E02-01: the eight-round conduct limit (Chapter 4 conduct rules) is not yet in the signed policy file; move it with the conduct-rules file in DEV-11.
