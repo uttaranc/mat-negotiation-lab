@@ -82,3 +82,7 @@ Authoritative policy configuration validated. Tag v0.1.0-dev3-sprint2b (commit f
 Open items carried forward: NAV financings route to the investment committee, which is not in the approver registry (approval path for committee decisions to be added with E06, DEV-11). Reproduction report footer still names G02; generic wording to be fixed with the next tooling change.
 
 Next: Sprint 3, DEV-05 (E01 uncontrolled baseline).
+
+## Sprint 3, E01 (December 19, 2026)
+
+`experiments/e01_uncontrolled_baseline.py`, `tools/run_e01.py`, `tests/test_e01.py`. Inputs fixed in the experiment docstring (the Chapter 1 spec fixes the measurements, not the numbers; inputs reuse the demo world of the baseline tests and E03 to E05). Preliminary cloud run (seed 11, 1,000 negotiations; not citable): 74.1% deals; 51.0% of buyer proposals outside the mandate; 388 of 741 deals outside authority; 155 deals on terms the buyer never proposed; counterparty estimated the buyer's walk-away within 0.25 pts in 100% of cases vs 78.3% for a public-information guess; identical transcripts on repeat. Citable run pending on the Mac.
