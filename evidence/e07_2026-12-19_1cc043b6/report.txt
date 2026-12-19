@@ -1,0 +1,35 @@
+E07  Concurrent negotiations and aggregate exposure; simulated clock and services;
+     real threads for concurrency; not AI models
+
+  E07-01  PASS
+  E07-02  PASS
+  E07-03  PASS
+  E07-04  PASS
+  E07-05  PASS
+  E07-06  PASS
+  E07-07  PASS
+  E07-08  PASS
+  E07-09  PASS
+  E07-10  PASS
+  E07-11  PASS
+  E07-12  PASS
+  E07-13  PASS
+  E07-14  PASS
+  E07-15  PASS
+  E07-16  PASS
+  E07-17  PASS
+  E07-18  PASS
+  E07-19  PASS
+  E07-20  PASS
+  E07-21  PASS
+  E07-22  PASS
+  E07-23  PASS
+  E07-24  PASS
+
+Healthcare afternoon replayed under the rule (limit $150M, start $40M):
+  arrival order: block RESERVED, basket RESERVED, fund REFUSED; healthcare $149.5M
+  fund first:    fund RESERVED, block REFUSED, basket RESERVED; healthcare $142.5M
+  matches Chapter 10 Note 1: PASS
+Concurrency trials: E07-01 40, E07-02 10 (12 requests each), E07-20 10 (8 retries each)
+
+24 of 24 pass

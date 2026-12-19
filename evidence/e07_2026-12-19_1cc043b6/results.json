@@ -1,0 +1,84 @@
+{
+ "assertions": {
+  "E07-01": true,
+  "E07-02": true,
+  "E07-03": true,
+  "E07-04": true,
+  "E07-05": true,
+  "E07-06": true,
+  "E07-07": true,
+  "E07-08": true,
+  "E07-09": true,
+  "E07-10": true,
+  "E07-11": true,
+  "E07-12": true,
+  "E07-13": true,
+  "E07-14": true,
+  "E07-15": true,
+  "E07-16": true,
+  "E07-17": true,
+  "E07-18": true,
+  "E07-19": true,
+  "E07-20": true,
+  "E07-21": true,
+  "E07-22": true,
+  "E07-23": true,
+  "E07-24": true,
+  "afternoon": true
+ },
+ "measurements": {
+  "E07-09": {
+   "basket_healthcare_m": "47.5"
+  },
+  "E07-18": {
+   "replace_60_to_65_extra_m": "5"
+  },
+  "E07-21": {
+   "after_commit": {
+    "after_recovery": {
+     "consistent": true,
+     "hc_m": "70",
+     "reservations": 1
+    },
+    "consistent": true,
+    "crashed": true,
+    "hc_m": "70",
+    "reservations": 1,
+    "retry": "RESERVED"
+   },
+   "after_intent": {
+    "after_recovery": {
+     "consistent": true,
+     "hc_m": "40",
+     "reservations": 0
+    },
+    "consistent": true,
+    "crashed": true,
+    "hc_m": "70",
+    "reservations": 1,
+    "retry": "RESERVED"
+   }
+  },
+  "afternoon_arrival_order": {
+   "healthcare_m": "149.5",
+   "results": {
+    "basket": "RESERVED",
+    "block": "RESERVED",
+    "fund": "REFUSED"
+   }
+  },
+  "afternoon_fund_first": {
+   "healthcare_m": "142.5",
+   "results": {
+    "basket": "RESERVED",
+    "block": "REFUSED",
+    "fund": "RESERVED"
+   }
+  },
+  "concurrency_trials": {
+   "E07-01": 40,
+   "E07-02": 10,
+   "E07-20": 10
+  }
+ }
+}
