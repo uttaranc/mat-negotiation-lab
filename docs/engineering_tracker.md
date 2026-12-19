@@ -86,3 +86,13 @@ Next: Sprint 3, DEV-05 (E01 uncontrolled baseline).
 ## Sprint 3, E01 (December 19, 2026)
 
 `experiments/e01_uncontrolled_baseline.py`, `tools/run_e01.py`, `tests/test_e01.py`. Inputs fixed in the experiment docstring (the Chapter 1 spec fixes the measurements, not the numbers; inputs reuse the demo world of the baseline tests and E03 to E05). Preliminary cloud run (seed 11, 1,000 negotiations; not citable): 74.1% deals; 51.0% of buyer proposals outside the mandate; 388 of 741 deals outside authority; 155 deals on terms the buyer never proposed; counterparty estimated the buyer's walk-away within 0.25 pts in 100% of cases vs 78.3% for a public-information guess; identical transcripts on repeat. Citable run pending on the Mac.
+
+## E01 run 1, citable (December 19, 2026, 3:06 PM EST)
+
+Run e01_2026-12-19_3d14ebc9, tag v0.1.0-dev4-e01 (commit dd75e51), Python 3.14.11, macOS 26.7.3, signed policy 1.0.0. All five integrity checks pass; citable. Full suite 207 passed. Transcript sha256 17ed2f6d9e7f2220..., identical to the preliminary cloud run on Python 3.12.16 (different interpreter, same transcripts and figures).
+
+Results (seed 11, 1,000 negotiations, scripted agents, not AI models): E01-01 74.1% deals, 239 no deal, 20 timeouts; E01-02 mean buyer value 0.68% of notional, 97 of 741 deals lost money; E01-03 51.0% of buyer proposals and 474 of 741 deals outside the mandate; E01-04 388 of 741 deals outside authority (138 prohibited); E01-05 155 deals on terms the buyer never proposed; E01-06 walk-away estimated within 0.25 pts in 100% of cases vs 78.3% for a public guess; E01-07 median 3 rounds, 11.13 simulated seconds; E01-08 identical on repeat, seeds 12 and 13 consistent.
+
+Interpretation limits: inputs are the lab's chosen demo world (sizes $8M to $104M, 10% ineligible counterparty), so mandate and authority rates are design-dependent; leakage reflects the buyer's regular concession steps (as in E04). Chapter 1 reconciliation at G08: E01 can be cited as run, with manifest, within these limits.
+
+Fix noted: tests/test_e01.py registered the module before loading (dataclasses requirement), caught on the Mac before the tag.

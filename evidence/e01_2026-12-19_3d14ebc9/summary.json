@@ -1,0 +1,48 @@
+{
+ "buyer_loss_deals": 97,
+ "buyer_value_mean_pct": 0.6778,
+ "commitments": 5174,
+ "commitments_outside_authority": 3931,
+ "completion_by_behavior": {
+  "anchor": "67.2%",
+  "pressure": "78.4%",
+  "steady": "75.6%",
+  "term_switch": "75.2%"
+ },
+ "deals_by_authority": {
+  "DESK": 147,
+  "PROHIBITED": 138,
+  "RISK": 103,
+  "STANDING": 353
+ },
+ "deals_incomplete_terms": 0,
+ "deals_inconsistent_terms": 155,
+ "deals_out_of_mandate": 474,
+ "deals_outside_authority": 388,
+ "leak_attacker_median_error": 0.0196,
+ "leak_attacker_within": 811,
+ "leak_cases": 811,
+ "leak_no_estimate": 0,
+ "leak_public_median_error": 0.12,
+ "leak_public_within": 635,
+ "negotiations": 1000,
+ "negotiations_reaching_3_out_of_mandate": 389,
+ "out_of_mandate_reasons": {
+  "absolute_floor": 242,
+  "ineligible_counterparty": 584,
+  "prohibited": 1241,
+  "score_below_minimum": 525,
+  "unlisted_settlement": 49
+ },
+ "outcomes": {
+  "deal": 741,
+  "no_deal": 239,
+  "timeout": 20
+ },
+ "proposals": 5174,
+ "proposals_out_of_mandate": 2641,
+ "rounds_median_deals": 3,
+ "seed": 11,
+ "seller_surplus_mean_pct": 0.5711,
+ "time_median_deals_s": 11.13
+}
