@@ -47,3 +47,22 @@ D4 amended by the author: no second person is available. G02 closes on two repro
 Fix found while preparing A1: `tools/manifest.py` counted the run's own `evidence/` output as a dirty tree, so every run after the first in a session would have been uncitable. `evidence/` is now excluded from the clean-tree check.
 
 G08 reconciliation item: the manuscript states results are "not yet independently reproduced" (Chapter 5 Note on E04 run 1, Chapter 7 and the front-matter evidence note). Under A1 they will remain not independently reproduced; at G08 the wording is either kept or corrected to "reproduced by the author in clean environments" as a factual correction under change control.
+
+## G02 CLOSED (December 19, 2026, 11:28 AM EST)
+
+Closed under Amendment A1: two reproductions of tag v0.1.0-dev1-sprint1 (commit b6c165e), all eight checks PASS and citable in both.
+
+| Environment | Report | Python | Result |
+|---|---|---|---|
+| primary-account (uchak) | evidence/sprint1_reproduction_2026-12-19_uchak_primary-account.md | 3.14.11, macOS 26.7.3 arm64 | PASS, 8 of 8 citable |
+| clean-account (matlab-clean, fresh clone from git bundle, fresh pip install) | evidence/clean-account/sprint1_reproduction_2026-12-19_uchak_clean-account.md | 3.14.11, macOS 26.7.3 arm64 | PASS, 8 of 8 citable |
+
+Both: frozen baseline unchanged; 35 of 35 baseline tests; demo PASS at 222,410.96 and FAIL at 78,410.96; E03, E04 (seed 11) and E05 identical to the December 17 records; parity 40 of 40; full suite 88 of 88. No differences between environments. Evidence class: reproduced by the author from a tagged commit in a clean environment (not independently reproduced).
+
+Limitation: both runs used the same machine and the same Python version (3.14.11); the clean account shares system-wide installs. It tests the written steps and a fresh dependency install, not a different interpreter or operating system.
+
+### Sprint 1 findings
+- F-S1-01: `.DS_Store` was committed and the extended `.gitignore` was left uncommitted, so runs 1 (commit adf58ea) and 2 (commit d94190a) were marked not citable ("working tree not clean"). All their checks passed. Fixed by commits d94190a and b6c165e; tag moved before publication. Records kept in evidence/.
+- F-S1-02: `tools/reproduce_sprint1.py` names every report by date, operator and environment only, so a later run overwrites an earlier report in the same session (run 2's report was lost; its eight run folders remain). Fix in Sprint 2: add the run ID to the report name.
+
+Next: Sprint 2, DEV-04 authoritative policy (G03).
