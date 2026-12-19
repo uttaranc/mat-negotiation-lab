@@ -82,7 +82,12 @@ def newest(prefix: str, before: set):
 def verify_environment(kind: str, primary_user: str) -> dict:
     """REP-04: check the actual account and environment against the agreed
     clean-environment requirements (docs/clean_account_reproduction.md)."""
-    user, home = getpass.getuser(), Path.home().resolve()
+    # F-P1-01: read the account from the operating system, not from USER/LOGNAME/HOME,
+    # which can survive `su` and made the first clean-account report say NOT VERIFIED.
+    import pwd
+    acct = pwd.getpwuid(os.geteuid())
+    user, home = acct.pw_name, Path(acct.pw_dir).resolve()
+    env_user = getpass.getuser()
     checks = {"os_user_is_" + ("the primary user" if kind == "primary-account" else "not the primary user"):
               (user == primary_user) if kind == "primary-account" else (user != primary_user)}
     if kind != "primary-account":
@@ -99,7 +104,8 @@ def verify_environment(kind: str, primary_user: str) -> dict:
             "no_policy_signing_keys_in_this_account": not (home / ".mat-lab-keys").exists(),
             "working_tree_clean": porcelain == "",
         })
-    return {"os_user": user, "home": str(home), "checks": checks, "verified": all(checks.values())}
+    checks["home_directory_owned_by_this_account"] = home.stat().st_uid == os.geteuid()
+    return {"os_user": user, "home": str(home), "env_user": env_user, "checks": checks, "verified": all(checks.values())}
 
 
 def main() -> int:
@@ -149,7 +155,8 @@ def main() -> int:
              f"Operator: {a.operator}  ", f"Commit: {head}  ", f"Tags: {git('tag', '--points-at', 'HEAD') or 'none'}  ",
              f"Python: {sys.version.split()[0]}", "",
              f"## Environment verification (REP-04): {'VERIFIED' if env_check['verified'] else 'NOT VERIFIED'}",
-             f"OS user {env_check['os_user']}, home {env_check['home']}", ""]
+             f"OS account {env_check['os_user']} (effective uid), home {env_check['home']}; "
+             f"environment variables said {env_check['env_user']}", ""]
     lines += [f"- {k}: {'yes' if v else 'NO'}" for k, v in env_check["checks"].items()]
     lines += ["", "## Runs", "",
               "| Experiment | Primary run | This run | Runner exit | Same implementation | Same result | Citable | Control acceptance | Result |",

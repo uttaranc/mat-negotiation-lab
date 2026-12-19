@@ -180,3 +180,9 @@ Approved; PC-02 deferred until the clean-account reproduction. Reproduction tool
 - E15 entries F01 to F03 are strict expected-fail tests (tests/test_e15_known_failures.py). pytest reports them as xfailed, never passed; if one starts passing, the suite fails until the entry is closed deliberately. They are unresolved control failures, not working controls.
 
 Note: tag v0.1.0-dev8-rep (commit 383bf93) was made before these fixes reached the Mac and does not contain them; it is superseded by v0.1.0-dev9-rep. Tags already pushed are never moved.
+
+## Phase 1 clean-account reproduction, attempt 1 (December 19, 2026, 4:23 PM EST)
+
+Tag v0.1.0-dev9-rep (commit 4efdca6), account matlab-clean. All six experiments reproduced: same implementation, same result fingerprint, citable (e01_5a1e676a, e02_36b6b036, e03g_b3e66a50, e04x_c1850cba, e05p_e93cb75a, e04-03r2_1fbf3395). Control acceptance carried through: E04 extension FAILED (E04-02; E04-05 at 0/10/20/40%), E04-03 run 2 FAILED, others PASSED. Overall FAIL on one environment check only.
+
+Finding F-P1-01 (tooling defect): REP-04 read the user from USER/LOGNAME (getpass.getuser), which still said "uchak" after `su - matlab-clean`; home was /Users/matlab-clean and the clone was written there. Fixed: account and home now read from the operating system (effective uid, pwd), plus a check that the home directory is owned by the running account. No experiment code changed. The attempt 1 report is kept as evidence; attempt 2 runs from a new tag.
