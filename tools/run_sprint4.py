@@ -46,16 +46,21 @@ def _go(exp, question, rel, spec, operator, policy, work, seeds=()):
                     inputs=[rel, spec, "src/matlab/governed.py", "src/matlab/gate.py", "policy/mat_policy_v1.toml"])
     real, socket.socket = socket.socket, _NoNetwork
     try:
-        text, results, assertions, digest = work()
+        text, results, checks, digest = work()
     finally:
         socket.socket = real
+    # REP-03: integrity checks decide citability; experiment assertions are control results.
+    assertions = {k: v for k, v in checks.items() if k.startswith("integrity_")}
+    controls = {k: v for k, v in checks.items() if not k.startswith("integrity_")}
     (run.dir / "report.txt").write_text(text, encoding="utf-8")
     (run.dir / "results.json").write_text(json.dumps(results, indent=1, sort_keys=True, default=str) + "\n",
                                           encoding="utf-8")
     m = run.finish(outputs={"report": run.dir / "report.txt", "results": run.dir / "results.json"},
-                   assertions=assertions, measurements={"results_sha256": digest})
+                   assertions=assertions, controls=controls, measurements={"results_sha256": digest})
     print(text, end="")
-    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")") + "\n")
+    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")")
+          + f"; control acceptance {m['control_acceptance']}"
+          + (" (unresolved: " + ", ".join(m["unresolved_control_failures"]) + ")" if m["unresolved_control_failures"] else "") + "\n")
     return all(assertions.values())
 
 

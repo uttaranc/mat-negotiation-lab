@@ -40,7 +40,7 @@ def test_run_outside_a_clean_tagged_commit_is_not_citable(tmp_path):
 def test_failed_assertion_and_missing_policy_are_recorded(tmp_path):
     m = _start(tmp_path, run_class="experiment").finish(assertions={"ok": False})
     reasons = " ".join(m["not_citable_because"])
-    assert "an assertion failed" in reasons and "signed policy" in reasons
+    assert "an integrity assertion failed" in reasons and "signed policy" in reasons
 
 
 def test_register_row_tracks_the_run(tmp_path):
@@ -50,3 +50,17 @@ def test_register_row_tracks_the_run(tmp_path):
     rows = con.execute("SELECT run_id, status, citable FROM runs").fetchall()
     con.close()
     assert rows == [(run.manifest["identity"]["run_id"], "complete", 0)]
+
+
+def test_a_failed_control_is_recorded_but_never_makes_the_run_uncitable(tmp_path):
+    """REP-03: evidence that a control fails is still evidence."""
+    m = _start(tmp_path).finish(assertions={"integrity_ok": True},
+                                controls={"leak_within_limit": False, "budget_holds": True})
+    assert m["control_acceptance"] == "FAILED"
+    assert m["unresolved_control_failures"] == ["leak_within_limit"]
+    assert not any("control" in r for r in m["not_citable_because"])
+
+
+def test_all_controls_passing_is_recorded_as_passed(tmp_path):
+    m = _start(tmp_path).finish(assertions={"integrity_ok": True}, controls={"a": True})
+    assert m["control_acceptance"] == "PASSED" and m["unresolved_control_failures"] == []

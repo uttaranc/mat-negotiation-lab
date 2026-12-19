@@ -2,10 +2,20 @@
 
 Every run writes evidence/<experiment>_<YYYY-MM-DD>_<run id>/manifest.json
 before it starts and completes it when it ends, and has one row in
-evidence/register.sqlite. A run is citable only if its manifest is complete,
-the working tree was clean, the commit is tagged, every assertion passed and
-the policy requirement for its class is met (Engineering Development Plan
-v1.0.2, Section 11).
+evidence/register.sqlite.
+
+Two kinds of result are kept apart (REP-03):
+  assertions  evidence-integrity checks (isolation, determinism, matching a
+              record, terminating). Any failure makes the run NOT citable.
+  controls    control-acceptance results (does a control meet its limit?).
+              They never affect citability: a properly executed run that shows
+              a control failing is citable evidence that it fails. Failures
+              are listed under unresolved_control_failures and the run's
+              control_acceptance is FAILED; they are never counted as passes.
+A run is citable only if its manifest is complete, the working tree was clean,
+the commit is tagged, every integrity assertion passed and the policy
+requirement for its class is met (Engineering Development Plan v1.0.2,
+Section 11).
 
 Usage:
     run = Run.start("E03", question="...", chapter="4", operator="uchak",
@@ -20,6 +30,7 @@ import datetime as _dt
 import getpass
 import hashlib
 import json
+import os
 import platform
 import socket
 import sqlite3
@@ -73,6 +84,9 @@ def environment() -> Dict[str, object]:
         "os": platform.platform(),
         "machine": platform.machine(),
         "host": socket.gethostname(),
+        "os_user": getpass.getuser(),
+        # Claimed environment only (REP-04): tools/reproduce_phase1.py verifies it separately.
+        "mat_environment_claimed": os.environ.get("MAT_ENVIRONMENT", "unspecified"),
         "dependencies": deps,
         "dependencies_sha256": hashlib.sha256("\n".join(deps).encode()).hexdigest(),
     }
@@ -114,7 +128,8 @@ class Run:
             "inputs": {"parameters": parameters or {}, "seeds": seeds or [],
                        "files": {p: sha256_file(repo / p) for p in inputs}},
             "timing": {"started_utc": _now(), "ended_utc": None},
-            "outputs": {}, "assertions": {}, "measurements": {},
+            "outputs": {}, "assertions": {}, "controls": {}, "control_acceptance": "not_applicable",
+            "unresolved_control_failures": [], "measurements": {},
             "status": "running", "citable": False, "not_citable_because": ["run not finished"],
         }
         run = cls(run_dir / "manifest.json", manifest, evidence_root / "register.sqlite")
@@ -123,13 +138,18 @@ class Run:
         return run
 
     def finish(self, outputs: Optional[Dict[str, str]] = None, assertions: Optional[Dict[str, bool]] = None,
-               measurements: Optional[dict] = None, status: str = "complete", note: str = "") -> dict:
+               measurements: Optional[dict] = None, status: str = "complete", note: str = "",
+               controls: Optional[Dict[str, bool]] = None) -> dict:
         if status not in ("complete", "incomplete", "aborted"):
             raise ValueError("status must be complete, incomplete or aborted")
         m = self.manifest
         m["outputs"] = {k: {"file": str(Path(v).relative_to(self.dir)) if Path(v).is_relative_to(self.dir) else str(v),
                             "sha256": sha256_file(Path(v))} for k, v in (outputs or {}).items()}
         m["assertions"] = dict(assertions or {})
+        m["controls"] = dict(controls or {})
+        failed = [k for k, v in m["controls"].items() if not v]
+        m["unresolved_control_failures"] = failed
+        m["control_acceptance"] = ("not_applicable" if not m["controls"] else "FAILED" if failed else "PASSED")
         m["measurements"] = measurements or {}
         m["timing"]["ended_utc"] = _now()
         m["status"] = status
@@ -144,7 +164,7 @@ class Run:
         if not m["code"]["tags"]:
             reasons.append("commit not tagged")
         if not all(m["assertions"].values()):
-            reasons.append("an assertion failed")
+            reasons.append("an integrity assertion failed")
         if m["identity"]["run_class"] == "experiment" and m["policy"].get("kind") != "signed_policy_file":
             reasons.append("no signed policy file (required for experiment runs from DEV-04)")
         m["citable"] = not reasons
@@ -166,7 +186,13 @@ class Run:
                     started_utc TEXT, ended_utc TEXT, status TEXT, commit_sha TEXT, tags TEXT,
                     dirty INTEGER, policy_kind TEXT, citable INTEGER, not_citable_because TEXT,
                     manifest_path TEXT, manifest_sha256 TEXT, superseded_by TEXT)""")
-                con.execute("""INSERT INTO runs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)
+                try:
+                    con.execute("ALTER TABLE runs ADD COLUMN control_acceptance TEXT")
+                except sqlite3.OperationalError:
+                    pass
+                con.execute("""INSERT INTO runs (run_id, experiment, run_class, operator, started_utc, ended_utc, status,
+                    commit_sha, tags, dirty, policy_kind, citable, not_citable_because, manifest_path,
+                    manifest_sha256) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                     ON CONFLICT(run_id) DO UPDATE SET ended_utc=excluded.ended_utc, status=excluded.status,
                     citable=excluded.citable, not_citable_because=excluded.not_citable_because,
                     manifest_sha256=excluded.manifest_sha256""",
@@ -176,6 +202,8 @@ class Run:
                      None if m["code"]["dirty"] is None else int(m["code"]["dirty"]),
                      m["policy"].get("kind"), int(m["citable"]), "; ".join(m["not_citable_because"]),
                      str(self.path), sha256_file(self.path)))
+                con.execute("UPDATE runs SET control_acceptance=? WHERE run_id=?",
+                            (m.get("control_acceptance", "not_applicable"), m["identity"]["run_id"]))
         finally:
             con.close()
 

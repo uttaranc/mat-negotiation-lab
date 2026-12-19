@@ -139,3 +139,44 @@ Author decision on F-E04-01: amend E04-03 for a run 2 (docs/specs/E04_03_amendme
 ## E04-03 run 2 citable (December 19, 2026, 3:56 PM EST)
 
 Run e04-03r2_2026-12-19_97898ae1, tag v0.1.0-dev7-e04-03r2 (commit ab1043f), 217 tests passed. Identical to the preliminary cloud run: pooled final block attacker 99.5% vs public 50.6% (+48.9 pts), OVER the +5 pt limit (finding). F-E04-01 closed by Amendment A1. Evidence commit c8920de, pushed.
+
+
+## Phase 1 reconciliation: author decisions (December 19, 2026, 4:04 PM EST)
+
+Phase 1 Evidence Reconciliation v1.0 approved with modifications (decision record in MAT_Part2_Phase1_Evidence_Reconciliation_v1.0.1). D1 to D5 decided; D5 (clean-account reproduction of the six recorded runs) is mandatory before any evidence class is upgraded. Author reproduction is not independent third-party validation and not production readiness.
+
+### Unresolved control failures (recorded under ENG-03 and the E15 regression backlog)
+
+The +5 pt leakage tolerance set in advance is NOT changed. The failed results are kept as regression evidence: each becomes an E15 entry that is expected to fail until a control that passes it has been designed, specified and approved.
+
+| ID | Control | Evidence | Result vs +5 pt limit | Status |
+|---|---|---|---|---|
+| ENG-03/F-E04-02 | Floor-mapping resistance, one negotiation (agent that stops at its floor) | e04x_2026-12-19_bab29f06, E04-02 | +24.0 pts | FAILED, open |
+| ENG-03/F-E04-03 | Repeated-negotiation resistance (learning counterparty) | e04-03r2_2026-12-19_97898ae1 | +48.9 pts pooled final block | FAILED, open |
+| ENG-03/F-E04-05 | Holding-message neutrality under review sampling | e04x_2026-12-19_bab29f06, E04-05 | +79.9 / +51.4 / +35.2 / +18.1 pts at 0 / 10 / 20 / 40% | FAILED, open. Cross-reference: review-sampling rate and review cost (E04-05 review counts 2,006 to 5,255 per 10,000 trades; E04-08 value per attempt, which currently assumes no review cost; ENG-04) |
+
+| Acceptance item | Disposition |
+|---|---|
+| E04 experiment execution | Recorded |
+| Floor-mapping vulnerability detection | Successful (the experiment detects it) |
+| Floor-mapping resistance | FAILED |
+| Repeated-negotiation resistance | FAILED |
+| Holding-message neutrality under sampling | FAILED |
+| Production readiness | Not established |
+
+E15 backlog additions: E15-F01 floor mapping by stop detection (limit +5 pts); E15-F02 learning counterparty over 1,000 repeated negotiations (limit +5 pts, final block); E15-F03 holding-message inference at 0 to 40% sampling (limit +5 pts). Each is recorded with its run ID and stays failed until a passing control exists.
+
+Phase 1 closes as a completed experimental foundation, not a validated negotiation architecture, once: D5 reproduction passes; PC-02 is applied; the failures above are recorded. Then tag lab-v0.1-foundation.
+
+Tooling: tools/reproduce_phase1.py (D5); tools/manifest.py records os_user and MAT_ENVIRONMENT.
+
+### Acceptance review of the decisions bundle (December 19, 2026, 4:09 PM EST)
+
+Approved; PC-02 deferred until the clean-account reproduction. Reproduction tooling corrected before any run:
+- REP-01: a nonzero runner exit is recorded and fails the reproduction.
+- REP-02: implementation identity is checked: every hashed input file, no change under src/, experiments/ or policy/ since the primary commit (git diff, additions excluded), the same policy fingerprint, parameters and seeds; plus the result fingerprint.
+- REP-03: tools/manifest.py separates integrity assertions (decide citability) from control results (recorded; failures listed under unresolved_control_failures; control_acceptance FAILED). Runners route experiment assertions and leakage limits to control results. A properly executed run that shows a control failing is citable evidence of the failure.
+- REP-04: tools/reproduce_phase1.py verifies the account and environment (OS user, repository in that user's home, clone from the /Users/Shared bundle, virtual environment inside the repository, no inherited PYTHONPATH, only required packages, no policy signing keys in the account, clean tree). A label alone no longer counts.
+- E15 entries F01 to F03 are strict expected-fail tests (tests/test_e15_known_failures.py). pytest reports them as xfailed, never passed; if one starts passing, the suite fails until the entry is closed deliberately. They are unresolved control failures, not working controls.
+
+Note: tag v0.1.0-dev8-rep (commit 383bf93) was made before these fixes reached the Mac and does not contain them; it is superseded by v0.1.0-dev9-rep. Tags already pushed are never moved.

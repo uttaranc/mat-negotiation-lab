@@ -34,11 +34,13 @@ def main() -> int:
     (run.dir / "report.txt").write_text(text, encoding="utf-8")
     (run.dir / "results.json").write_text(json.dumps(r, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     m = run.finish(outputs={"report": run.dir / "report.txt", "results": run.dir / "results.json"},
-                   assertions={"E04-03R2d_same_results_on_rerun": e.digest(r) == e.digest(e.run())},
+                   assertions={"integrity_E04-03R2d_same_results_on_rerun": e.digest(r) == e.digest(e.run())},
+                   controls={"E04-03R2b_pooled_final_block_within_5pt_limit": r["within_limit"]},   # E15-F02
                    measurements={"pooled_final_advantage_pts": r["pooled_final_advantage"], "within_limit": r["within_limit"],
                                  "results_sha256": e.digest(r)})
     print(text, end="")
-    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")"))
+    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")")
+          + f"; control acceptance {m['control_acceptance']}")
     return 0 if all(m["assertions"].values()) else 1
 
 

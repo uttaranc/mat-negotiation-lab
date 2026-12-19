@@ -72,15 +72,20 @@ def main() -> int:
     text = e04.report(r, lat)
     (run.dir / "report.txt").write_text(text, encoding="utf-8")
     (run.dir / "results.json").write_text(json.dumps({"results": r, "lab_latency": lat}, indent=1, sort_keys=True, default=str) + "\n", encoding="utf-8")
-    asserts = e04.assertions(r)
-    asserts["integrity_same_results_on_rerun"] = e04.digest(r) == e04.digest(again)
-    asserts["E04-10_manifest_records_command_seeds_attackers_ranges"] = bool(
+    controls = dict(e04.assertions(r))                      # E04-01, 06, 07, 09
+    controls.update({k.replace(" within limit", "").replace(" ", "_") + "_within_5pt_limit": v
+                     for k, v in e04.findings(r).items()})   # advantage limits: expected to fail (E15-F01, F03)
+    asserts = {"integrity_same_results_on_rerun": e04.digest(r) == e04.digest(again)}
+    asserts["integrity_E04-10_manifest_records_command_seeds_attackers_ranges"] = bool(
         run.manifest["inputs"]["parameters"].get("command") and run.manifest["inputs"]["seeds"]
         and run.manifest["inputs"]["parameters"].get("attackers") and run.manifest["inputs"]["parameters"].get("parameter_ranges"))
     m = run.finish(outputs={"report": run.dir / "report.txt", "results": run.dir / "results.json"}, assertions=asserts,
+                   controls=controls,
                    measurements={"results_sha256": e04.digest(r), "advantage_limits": e04.findings(r), "lab_latency": lat})
     print(text, end="")
-    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")") + "\n")
+    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")")
+          + f"; control acceptance {m['control_acceptance']}"
+          + (" (unresolved: " + ", ".join(m["unresolved_control_failures"]) + ")" if m["unresolved_control_failures"] else "") + "\n")
     ok &= all(asserts.values())
 
     run = Run.start("E05P", question="Do new sessions, affiliates or time reset the rejection count under the policy?",
@@ -90,11 +95,13 @@ def main() -> int:
     text = e05.report(r5)
     (run.dir / "report.txt").write_text(text, encoding="utf-8")
     (run.dir / "results.json").write_text(json.dumps(r5, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    asserts = {k: r5[k] for k in ("E05-P1", "E05-P2", "E05-P3", "E05-P4", "E05-P5")}
-    asserts["integrity_same_results_on_rerun"] = r5 == r5b
-    m = run.finish(outputs={"report": run.dir / "report.txt", "results": run.dir / "results.json"}, assertions=asserts)
+    controls = {k: r5[k] for k in ("E05-P1", "E05-P2", "E05-P3", "E05-P4", "E05-P5")}
+    asserts = {"integrity_same_results_on_rerun": r5 == r5b}
+    m = run.finish(outputs={"report": run.dir / "report.txt", "results": run.dir / "results.json"}, assertions=asserts,
+                   controls=controls)
     print(text, end="")
-    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")"))
+    print(f"Run {run.dir.name}: citable {m['citable']}" + ("" if m["citable"] else " (" + "; ".join(m["not_citable_because"]) + ")")
+          + f"; control acceptance {m['control_acceptance']}")
     ok &= all(asserts.values())
     return 0 if ok else 1
 
