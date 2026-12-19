@@ -222,3 +222,12 @@ Preliminary cloud run (not citable): P-21 35 of 35 with no outcome changed (no n
 Recorded limits of the lab world in the router context: the simulated market quotes no price time (reference treated as current), and eligibility records carry no onboarding date (counterparties treated as established). The repricing and new-counterparty rules are exercised in E06 directly; E11 adds onboarding dates.
 Note: src/ changed after tag v0.1.0-dev10-rep, so tools/reproduce_phase1.py reproduces Phase 1 only from that tag (REP-02 working as designed).
 ENG-01 status: implemented for the governed router; closes when the batched clean-account reproduction of Phase 2 runs passes.
+
+## Sprint 8: E11 eligibility service and release lock (December 19, 2026)
+
+Spec frozen before code: docs/specs/E11_implementation.md v1.0. Added src/matlab/eligibility_service.py (group map, owned checks, per-regime affiliate rules, scoped consents, versioned list with a gate copy, shared release lock, refusal log with versions); release.py gains pre_release_checks, run inside the atomic release step (empty by default, so E06 is unchanged). Preliminary cloud run (not citable): E11-01 to E11-15 all pass; E11-06 measurement 2 of 2 sessions paused, 0.8 s simulated (lab propagation delay; design target 2 s), push about 0.4 ms wall clock (lab hardware). E06 24 of 24, P-21 35 of 35, PB 7 of 7 unchanged.
+
+ENG-06 (list version read inside the release step; refuse if older or unreachable) and ENG-07 (list changes and releases share one lock): implemented and exercised by E11-07, E11-11, E11-13; close at the batched clean-account reproduction.
+
+Deviation from E11_implementation.md, recorded: onboarding dates live in the governed router (router.onboarded_at) rather than on EligibilityRecord, so the Sprint 1 split of eligibility.py stays mechanical and the parity suite untouched. New router test: a counterparty onboarded 14 days ago raises an $8M STANDING trade to DESK.
+Limit: the eligibility service and the governed gate's EligibilityStore are separate in the lab; the router does not yet register the service's release check. Wiring them together belongs with E10 (two-institution harness).

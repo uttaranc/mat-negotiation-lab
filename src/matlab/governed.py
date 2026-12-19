@@ -156,6 +156,9 @@ class GovernedRouter(OutboundRouter):
         self.send_at: Dict[str, float] = {}
         self.fixture = gate.fixture
         self._binding_ok = False
+        # E11: onboarding dates by legal entity (lab clock). Kept in the governed layer so the
+        # Sprint 1 split of EligibilityRecord stays mechanical. Unknown: treated as established.
+        self.onboarded_at: Dict[str, float] = {}
         self.gateway = _RouterGateway(self)
         self.desk = ReleaseDesk(gate.bundle, cfg, store, self.gateway)
 
@@ -186,11 +189,13 @@ class GovernedRouter(OutboundRouter):
                "versions": {"mandate": self.gate.rules.version, "authority_matrix": self.gate.bundle.policy.version,
                             "message_protocol": self.cfg.protocol_version}}
         # Limits of the lab world, recorded: the simulated market quotes no price time, so the
-        # reference is treated as current; eligibility records carry no onboarding date, so every
-        # counterparty is treated as established; the gate has already refused unlisted terms.
+        # reference is treated as current; onboarding dates come from router.onboarded_at (E11),
+        # and an entity with none recorded is treated as established; the gate has already
+        # refused unlisted terms.
         ctx = {"kind": kind, "restricted": self.gate.eligibility.check(s.counterparty_lei, s.security) is None,
                "score": rec["score"], "min_score": min_score, "reference_time": now,
-               "onboarded_at": now - 10_000 * 24 * 3600, "terms_on_approved_list": True,
+               "onboarded_at": self.onboarded_at.get(s.counterparty_lei, now - 10_000 * 24 * 3600),
+               "terms_on_approved_list": True,
                "standing_record_id": self.standing_record_id}
         return msg, ctx
 

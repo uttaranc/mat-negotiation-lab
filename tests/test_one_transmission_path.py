@@ -61,3 +61,12 @@ def test_approval_after_the_deadline_is_declined_through_the_router():
         router.approve(t, "HL-LM", sig)
     assert not [o for o in router.outbox if o["message"]["status"] in ("OFFER", "ACCEPT")]
     assert router.desk.declined[t] == "timeout"
+
+
+def test_recently_onboarded_counterparty_raises_a_standing_trade_to_desk():
+    clock, _, channel, router, open_ = world()
+    router.onboarded_at["CPL-LEI"] = clock.now() - 14 * 24 * 3600          # onboarded 14 days ago (E11)
+    open_("N"); channel.propose(block_proposal("N", shares=200_000))       # $8M, inside STANDING
+    t = next(iter(router.approval_queue))
+    assert router.approval_queue[t][0].tier == "DESK"
+    assert "new_counterparty" in router.desk.queue[t]["reasons"]

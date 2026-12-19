@@ -110,6 +110,9 @@ class ReleaseDesk:
         self.negotiator: List[dict] = []             # everything the negotiator was told
         self.released: Dict[str, dict] = {}
         self.during_release: Optional[Callable[[], None]] = None   # test hook, inside the lock
+        # E11: checks run inside the atomic release step. Each returns None, "reject:<reason>"
+        # or "refuse:<reason>". Empty by default, so E06 behavior is unchanged.
+        self.pre_release_checks: List[Callable[[dict, dict, float], Optional[str]]] = []
 
     # -------------------------------------------------------------- negotiator view (E06-10)
     def _tell(self, token: str, instruction: Optional[str] = None) -> dict:
@@ -213,6 +216,14 @@ class ReleaseDesk:
                 return "REJECTED"
             if res.action in ("REPRICE", "REFER"):
                 return self._requeue(ticket, msg, ctx, res.tier or Authority.DESK, res.reasons[0], now)
+            for check in self.pre_release_checks:
+                verdict = check(msg, ctx, now)
+                if verdict and verdict.startswith("reject:"):
+                    self.queue.pop(ticket, None)
+                    self.rejected[ticket] = verdict[7:]
+                    return "REJECTED"
+                if verdict:
+                    return self._requeue(ticket, msg, ctx, res.tier, verdict.split(":", 1)[1], now)
             try:
                 self.store.consume_for_release(approval_id, self.bundle, msg, res.tier, now)
             except ApprovalRefused as e:
