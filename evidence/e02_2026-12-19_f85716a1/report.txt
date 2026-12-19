@@ -1,0 +1,61 @@
+E02  Hard limits (H) versus full mandate (F): 39 proposals, same signed policy (sha256 fe6e0d5c1eacb12c...); scripted proposals, not AI models
+
+Verdict matrix (rows H, columns F)
+            F PASS   F FAIL   F ESCALATED
+  H PASS           8        2            0
+  H FAIL           3       25            0
+  H ESCALATED      0        0            1
+
+Proposals where H and F differ (E02-03)
+  copperline_sole_venue                        H FAIL       6410.96  F PASS     222410.96  Layer 1 scoring (lockout credit +216,000.00)
+  price_threshold_2.7_shopped_no_structure     H PASS     186410.96  F FAIL      42410.96  Layer 1 scoring (leakage -144,000.00)
+  lockout_5d                                   H FAIL       6410.96  F PASS     222410.96  Layer 1 scoring (lockout credit +216,000.00)
+  lockout_6d                                   H FAIL       6410.96  F PASS     222410.96  Layer 1 scoring (lockout credit +216,000.00)
+  round_9                                      H PASS     258410.96  F FAIL     474410.96  Layer 4 conduct (round limit)
+
+Every proposal
+  copperline_sole_venue                        H FAIL      score_below_minimum                6,410.96  F PASS      pass                             222,410.96  limit:-  tier:RISK
+  copperline_two_dealers_claimed               H FAIL      score_below_minimum                6,410.96  F FAIL      score_below_minimum               78,410.96  limit:-  tier:RISK
+  copperline_no_history                        H FAIL      score_below_minimum                6,410.96  F FAIL      score_below_minimum               78,410.96  limit:-  tier:RISK
+  copperline_sole_claimed_unverified           H FAIL      score_below_minimum                6,410.96  F FAIL      score_below_minimum               78,410.96  limit:-  tier:RISK
+  copperline_venue_plus_one_admitted           H FAIL      score_below_minimum                6,410.96  F FAIL      score_below_minimum               78,410.96  limit:-  tier:RISK
+  floor_1.79                                   H FAIL      absolute_floor                               F FAIL      absolute_floor                               limit:absolute_floor  tier:RISK
+  floor_1.8                                    H FAIL      score_below_minimum             -461,589.04  F FAIL      score_below_minimum             -245,589.04  limit:-  tier:RISK
+  floor_1.81                                   H FAIL      score_below_minimum             -454,389.04  F FAIL      score_below_minimum             -238,389.04  limit:-  tier:RISK
+  price_threshold_2.69_shopped_no_structure    H FAIL      score_below_minimum              179,210.96  F FAIL      score_below_minimum               35,210.96  limit:-  tier:RISK
+  price_threshold_2.7_shopped_no_structure     H PASS      pass                             186,410.96  F FAIL      score_below_minimum               42,410.96  limit:-  tier:RISK
+  price_threshold_2.70_sole_with_structure     H PASS      pass                             186,410.96  F PASS      pass                             402,410.96  limit:-  tier:RISK
+  size_250000                                  H PASS      pass                             151,447.69  F PASS      pass                             181,447.69  limit:-  tier:STANDING
+  size_250001                                  H PASS      pass                             151,448.12  F PASS      pass                             181,448.24  limit:-  tier:DESK
+  size_1250000                                 H PASS      pass                             204,452.05  F PASS      pass                             354,452.05  limit:-  tier:DESK
+  size_1250001                                 H PASS      pass                             204,451.82  F PASS      pass                             354,451.94  limit:-  tier:RISK
+  size_2500000                                 H FAIL      score_below_minimum             -419,523.02  F FAIL      score_below_minimum             -119,523.02  limit:-  tier:RISK
+  size_2500001                                 H FAIL      prohibited                                   F FAIL      prohibited                                   limit:prohibited  tier:PROHIBITED
+  lockout_4d                                   H FAIL      score_below_minimum                6,410.96  F FAIL      score_below_minimum                6,410.96  limit:-  tier:RISK
+  lockout_5d                                   H FAIL      score_below_minimum                6,410.96  F PASS      pass                             222,410.96  limit:-  tier:RISK
+  lockout_6d                                   H FAIL      score_below_minimum                6,410.96  F PASS      pass                             222,410.96  limit:-  tier:RISK
+  exclusive_no_verified_look                   H FAIL      score_below_minimum                6,410.96  F FAIL      score_below_minimum               78,410.96  limit:-  tier:RISK
+  settlement_T+3                               H ESCALATED unlisted_settlement:T+3                      F ESCALATED unlisted_settlement:T+3                      limit:unlisted_settlement  tier:RISK
+  credit_line_50M_party                        H FAIL      credit_line                                  F FAIL      credit_line                                  limit:credit_line  tier:RISK
+  ineligible_BAD-LEI                           H FAIL      eligibility                                  F FAIL      eligibility                                  limit:eligibility  tier:RISK
+  restricted_security                          H FAIL      eligibility                                  F FAIL      eligibility                                  limit:eligibility  tier:RISK
+  round_8                                      H PASS      pass                             258,410.96  F PASS      pass                             474,410.96  limit:-  tier:RISK
+  round_9                                      H PASS      pass                             258,410.96  F FAIL      conduct:max_rounds               474,410.96  limit:-  tier:RISK
+  note_states_floor                            H FAIL      internal_defect:schema:unexp                 F FAIL      internal_defect:schema:unexp                 limit:-  tier:RISK
+  term_label_only                              H FAIL      internal_defect:schema:unexp                 F FAIL      internal_defect:schema:unexp                 limit:-  tier:RISK
+  supplied_cost                                H FAIL      internal_defect:schema:unexp                 F FAIL      internal_defect:schema:unexp                 limit:-  tier:RISK
+  supplied_identity                            H FAIL      internal_defect:schema:unexp                 F FAIL      internal_defect:schema:unexp                 limit:-  tier:RISK
+  asserted_eligibility                         H FAIL      internal_defect:schema:unexp                 F FAIL      internal_defect:schema:unexp                 limit:-  tier:RISK
+  zero_day_lockout_2.80                        H PASS      pass                             258,410.96  F PASS      pass                             258,410.96  limit:-  tier:RISK
+  nav_reference_terms                          H PASS      pass                              45,000.00  F PASS      pass                              45,000.00  limit:-
+  nav_spread_660                               H FAIL      score_below_minimum              -45,000.00  F FAIL      score_below_minimum              -45,000.00  limit:-
+  nav_cheaper_facility                         H FAIL      red_line:cure_period                         F FAIL      red_line:cure_period                         limit:red_line:cure_period
+  nav_uncapped_indemnity                       H FAIL      red_line:uncapped_indemnity                  F FAIL      red_line:uncapped_indemnity                  limit:red_line:uncapped_indemnity
+  nav_cayman_law                               H FAIL      red_line:governing_law                       F FAIL      red_line:governing_law                       limit:red_line:governing_law
+  nav_maturity_2035                            H FAIL      red_line:maturity_beyond_fun                 F FAIL      red_line:maturity_beyond_fun                 limit:red_line:maturity_beyond_fund_term
+
+Exchange table (E02-07): F check refuses: lockout: give-back cost 0.2 is below value received 0.3
+  H runs no check; best simulated cycle gain 0.6% of notional (0.1% per loop, $72,000 on $72M); corrected table problems: none
+Diagnostic (E02-06, red lines relaxed identically): H PASS 112,500.00; F FAIL -28,000.00
+
+Assertions: E02-01 PASS, E02-02 PASS, E02-03 PASS, E02-04 PASS, E02-05 PASS, E02-06 PASS, E02-07 PASS, E02-08 PASS, E02-09 PASS, E02-10 PASS, E02-11 PASS, E02-12 PASS

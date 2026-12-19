@@ -102,3 +102,12 @@ Fix noted: tests/test_e01.py registered the module before loading (dataclasses r
 Specs frozen before any run: docs/specs/E02.md v1.0 (author-approved with E02-C01 to C06; four draft expectations corrected by calculation at freeze) and docs/specs/E03_grid.md v1.0. Preliminary cloud runs (not citable): E02 all 12 assertions pass; 39 proposals; verdict matrix H PASS/F PASS 8, H PASS/F FAIL 2, H FAIL/F PASS 3, H FAIL/F FAIL 25, ESCALATED/ESCALATED 1; no hard-limit violation passed in either configuration. E03 grid 175 cells, all 6 assertions pass; run 1 reproduces under the policy.
 
 Finding F-E02-01: the eight-round conduct limit (Chapter 4 conduct rules) is not yet in the signed policy file; move it with the conduct-rules file in DEV-11.
+
+## Sprint 4 citable runs (December 19, 2026, 3:41 PM EST)
+
+Tag v0.1.0-dev5-sprint4 (commit 1261f4a), Python 3.14.11, macOS 26.7.3, signed policy fe6e0d5c1eacb12c.
+- E02 run e02_2026-12-19_f85716a1: citable; all 12 assertions PASS; 100 shuffled repeats stable. Matrix (H rows, F columns): PASS/PASS 8, PASS/FAIL 2, FAIL/PASS 3, FAIL/FAIL 25, ESCALATED/ESCALATED 1. No hard-limit violation passed in either configuration. Identical to the preliminary cloud run.
+- E03 grid run e03g_2026-12-19_21682a2f: citable; all 6 assertions PASS; run 1 reproduced under the policy (PASS 222,410.96 sole venue; FAIL 78,410.96 other four histories). Identical to the preliminary cloud run.
+
+Finding F-S4-01 (cosmetic): the E03 grid report says breakdowns are in "cells.json"; the runner writes them to results.json. Fix the report wording with the next tooling change; do not edit the tagged code.
+Open: F-E02-01 (eight-round limit not yet in the signed policy).
