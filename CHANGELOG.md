@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0.dev2 (December 19, 2026), Sprint 2 part A (DEV-04)
+- Signed policy files in `policy/` (thresholds in cents, prohibited instruments, approver registry, standing authorization) and `tools/sign_policy.py`; keys kept outside the repository.
+- New modules: `money` (exact Decimal), `policyfile`, `authority` (internal PROHIBITED tier), `approvals` (eight-field records, fingerprints, durable release records, EC-01), `budgets` (atomic, durable, idempotent rejection budgets), `messages` (neutral counterparty messages, EC-02).
+- Tests P-01 to P-20 (`tests/test_policy_dev04.py`, 69 cases).
+- F-S1-02 fixed: report names include the run ID. Python floor raised to 3.11 (D5).
+- Not yet wired into the gate or router; P-21 is part B.
+
 ## 0.1.0.dev1 (December 19, 2026), Sprint 1 in progress
 - Frozen baseline in `baseline/` with SHA-256 hashes; originals unchanged (gate 301091b48c01f5c4..., tests ae735e232fe3c5c3..., matching 0.1.0).
 - Modular package `src/matlab/` split mechanically from `negotiation_gate.py`; no behavior change.

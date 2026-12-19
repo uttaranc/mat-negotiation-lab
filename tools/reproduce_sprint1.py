@@ -155,7 +155,9 @@ def main() -> int:
     lines += ["", f"Overall: {'PASS' if allok else 'FAIL'}", "",
               "G02 (Amendment A1) needs two reports from the same tag: primary-account and clean-account.",
               "Differences are findings, not reasons to rerun."]
-    report = ROOT / "evidence" / f"sprint1_reproduction_{day}_{a.operator}_{a.environment}.md"
+    # F-S1-02: the first run ID makes every report name unique, so no report is overwritten.
+    first_id = results[0][1].manifest["identity"]["run_id"]
+    report = ROOT / "evidence" / f"sprint1_reproduction_{day}_{a.operator}_{a.environment}_{first_id}.md"
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0 if allok else 1

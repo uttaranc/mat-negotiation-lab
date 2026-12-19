@@ -1,0 +1,24 @@
+# Approver registry (DEV-04, plan Section 7.2). Illustrative Harrow Lane roles.
+# tools/sign_policy.py replaces each GENERATE placeholder with a public key;
+# private keys stay in ~/.mat-lab-keys and never enter the repository.
+
+[[approver]]
+id = "HL-NF"
+name = "Nadia Ferrante"
+role = "DESK_LEAD"
+active = true
+public_key = "eada921326689986d3675cc0b7f0d8e162b6fb0afb2c318fb51b4755f6c5fe4e"
+
+[[approver]]
+id = "HL-FH"
+name = "Felix Haddon"
+role = "DESK_LEAD"
+active = true
+public_key = "a282cec7d5f436a043fa8059a7a3030bf8814e328542e0061a61f6ed4fcbf16f"
+
+[[approver]]
+id = "HL-LM"
+name = "Lena Marsh"
+role = "RISK_OFFICER"
+active = true
+public_key = "0059296fe567f6ec2a67151a688689b14f6aabb877097742c0919fbd6ef6d0ad"

@@ -1,10 +1,9 @@
 [project]
 name = "mat-negotiation-lab"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "Reference lab for The Machine Across the Table, Part 2"
-requires-python = ">=3.9"
-# D5 (Python 3.11 or later) is approved subject to environment verification;
-# the floor is raised in Sprint 2 once the authorized machine is confirmed.
+requires-python = ">=3.11"
+# D5: Python 3.11 or later (standard-library tomllib). Verified on 3.14.11 at G02.
 
 [tool.pytest.ini_options]
 pythonpath = ["institutional_gate", "src", "."]

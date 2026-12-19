@@ -66,3 +66,7 @@ Limitation: both runs used the same machine and the same Python version (3.14.11
 - F-S1-02: `tools/reproduce_sprint1.py` names every report by date, operator and environment only, so a later run overwrites an earlier report in the same session (run 2's report was lost; its eight run folders remain). Fix in Sprint 2: add the run ID to the report name.
 
 Next: Sprint 2, DEV-04 authoritative policy (G03).
+
+## Sprint 2 part A (December 19, 2026)
+
+DEV-04 components written: signed policy, internal authority classification, approval records, rejection budgets, neutral counterparty messages. Tests P-01 to P-20 (69 cases) passed in the cloud workspace (not citable). F-S1-02 fixed. Pending: signing on the Mac, pytest run, part B (gate and router read the policy; P-21; test 9 superseded by P-12 under D1). G03 stays open until part B passes.

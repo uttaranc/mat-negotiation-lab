@@ -1,0 +1,11 @@
+# Standing authorization records (DEV-04, plan Section 7.2; Chapter 2).
+# A STANDING-tier trade references one of these instead of a person.
+# Suspending a record sends every affected trade to a person at once.
+
+[[standing]]
+id = "SA-EQ-BLOCK-01"
+owner = "Nadia Ferrante"
+instrument = "equity_block"
+ceiling_cents = 1_000_000_000
+counterparties = ["CPL-PARENT"]
+status = "active"
