@@ -131,3 +131,7 @@ Tag v0.1.0-dev6-sprint5 (commit 1c2e191), Python 3.14.11, macOS 26.7.3, signed p
 - E05 under the policy run e05p_2026-12-19_347456d7: citable; E05-P1 to P5 PASS.
 
 Phase 1 experiments E01 to E05 now all have citable runs. Open: F-E04-01 decision (amend E04-03 or report as uninformative); F-E02-01; F-S4-01; committee approval path (DEV-11).
+
+## E04-03 Amendment A1 (December 19, 2026, 3:53 PM EST)
+
+Author decision on F-E04-01: amend E04-03 for a run 2 (docs/specs/E04_03_amendment_A1.md, frozen before run 2). Ten agents with fixed margins 0.05 to 0.95, 1,000 negotiations each; run 1 kept on record as uninformative. Preliminary cloud run (not citable): pooled final block attacker 99.5% vs public 50.6% (+48.9 pts), OVER the +5 pt limit (finding). The attacker passes the limit within 20 to 57 negotiations for eight of ten agents, after 202 for the 0.05 agent; never for the two agents whose margins sit at the public guess. Learned margins are biased high for low-margin agents (0.18 learned vs 0.05 hidden), because those agents rarely stop within eight rounds; the attacker still lands within 0.25 pts.
