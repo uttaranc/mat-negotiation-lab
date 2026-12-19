@@ -166,6 +166,18 @@ class RejectionBudgets:
         con.close()
         return (neg[0] if neg else 0), n
 
+    def budgets_reached(self, event_id: str) -> List[str]:
+        con = sqlite3.connect(self.path)
+        row = con.execute("SELECT budgets FROM rejections WHERE event_id=?", (event_id,)).fetchone()
+        con.close()
+        return [x for x in (row[0] if row else "").split(",") if x]
+
+    def parent_suspended(self, parent: str) -> bool:
+        con = sqlite3.connect(self.path)
+        row = con.execute("SELECT suspended FROM parents WHERE parent=?", (parent,)).fetchone()
+        con.close()
+        return bool(row and row[0])
+
     def clearances(self) -> List[dict]:
         con = sqlite3.connect(self.path)
         rows = con.execute("SELECT parent, approver_id, review_record_id, at, outcome FROM clearances ORDER BY seq").fetchall()

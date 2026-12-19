@@ -70,3 +70,7 @@ Next: Sprint 2, DEV-04 authoritative policy (G03).
 ## Sprint 2 part A (December 19, 2026)
 
 DEV-04 components written: signed policy, internal authority classification, approval records, rejection budgets, neutral counterparty messages. Tests P-01 to P-20 (69 cases) passed in the cloud workspace (not citable). F-S1-02 fixed. Pending: signing on the Mac, pytest run, part B (gate and router read the policy; P-21; test 9 superseded by P-12 under D1). G03 stays open until part B passes.
+
+## Sprint 2 part B (December 19, 2026)
+
+Gate and router read the signed policy (`src/matlab/governed.py`). In the cloud workspace (not citable): P-21 35 of 35, PB-01 to PB-07 7 of 7, baseline 35 of 35, parity 35 of 35, P-21 derivation exact. Logged P-21 changes: C1 imports; C2 test 9 replaced under D1 (a $72M firm offer waits for risk approval; a desk lead is refused); C3 test 17 clearance by a signed desk-lead review. Known scope limit: binding NAV financings route to the investment committee, which is not in the approver registry, so they cannot be approved in the lab yet (Chapters 4 and 7: the committee approves every binding financing). G03 closes on a clean, tagged reproduction on the Mac.
