@@ -12,25 +12,25 @@ All people, firms and numbers in the experiments are illustrative composites fro
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pytest                             # expect: 35 passed
-cd institutional_gate
-python negotiation_gate.py         # demo: PASS at 222,410.96, FAIL at 78,410.96
-cd ..
-PYTHONPATH=institutional_gate python experiments/e03_history_dependent_valuation.py
-PYTHONPATH=institutional_gate python experiments/e04_floor_mapping_leakage.py
-PYTHONPATH=institutional_gate python experiments/e05_cross_session_budgets.py
+pytest tests/test_negotiation_gate.py   # expect: 35 passed (the reported baseline)
+pytest                                  # full suite: baseline, parity, frozen-baseline and manifest tests
+python tools/reproduce_sprint1.py --operator <your name>   # every check, with run manifests in evidence/
 ```
 
-Compare your output with the files in `research_results/`. Everything runs free: Python and one package (`cryptography`). No cloud account or AI model is needed.
+The original commands still work: `cd institutional_gate && python negotiation_gate.py` gives PASS at 222,410.96 and FAIL at 78,410.96, and `PYTHONPATH=institutional_gate python experiments/e03_history_dependent_valuation.py` (and E04, E05) print exactly what is in `research_results/`. Everything runs free: Python and one package (`cryptography`). No cloud account or AI model is needed.
 
 ## Layout
 
 ```
-institutional_gate/   the deterministic gate, history store, inbound filter, outbound router
-tests/                35 tests, one per attack or check
+institutional_gate/   baseline module as tagged (v0.1-mandate-baseline); not edited
+src/matlab/           modular package split from it without behavior change (Sprint 1)
+baseline/             frozen copies and SHA-256 hashes; never edited
+tests/                35 baseline tests; parity, frozen-baseline and manifest tests
 experiments/          E03 to E05 so far; each answers one question for one chapter
-research_results/     dated output of every run cited in the book
-docs/                 chapter map, release plan
+research_results/     dated output of every run cited so far
+tools/                run-manifest generator and the Sprint 1 reproduction runner
+evidence/             run folders, manifests and the evidence register
+docs/                 tracker, chapter map, release plan
 ```
 
 ## First results (December 17, 2026)

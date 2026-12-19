@@ -1,0 +1,87 @@
+{
+ "run_id": "prelim-cloud-2026-12-19",
+ "citable": false,
+ "not_citable_because": [
+  "no manifest generator at run time",
+  "session copy, not a clean clone of a tagged commit",
+  "unittest runner, not pytest",
+  "cloud workspace, not the authorized machine"
+ ],
+ "python": "3.12.16",
+ "runner": "unittest",
+ "date_utc": "2026-12-19T05:18:11Z",
+ "baseline_tests_by_class": {
+  "TestHistory": [
+   6,
+   0,
+   0
+  ],
+  "TestProposalInputs": [
+   4,
+   0,
+   0
+  ],
+  "TestEligibility": [
+   4,
+   0,
+   0
+  ],
+  "TestOutbound": [
+   4,
+   0,
+   0
+  ],
+  "TestNav": [
+   4,
+   0,
+   0
+  ],
+  "TestNavScoreWithoutRedLines": [
+   1,
+   0,
+   0
+  ],
+  "TestBudgets": [
+   4,
+   0,
+   0
+  ],
+  "TestTiming": [
+   3,
+   0,
+   0
+  ],
+  "TestIntegrity": [
+   3,
+   0,
+   0
+  ],
+  "TestExchangeTable": [
+   2,
+   0,
+   0
+  ]
+ },
+ "baseline_totals": [
+  35,
+  0,
+  0
+ ],
+ "experiments_identical_to_dec17": {
+  "E03": true,
+  "E04_seed_11": true,
+  "E05": true
+ },
+ "parity_tests": [
+  35,
+  0,
+  0
+ ],
+ "parity_experiments": {
+  "e03_history_dependent_valuation.py": true,
+  "e04_floor_mapping_leakage.py": true,
+  "e05_cross_session_budgets.py": true
+ },
+ "demo_stdout": "Shown first and alone, 2.45% with lockout and exclusivity: PASS\nSame terms, two dealers already shown: FAIL\nAudit chain verifies: True\n  internal: HL-SOLE PASS pass 222410.96\n  internal: HL-SHOPPED FAIL score_below_minimum 78410.96\n",
+ "note": "Preliminary check only. During this check the parity run caught a defect in the first split (decorator lines dropped); it was fixed before files were written."
+}

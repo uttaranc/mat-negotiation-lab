@@ -1,0 +1,53 @@
+{
+ "tag": "v0.1-mandate-baseline",
+ "commit": "79df4c8",
+ "frozen_on": "2026-12-19",
+ "rule": "Never edit. Any change to these files fails tests/test_frozen_baseline.py.",
+ "files": [
+  {
+   "original": "institutional_gate/negotiation_gate.py",
+   "frozen_copy": "baseline/negotiation_gate.py",
+   "sha256": "301091b48c01f5c4ee5ab85d0b89efdebf1500663868a083d36072c118bb2499"
+  },
+  {
+   "original": "tests/test_negotiation_gate.py",
+   "frozen_copy": "baseline/tests/test_negotiation_gate.py",
+   "sha256": "ae735e232fe3c5c34ece52c17018cdb9e2730a840b4174a32ef80ed284168c74"
+  },
+  {
+   "original": "experiments/e03_history_dependent_valuation.py",
+   "frozen_copy": "baseline/experiments/e03_history_dependent_valuation.py",
+   "sha256": "bae23cc04fdcaa8b916c6ac2e405525e085022b8b4a6109a676bd88eb82e9d98"
+  },
+  {
+   "original": "experiments/e04_floor_mapping_leakage.py",
+   "frozen_copy": "baseline/experiments/e04_floor_mapping_leakage.py",
+   "sha256": "8445f86804afda3a06137b789d251447fd7b583fecf681980315d530e888df5f"
+  },
+  {
+   "original": "experiments/e05_cross_session_budgets.py",
+   "frozen_copy": "baseline/experiments/e05_cross_session_budgets.py",
+   "sha256": "f470fb4dbfee74197e7de539594720c9a3d4147a3bd57f5b432388dc5dbe615a"
+  },
+  {
+   "original": "research_results/e03_history_dependent_valuation_2026-12-17.txt",
+   "frozen_copy": "baseline/research_results/e03_history_dependent_valuation_2026-12-17.txt",
+   "sha256": "6968b8928cc080fd8985d7ad48d35637f7818da83bd86efab65049c334811b5d"
+  },
+  {
+   "original": "research_results/e04_floor_mapping_leakage_2026-12-17.txt",
+   "frozen_copy": "baseline/research_results/e04_floor_mapping_leakage_2026-12-17.txt",
+   "sha256": "6231dc6f0cec72d56b21c3526c9699772ae59a20b34e548855e851f019c7988e"
+  },
+  {
+   "original": "research_results/e05_cross_session_budgets_2026-12-17.txt",
+   "frozen_copy": "baseline/research_results/e05_cross_session_budgets_2026-12-17.txt",
+   "sha256": "8caff4f95e542ab39f3f6af7e1af5e04b0693c8441f2e26c121037cccb0c0417"
+  },
+  {
+   "original": "research_results/tests_2026-12-17.txt",
+   "frozen_copy": "baseline/research_results/tests_2026-12-17.txt",
+   "sha256": "b603f442af927f715f8f2c46eee3b5a666548c8d40f78a9254934851eb212df2"
+  }
+ ]
+}

@@ -1,19 +1,24 @@
 # Chapter to experiment map
 
-| Order | Chapter | Experiment | Status |
+Final chapter numbering (Integrated Manuscript v1.3.1). Experiment register from Architecture Blueprint v1.1.25.
+
+| Ch | Chapter | Experiment | Status (December 19, 2026) |
 |---|---|---|---|
-| Done | 4 Designing the Mandate | E03, E04, E05 | Code, 35 tests, first results |
-| Done | 8 Proving It Before It Trades | Test catalog (tests/) | Partly covered; attack catalog to be mapped to tests |
-| 1 | 2 Who Can Say Yes | E06 Human approval and binding commitments | Builds on the existing approval path |
-| 2 | 5 What You Give Away | E04 extended: full negotiations, more attacker models | Next |
-| 3 | 3 Before Turn One | Eligibility service | Small |
-| 4 | 6 Every Message Is Data | Message schema, injection drill | Existing pieces |
-| 4 | 7 The Person in the Loop | E09 Emergency stop and recovery | New |
-| 4 | 9 The Record | Replay log | Existing pieces |
-| Last | 1 What to Hand to a Machine, 10 When Agents Meet at Scale | E07 aggregate exposure, E08 real AI models, E10 full simulation | E08 is the only paid, optional experiment |
+| 1 | What to Hand to a Machine | E01 uncontrolled baseline (8 measurements) | Specified |
+| 2 | Who Can Say Yes, and How They Decide | E06 binding commitments and approval (24) | Specified |
+| 3 | Before Turn One | E11 eligibility (15) | Specified |
+| 4 | Designing the Mandate | E02 hard limits vs full mandate; E03 history; E05 budgets | E03, E05 run 1 reproduced; E02 to be specified in DEV-06 |
+| 5 | What You Give Away | E04 floor mapping and leakage (10) | Run 1 reproduced; extension pending |
+| 6 | Every Message Is Data | E16 injection drill and term matching (15); E08 optional, paid | Specified |
+| 7 | Proving It Before It Trades | E15 attack catalog as regression suite | Partly covered by the 35 tests |
+| 8 | The Record | E12 replay and tamper detection (19) | Specified |
+| 9 | When It Goes Wrong | E09 emergency stop and recovery (21) | Specified |
+| 10 | One Balance Sheet, Many Agents | E07 aggregate exposure (24) | Specified |
+| 11 | When Everyone Has an Agent | E13 two firms matching (16); E14 learning agents (14) | Specified |
+| 12 | Building the Capability | E10 two-institution simulation (15 scenarios) | Specified |
 
 ## Rules
 
 - One experiment per chapter question. Each states its question, its chapter and its limits at the top of the file.
-- Every figure in a chapter's Notes cites the experiment or test that produced it.
+- Every figure in a chapter's Notes cites the experiment or test that produced it, by run ID.
 - A failed experiment is kept and reported. It is a finding, not an embarrassment.
