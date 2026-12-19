@@ -74,3 +74,11 @@ DEV-04 components written: signed policy, internal authority classification, app
 ## Sprint 2 part B (December 19, 2026)
 
 Gate and router read the signed policy (`src/matlab/governed.py`). In the cloud workspace (not citable): P-21 35 of 35, PB-01 to PB-07 7 of 7, baseline 35 of 35, parity 35 of 35, P-21 derivation exact. Logged P-21 changes: C1 imports; C2 test 9 replaced under D1 (a $72M firm offer waits for risk approval; a desk lead is refused); C3 test 17 clearance by a signed desk-lead review. Known scope limit: binding NAV financings route to the investment committee, which is not in the approver registry, so they cannot be approved in the lab yet (Chapters 4 and 7: the committee approves every binding financing). G03 closes on a clean, tagged reproduction on the Mac.
+
+## G03 CLOSED (December 19, 2026, 2:08 PM EST)
+
+Authoritative policy configuration validated. Tag v0.1.0-dev3-sprint2b (commit f8c2aa9), primary account, Python 3.14.11, macOS 26.7.3: all eight reproduction checks PASS and citable; full suite 201 run, 0 failures (baseline 35, parity 40, frozen-baseline 9, manifest 4, P-01 to P-20 69 cases, P-21 35, P-21 derivation 2, PB-01 to PB-07 7). D1 to D3 applied. Evidence class: reproduced by the author from a tagged commit (single environment; G03 does not require the clean-account run).
+
+Open items carried forward: NAV financings route to the investment committee, which is not in the approver registry (approval path for committee decisions to be added with E06, DEV-11). Reproduction report footer still names G02; generic wording to be fixed with the next tooling change.
+
+Next: Sprint 3, DEV-05 (E01 uncontrolled baseline).
