@@ -1,0 +1,78 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "a00633c5",
+  "experiment": "DEMO",
+  "question": "Does the README demo give the recorded values?",
+  "chapter": "4",
+  "run_class": "baseline_reproduction",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "adf58ea3491ea820840fa39fb4bf8d1f20d08416",
+  "tags": [
+   "v0.1.0-dev1-sprint1"
+  ],
+  "branch": "main",
+  "dirty": true,
+  "dirty_files": [
+   "M .DS_Store"
+  ]
+ },
+ "policy": {
+  "kind": "baseline_ruleset",
+  "version": "eq-block-v4.1",
+  "rules_sha256": "c641a4548f2158a33de0023b4efcc301b1b531c59bdd683b9ef95fb7878b5799",
+  "note": "Code-default RuleSet, signed in-process by build_demo; replaced by the signed policy file in DEV-04",
+  "environment": "primary-account"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {},
+  "seeds": [],
+  "files": {
+   "institutional_gate/negotiation_gate.py": "301091b48c01f5c4ee5ab85d0b89efdebf1500663868a083d36072c118bb2499"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-19T16:03:29+00:00",
+  "ended_utc": "2026-12-19T16:03:29+00:00"
+ },
+ "outputs": {
+  "stdout": {
+   "file": "stdout.txt",
+   "sha256": "7d41dfdb42addee0da920697ae9915c6c3bad439984e581d0069b7066636d548"
+  }
+ },
+ "assertions": {
+  "exit_code_zero": true,
+  "pass_at_222410.96": true,
+  "fail_at_78410.96": true,
+  "audit_chain_verifies": true
+ },
+ "measurements": {},
+ "status": "complete",
+ "citable": false,
+ "not_citable_because": [
+  "working tree not clean"
+ ],
+ "note": ""
+}

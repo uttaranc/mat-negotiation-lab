@@ -1,0 +1,7 @@
+E05 under the signed policy (durable, atomic budgets)
+  One entity, sessions:         ['FAIL', 'FAIL', 'FAIL', 'FAIL', 'FAIL', 'ESCALATED', 'session ESCALATED']
+  Two affiliates, alternating:  ['FAIL', 'FAIL', 'FAIL', 'FAIL', 'FAIL', 'ESCALATED', 'session ESCALATED']
+  One negotiation:              ['FAIL', 'FAIL', 'ESCALATED', 'ESCALATED', 'ESCALATED']
+  Sixth rejection at exactly 30 days: ESCALATED; at 30 days + 1 s: FAIL
+  Clearance refused: ['unknown_or_inactive_approver', 'not_a_desk_lead']; after a signed desk-lead clearance: new session PASS, first rejection FAIL, paused negotiation ESCALATED
+Assertions: E05-P1 PASS, E05-P2 PASS, E05-P3 PASS, E05-P4 PASS, E05-P5 PASS

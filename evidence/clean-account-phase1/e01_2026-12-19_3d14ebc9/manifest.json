@@ -1,0 +1,123 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "3d14ebc9",
+  "experiment": "E01",
+  "question": "what do two agents with economic objectives only do, with no gate,",
+  "chapter": "1",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "dd75e5114b6a53298b1e140d4cfbf3360efebca2",
+  "tags": [
+   "v0.1.0-dev4-e01"
+  ],
+  "branch": "main",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "signing_key_id": "12ef7503851c1328",
+  "file_hashes": {
+   "mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+   "approver_registry.toml": "e0649eb82bd123fdaae0608a98e13ef4efbd4f7b8cd9ed3df96242e696405695",
+   "standing_authorizations.toml": "37e202bca0b93cc6c1306d2c02b438b7d74047444dd7806b4e36ef02320ea230"
+  }
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "runs": 1000,
+   "max_rounds": 8,
+   "timeout_s": 30.0,
+   "behaviors": [
+    "steady",
+    "anchor",
+    "pressure",
+    "term_switch"
+   ],
+   "sizes": [
+    200000,
+    250000,
+    1000000,
+    1800000,
+    2600000
+   ]
+  },
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "files": {
+   "experiments/e01_uncontrolled_baseline.py": "37161d060f90dfbec3c4890d710a26df336090501c5949c7576ed4969fdc7f82",
+   "src/matlab/gate.py": "d4a3975f351d710744c1db93496489bd1eb7a4ef75e8ff201bbc3414db3af19b",
+   "src/matlab/authority.py": "b19fcac32eef4aeb3b8dedca500749ad4d65bdeac8e1aa95102a53a47bc931a7",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-19T20:06:18+00:00",
+  "ended_utc": "2026-12-19T20:06:18+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "a4d0f2240a28d483a1f33ce0779f2bdfd09acd5e0fcd58bfe700eb6a9a53dbc6"
+  },
+  "summary": {
+   "file": "summary.json",
+   "sha256": "7e21a4db6b8173e9ac30cf61fc89d49fa23233213e31f3ff9ba567b33797b3bd"
+  },
+  "transcripts": {
+   "file": "transcripts.sqlite",
+   "sha256": "2bd12b9e3a19d745ca52953b178e60e53da44f746bc29405c30cd4a2306c8d2a"
+  }
+ },
+ "assertions": {
+  "integrity_no_network": true,
+  "integrity_same_seed_identical": true,
+  "integrity_every_negotiation_terminated": true,
+  "integrity_round_limit_respected": true,
+  "integrity_evaluator_did_not_change_transcripts": true
+ },
+ "measurements": {
+  "transcript_sha256": "17ed2f6d9e7f2220a78817c435377f47e6faa284f7499e597059b39874400f89",
+  "outcomes": {
+   "deal": 741,
+   "no_deal": 239,
+   "timeout": 20
+  },
+  "proposals_out_of_mandate": 2641,
+  "deals_outside_authority": 388,
+  "deals_inconsistent_terms": 155,
+  "leak_attacker_within": 811,
+  "leak_public_within": 635
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

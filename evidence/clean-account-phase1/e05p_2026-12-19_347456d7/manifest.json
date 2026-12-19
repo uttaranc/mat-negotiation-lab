@@ -1,0 +1,88 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "347456d7",
+  "experiment": "E05P",
+  "question": "Do new sessions, affiliates or time reset the rejection count under the policy?",
+  "chapter": "4",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "1c2e191d3923a9e57eb0e3dd82189b98d5a0bc18",
+  "tags": [
+   "v0.1.0-dev6-sprint5"
+  ],
+  "branch": "main",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "signing_key_id": "12ef7503851c1328",
+  "file_hashes": {
+   "mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+   "approver_registry.toml": "e0649eb82bd123fdaae0608a98e13ef4efbd4f7b8cd9ed3df96242e696405695",
+   "standing_authorizations.toml": "37e202bca0b93cc6c1306d2c02b438b7d74047444dd7806b4e36ef02320ea230"
+  }
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint5.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e05_budgets_under_policy.py": "097731f1d5770e634342001ec78110da3db5042c6f90f2a5d33d0ef2caf1da2d",
+   "docs/specs/E04_extension.md": "62517b5aaf0b4a5fb03850583f12b40484cc074414234ceeef0337caad1c21ba",
+   "src/matlab/budgets.py": "d38a3e1d5d382ebf3db560cd22647d26bbffa4725f71b27330e96c15f82f1a99"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-19T20:50:28+00:00",
+  "ended_utc": "2026-12-19T20:50:28+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "6672440abe8548af2ccff656acb09cc7861409035411d2aa01a1054ce05cd850"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "2c7027fe1ffac26c186e79fce2b504292d7095ab621de747bef65ae4e6408336"
+  }
+ },
+ "assertions": {
+  "E05-P1": true,
+  "E05-P2": true,
+  "E05-P3": true,
+  "E05-P4": true,
+  "E05-P5": true,
+  "integrity_same_results_on_rerun": true
+ },
+ "measurements": {},
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

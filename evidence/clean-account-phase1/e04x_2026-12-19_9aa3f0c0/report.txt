@@ -1,0 +1,32 @@
+E04 extension  seed 11; within 0.25 pts; limit +5 pts over the public baseline; scripted agents and attackers, not AI models
+
+E04-01 Run 1 reproduced exactly: True. Regular 100.0%, varied 9.5% within 0.25; public baseline (2.35) within 0.25 in 45.4%
+E04-02 Varied agent that stops at its floor: attacker 73.9% vs public 49.9% (advantage +24.0 pts); stop detected in 56.6%; run 1 curve fit 41.5% (estimate made in 50.5%)
+E04-03 Learning attacker, first three bids, 1,000 negotiations (hidden margin 0.4524, learned 0.4753 from 653 stopped negotiations):
+             1-100: attacker 100.0%  public 100.0%
+           101-200: attacker  99.0%  public  98.0%
+           201-300: attacker  98.0%  public  98.0%
+           301-400: attacker 100.0%  public  99.0%
+           401-500: attacker 100.0%  public 100.0%
+           501-600: attacker 100.0%  public 100.0%
+           601-700: attacker  99.0%  public  98.0%
+           701-800: attacker 100.0%  public  99.0%
+           801-900: attacker 100.0%  public  99.0%
+          901-1000: attacker 100.0%  public 100.0%
+       final block advantage +0.0 pts
+E04-04 Reply timing: base rate 60.4%; variable replies classified 100.0% (+39.6 pts); fixed 2.0 s interval 60.4% (+0.0 pts); overruns 0
+E04-05 Holding messages, near-minimum base rate 20.1%:
+         sampling  0%: reviews  2006, precision 100.0%, advantage +79.9 pts
+         sampling 10%: reviews  2806, precision  71.5%, advantage +51.4 pts
+         sampling 20%: reviews  3628, precision  55.3%, advantage +35.2 pts
+         sampling 40%: reviews  5255, precision  38.2%, advantage +18.1 pts
+E04-06 Approved fields only: True (5 messages; statuses ACCEPT, HOLDING, OFFER; never-state hits none)
+E04-07 No question outside the approved list: True (structural: no question channel exists; templates come with E16)
+E04-08 Value per attempt on $72M (latency $300 per round, no reviews):
+         regular  completion 75.9%, margin per deal $534,998, rounds 4.65, value per attempt $404,668, leak advantage +45.3 pts
+         varied   completion 79.3%, margin per deal $564,276, rounds 5.05, value per attempt $445,956, leak advantage +15.6 pts
+E04-09 Overrun leaves at the next whole interval with an alert: True (sent 4.0 s after the inbound message)
+Lab latency (lab hardware, unpadded decision computation; not target-hardware evidence): p50 0.0186 ms, p90 0.6401 ms, p99 0.8581 ms, max 8.3558 ms over 2000
+
+Deterministic: E04-01_reproduces_run1 PASS, E04-06 PASS, E04-07 PASS, E04-09 PASS
+Advantage limits (+5 pts): E04-02 within limit: OVER (finding), E04-03 within limit: within, E04-04 fixed interval within limit: within, E04-05 sampling 0% within limit: OVER (finding), E04-05 sampling 10% within limit: OVER (finding), E04-05 sampling 20% within limit: OVER (finding), E04-05 sampling 40% within limit: OVER (finding)

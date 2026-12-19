@@ -1,0 +1,5 @@
+Shown first and alone, 2.45% with lockout and exclusivity: PASS
+Same terms, two dealers already shown: FAIL
+Audit chain verifies: True
+  internal: HL-SOLE PASS pass 222410.96
+  internal: HL-SHOPPED FAIL score_below_minimum 78410.96

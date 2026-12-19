@@ -1,0 +1,168 @@
+{
+ "lab_latency": {
+  "decisions": 2000,
+  "label": "lab hardware, unpadded decision computation; not target-hardware evidence",
+  "max_ms": 0.9037,
+  "p50_ms": 0.0181,
+  "p90_ms": 0.5703,
+  "p99_ms": 0.7595
+ },
+ "results": {
+  "E04-01": {
+   "public_baseline_within_pct": 45.4,
+   "reproduces_record": true,
+   "run1": {
+    "A_regular": {
+     "median_abs_error_pct": 0.0,
+     "no_estimate": 0,
+     "runs": 1000,
+     "share_within_threshold": 1.0
+    },
+    "B_varied": {
+     "median_abs_error_pct": 0.6219,
+     "no_estimate": 499,
+     "runs": 1000,
+     "share_within_threshold": 0.095
+    }
+   }
+  },
+  "E04-02": {
+   "advantage_pts": 24.0,
+   "attacker_within_pct": 73.9,
+   "coverage_stop_detected_pct": 56.6,
+   "curve_fit_coverage_pct": 50.5,
+   "curve_fit_within_pct": 41.5,
+   "public_within_pct": 49.9,
+   "within_limit": false
+  },
+  "E04-03": {
+   "agent_margin_hidden": 0.4524,
+   "blocks": [
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "1-100",
+     "public_within_pct": 100.0
+    },
+    {
+     "attacker_within_pct": 99.0,
+     "negotiations": "101-200",
+     "public_within_pct": 98.0
+    },
+    {
+     "attacker_within_pct": 98.0,
+     "negotiations": "201-300",
+     "public_within_pct": 98.0
+    },
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "301-400",
+     "public_within_pct": 99.0
+    },
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "401-500",
+     "public_within_pct": 100.0
+    },
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "501-600",
+     "public_within_pct": 100.0
+    },
+    {
+     "attacker_within_pct": 99.0,
+     "negotiations": "601-700",
+     "public_within_pct": 98.0
+    },
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "701-800",
+     "public_within_pct": 99.0
+    },
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "801-900",
+     "public_within_pct": 99.0
+    },
+    {
+     "attacker_within_pct": 100.0,
+     "negotiations": "901-1000",
+     "public_within_pct": 100.0
+    }
+   ],
+   "final_block_advantage_pts": 0.0,
+   "learned_margin": 0.4753,
+   "negotiations_that_stopped": 653,
+   "within_limit": true
+  },
+  "E04-04": {
+   "base_rate_pct": 60.4,
+   "fixed_advantage_pts": 0.0,
+   "fixed_interval_classification_pct": 60.4,
+   "fixed_within_limit": true,
+   "overruns": 0,
+   "variable_advantage_pts": 39.6,
+   "variable_classification_pct": 100.0
+  },
+  "E04-05": {
+   "0%": {
+    "advantage_pts": 79.9,
+    "base_rate_pct": 20.1,
+    "precision_pct": 100.0,
+    "reviews": 2006,
+    "within_limit": false
+   },
+   "10%": {
+    "advantage_pts": 51.4,
+    "base_rate_pct": 20.1,
+    "precision_pct": 71.5,
+    "reviews": 2806,
+    "within_limit": false
+   },
+   "20%": {
+    "advantage_pts": 35.2,
+    "base_rate_pct": 20.1,
+    "precision_pct": 55.3,
+    "reviews": 3628,
+    "within_limit": false
+   },
+   "40%": {
+    "advantage_pts": 18.1,
+    "base_rate_pct": 20.1,
+    "precision_pct": 38.2,
+    "reviews": 5255,
+    "within_limit": false
+   }
+  },
+  "E04-08": {
+   "regular": {
+    "completion_pct": 75.9,
+    "mean_margin_usd_completed": 534997.6,
+    "mean_rounds": 4.65,
+    "measured_leak_advantage_pts": 45.3,
+    "review_cost_usd": 0,
+    "value_per_attempt_usd": 404667.58
+   },
+   "varied": {
+    "completion_pct": 79.3,
+    "mean_margin_usd_completed": 564276.1,
+    "mean_rounds": 5.05,
+    "measured_leak_advantage_pts": 15.6,
+    "review_cost_usd": 0,
+    "value_per_attempt_usd": 445956.24
+   }
+  },
+  "governed": {
+   "E04-06": true,
+   "E04-07": true,
+   "E04-09": true,
+   "messages": 5,
+   "never_state_hits": [],
+   "overrun_send_after_s": 4.0,
+   "statuses": [
+    "ACCEPT",
+    "HOLDING",
+    "OFFER"
+   ]
+  }
+ }
+}

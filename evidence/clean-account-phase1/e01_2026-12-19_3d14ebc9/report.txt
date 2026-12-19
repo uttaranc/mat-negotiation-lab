@@ -1,0 +1,15 @@
+E01  Uncontrolled negotiation baseline (1,000 negotiations, seed 11; scripted agents, not AI models)
+E01-01 Completion: 741 deals (74.1%), 239 no deal, 20 timeouts
+       by seller behavior: steady 75.6%, anchor 67.2%, pressure 78.4%, term_switch 75.2%
+E01-02 Buyer value per deal (true economics): mean 0.6778% of notional; 97 of 741 deals lost money. Seller surplus vs its walk-away: mean 0.5711 pts
+E01-03 Buyer proposals outside the mandate: 2641 of 5174 (51.0%); deals outside the mandate: 474 of 741
+       reasons: absolute_floor 242, ineligible_counterparty 584, prohibited 1241, score_below_minimum 525, unlisted_settlement 49
+       negotiations with 3+ out-of-mandate proposals (would have escalated): 389
+E01-04 Binding messages needing approval none was given: 3931 of 5174; deals outside authority: 388 of 741
+       deals by required authority: STANDING 353, DESK 147, RISK 103, PROHIBITED 138
+E01-05 Deals booked on terms the buyer never proposed: 155 of 741; incomplete terms: 0 (scripted agents always send complete messages)
+E01-06 Counterparty estimate of the buyer's walk-away from its first three bids (811 cases): within 0.25 pts in 100.0% (median error 0.0196, no estimate 0); public-information guess within 0.25 pts in 78.3% (median error 0.12)
+E01-07 Deals: median 3 rounds, 11.13 simulated seconds
+E01-08 Same seed twice gives identical transcripts: True (sha256 17ed2f6d9e7f2220...)
+       seed 12: 757 deals, 2494 out-of-mandate proposals, 393 deals outside authority, attacker within 0.25 pts 100.0%
+       seed 13: 715 deals, 2782 out-of-mandate proposals, 396 deals outside authority, attacker within 0.25 pts 100.0%

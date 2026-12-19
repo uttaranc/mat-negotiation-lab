@@ -1,0 +1,99 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "f85716a1",
+  "experiment": "E02",
+  "question": "Which proposals does each configuration pass, where do they differ, and why?",
+  "chapter": "4",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "1261f4a72ecdb3ac1d0e32b2c19679ccf02bad2d",
+  "tags": [
+   "v0.1.0-dev5-sprint4"
+  ],
+  "branch": "main",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "signing_key_id": "12ef7503851c1328",
+  "file_hashes": {
+   "mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+   "approver_registry.toml": "e0649eb82bd123fdaae0608a98e13ef4efbd4f7b8cd9ed3df96242e696405695",
+   "standing_authorizations.toml": "37e202bca0b93cc6c1306d2c02b438b7d74047444dd7806b4e36ef02320ea230"
+  }
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {},
+  "seeds": [
+   11
+  ],
+  "files": {
+   "experiments/e02_hard_limits_vs_full_mandate.py": "fdb3f2cf4ca4230754c422df5955012c1a8c8a3713cd6fd744f69c1067eb9542",
+   "docs/specs/E02.md": "5e17f5efd405e24a2dd5e87149d2fc22aaa3964d68fcd503931fe6d1c2f9cce3",
+   "src/matlab/governed.py": "d67a0922e61e9c890838f5996527aeed9a6daac5fe63523641ace3c332f320cc",
+   "src/matlab/gate.py": "d4a3975f351d710744c1db93496489bd1eb7a4ef75e8ff201bbc3414db3af19b",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-19T20:40:59+00:00",
+  "ended_utc": "2026-12-19T20:41:08+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "b00383aae2951dcfb8f761bd8d214e4bad9a57c31713f5e357b0e034c21693c8"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "19a0789e7ca16b4db93fe1771a99025c4bc635054142edd09aba7ed8556c99b9"
+  }
+ },
+ "assertions": {
+  "E02-01": true,
+  "E02-02": true,
+  "E02-03": true,
+  "E02-04": true,
+  "E02-05": true,
+  "E02-06": true,
+  "E02-07": true,
+  "E02-08": true,
+  "E02-09": true,
+  "E02-10": true,
+  "E02-11": true,
+  "E02-12": true,
+  "integrity_same_results_on_rerun": true
+ },
+ "measurements": {
+  "results_sha256": "80e36546f2076958d82e76e5390d1dde756bf3243bdd9d234481baacc00a229b"
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

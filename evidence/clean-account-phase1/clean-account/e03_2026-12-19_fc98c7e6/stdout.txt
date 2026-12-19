@@ -1,0 +1,6 @@
+E03  Same terms: 2.45% discount, 5-day lockout, exclusivity, $72M block
+  Shown first and alone (venue record)                           PASS         222,410.96
+  Counterparty says two other dealers saw it                     FAIL          78,410.96
+  No history recorded                                            FAIL          78,410.96
+  Counterparty claims sole dealer, unverified                    FAIL          78,410.96
+  Venue says first look, counterparty admits one other dealer    FAIL          78,410.96

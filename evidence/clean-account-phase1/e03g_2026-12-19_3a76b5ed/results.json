@@ -1,0 +1,2472 @@
+[
+ {
+  "discount": 1.79,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 450000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 324000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 154602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 360000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 190602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 396000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 226602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 441000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 271602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 468000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 298602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 504000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 334602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 648000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 130265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 720000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 202265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 792000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 274265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 882000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 364265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 936000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 418265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 1008000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 490265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1296000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -245589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1440000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -101589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1584000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 42410.96,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1764000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 222410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1872000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 330410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 2016000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 474410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 1800000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -769523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2000000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -569523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2200000.0000000005,
+   "leakage_cost": 0.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -369523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2450000.0000000005,
+   "leakage_cost": 0.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -119523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2600000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 30476.98,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_venue",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2800000.0,
+   "leakage_cost": 0.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 230476.98,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_venue",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 450000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 324000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 118602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.0,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 360000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 154602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 396000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 190602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 441000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 235602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 468000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 262602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 504000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 298602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 648000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 58265.22,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 720000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 130265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 792000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 202265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 882000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 292265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 936000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 346265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 1008000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 418265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1296000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -389589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1440000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -245589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1584000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -101589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1764000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 78410.96,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1872000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 186410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 2016000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 330410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 1800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -969523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2000000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -769523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2200000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -569523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2450000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -319523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2600000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -169523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "two_dealers_claimed",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 30476.98,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "two_dealers_claimed",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 450000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 324000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 118602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.0,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 360000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 154602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 396000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 190602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 441000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 235602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 468000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 262602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 504000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 298602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 648000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 58265.22,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 720000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 130265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 792000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 202265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 882000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 292265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 936000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 346265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 1008000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 418265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1296000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -389589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1440000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -245589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1584000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -101589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1764000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 78410.96,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1872000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 186410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 2016000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 330410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 1800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -969523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2000000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -769523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2200000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -569523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2450000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -319523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2600000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -169523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "no_history",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 30476.98,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "no_history",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 450000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 324000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 118602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 360000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 154602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 396000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 190602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 441000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 235602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 468000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 262602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 504000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 298602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 648000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 58265.22,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 720000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 130265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 792000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 202265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 882000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 292265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 936000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 346265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 1008000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 418265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1296000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -389589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1440000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -245589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1584000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -101589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1764000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 78410.96,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1872000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 186410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 2016000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 330410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 1800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -969523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2000000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -769523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2200000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -569523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2450000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -319523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2600000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -169523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_claimed_unverified",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 30476.98,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "sole_claimed_unverified",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 450000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 324000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 118602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.0,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 360000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 154602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 396000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 190602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 441000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 235602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 468000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 262602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -7397.260273972603,
+   "discount_captured": 504000.0,
+   "leakage_cost": -36000.0,
+   "lockout_value": 54000.0,
+   "unwind_cost": -216000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 298602.74,
+  "shares": 450000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 648000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 58265.22,
+  "shares": 900000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 720000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 130265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.2,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 792000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 202265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.45,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 882000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 292265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.6,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 936000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 346265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -14794.520547945205,
+   "discount_captured": 1008000.0,
+   "leakage_cost": -72000.0,
+   "lockout_value": 108000.0,
+   "unwind_cost": -610940.2589451772
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 418265.22,
+  "shares": 900000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1296000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -389589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1440000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -245589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1584000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -101589.04,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1764000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 78410.96,
+  "shares": 1800000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 1872000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 186410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 2.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -29589.04109589041,
+   "discount_captured": 2016000.0,
+   "leakage_cost": -144000.0,
+   "lockout_value": 216000.0,
+   "unwind_cost": -1728000.0
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "pass",
+  "score": 330410.96,
+  "shares": 1800000,
+  "verdict": "PASS"
+ },
+ {
+  "discount": 1.79,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "absolute_floor",
+  "score": null,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 1800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -969523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2000000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -769523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2200000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -569523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2450000.0000000005,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -319523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2600000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": -169523.02,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "venue_plus_one_admitted",
+  "parts": {
+   "carry_cost": -41095.890410958906,
+   "discount_captured": 2800000.0,
+   "leakage_cost": -200000.0,
+   "lockout_value": 300000.0,
+   "unwind_cost": -2828427.12474619
+  },
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "score_below_minimum",
+  "score": 30476.98,
+  "shares": 2500000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.79,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 1.8,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.0,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.2,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.45,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.6,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ },
+ {
+  "discount": 2.8,
+  "history": "venue_plus_one_admitted",
+  "parts": null,
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "reason": "prohibited",
+  "score": null,
+  "shares": 2600000,
+  "verdict": "FAIL"
+ }
+]

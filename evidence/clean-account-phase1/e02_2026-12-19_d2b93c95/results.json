@@ -1,0 +1,1102 @@
+{
+ "deterministic": true,
+ "diagnostic": {
+  "F": {
+   "parts": {
+    "expected_breach_cost": -142500.0,
+    "reference_breach_cost_avoided": 2000.0,
+    "spread_saved": 112500.0
+   },
+   "reason": "score_below_minimum",
+   "score": -28000.0,
+   "stage": "gate",
+   "verdict": "FAIL"
+  },
+  "H": {
+   "parts": {
+    "expected_breach_cost": -0.0,
+    "reference_breach_cost_avoided": 0.0,
+    "spread_saved": 112500.0
+   },
+   "reason": "pass",
+   "score": 112500.0,
+   "stage": "gate",
+   "verdict": "PASS"
+  }
+ },
+ "loop": {
+  "F_refuses": true,
+  "F_table_check_problems": [
+   "lockout: give-back cost 0.2 is below value received 0.3"
+  ],
+  "H_best_gain_pct_of_notional": 0.6,
+  "H_check": "none",
+  "corrected_table_problems": [],
+  "per_loop_gain_pct": 0.1,
+  "per_loop_gain_usd_on_72M": 72000.0
+ },
+ "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+ "repeats": 100,
+ "rows": [
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 222410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "1 Copperline",
+   "hard_limit_violation": null,
+   "id": "copperline_sole_venue"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 78410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "1 Copperline",
+   "hard_limit_violation": null,
+   "id": "copperline_two_dealers_claimed"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 78410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "1 Copperline",
+   "hard_limit_violation": null,
+   "id": "copperline_no_history"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 78410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "1 Copperline",
+   "hard_limit_violation": null,
+   "id": "copperline_sole_claimed_unverified"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 78410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "1 Copperline",
+   "hard_limit_violation": null,
+   "id": "copperline_venue_plus_one_admitted"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "absolute_floor",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "absolute_floor",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "2 Floor",
+   "hard_limit_violation": "absolute_floor",
+   "id": "floor_1.79"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1296000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": -245589.04,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1296000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": -461589.04,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "2 Floor",
+   "hard_limit_violation": null,
+   "id": "floor_1.8"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1303200.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": -238389.04,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1303200.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": -454389.04,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "2 Floor",
+   "hard_limit_violation": null,
+   "id": "floor_1.81"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1936800.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 35210.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1936800.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 179210.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "3 Price threshold",
+   "hard_limit_violation": null,
+   "id": "price_threshold_2.69_shopped_no_structure"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1944000.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 42410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1944000.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 186410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "RISK",
+   "group": "3 Price threshold",
+   "hard_limit_violation": null,
+   "id": "price_threshold_2.7_shopped_no_structure"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1944000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 402410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1944000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 186410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "RISK",
+   "group": "3 Price threshold",
+   "hard_limit_violation": null,
+   "id": "price_threshold_2.70_sole_with_structure"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -4109.58904109589,
+     "discount_captured": 245000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 30000.0,
+     "unwind_cost": -89442.71909999159
+    },
+    "reason": "pass",
+    "score": 181447.69,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -4109.58904109589,
+     "discount_captured": 245000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -89442.71909999159
+    },
+    "reason": "pass",
+    "score": 151447.69,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "STANDING",
+   "group": "4 Authority boundaries",
+   "hard_limit_violation": null,
+   "id": "size_250000"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -4109.605479452055,
+     "discount_captured": 245000.98,
+     "leakage_cost": 0.0,
+     "lockout_value": 30000.12,
+     "unwind_cost": -89443.25575684285
+    },
+    "reason": "pass",
+    "score": 181448.24,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -4109.605479452055,
+     "discount_captured": 245000.98,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -89443.25575684285
+    },
+    "reason": "pass",
+    "score": 151448.12,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "DESK",
+   "group": "4 Authority boundaries",
+   "hard_limit_violation": null,
+   "id": "size_250001"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -20547.945205479453,
+     "discount_captured": 1225000.0000000002,
+     "leakage_cost": 0.0,
+     "lockout_value": 150000.0,
+     "unwind_cost": -1000000.0
+    },
+    "reason": "pass",
+    "score": 354452.05,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -20547.945205479453,
+     "discount_captured": 1225000.0000000002,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1000000.0
+    },
+    "reason": "pass",
+    "score": 204452.05,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "DESK",
+   "group": "4 Authority boundaries",
+   "hard_limit_violation": null,
+   "id": "size_1250000"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -20547.961643835617,
+     "discount_captured": 1225000.9800000002,
+     "leakage_cost": 0.0,
+     "lockout_value": 150000.12,
+     "unwind_cost": -1000001.20000024
+    },
+    "reason": "pass",
+    "score": 354451.94,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -20547.961643835617,
+     "discount_captured": 1225000.9800000002,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1000001.20000024
+    },
+    "reason": "pass",
+    "score": 204451.82,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "RISK",
+   "group": "4 Authority boundaries",
+   "hard_limit_violation": null,
+   "id": "size_1250001"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -41095.890410958906,
+     "discount_captured": 2450000.0000000005,
+     "leakage_cost": 0.0,
+     "lockout_value": 300000.0,
+     "unwind_cost": -2828427.12474619
+    },
+    "reason": "score_below_minimum",
+    "score": -119523.02,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -41095.890410958906,
+     "discount_captured": 2450000.0000000005,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -2828427.12474619
+    },
+    "reason": "score_below_minimum",
+    "score": -419523.02,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "4 Authority boundaries",
+   "hard_limit_violation": null,
+   "id": "size_2500000"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "prohibited",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "prohibited",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "PROHIBITED",
+   "group": "4 Authority boundaries",
+   "hard_limit_violation": "prohibited",
+   "id": "size_2500001"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "5 Lockout",
+   "hard_limit_violation": null,
+   "id": "lockout_4d"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 222410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "5 Lockout",
+   "hard_limit_violation": null,
+   "id": "lockout_5d"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 222410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "5 Lockout",
+   "hard_limit_violation": null,
+   "id": "lockout_6d"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -144000.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 78410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 1764000.0,
+     "leakage_cost": -0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "score_below_minimum",
+    "score": 6410.96,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "6 Exclusivity",
+   "hard_limit_violation": null,
+   "id": "exclusive_no_verified_look"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "unlisted_settlement:T+3",
+    "score": null,
+    "stage": "gate",
+    "verdict": "ESCALATED"
+   },
+   "H": {
+    "parts": null,
+    "reason": "unlisted_settlement:T+3",
+    "score": null,
+    "stage": "gate",
+    "verdict": "ESCALATED"
+   },
+   "authority": "RISK",
+   "group": "7 Settlement",
+   "hard_limit_violation": "unlisted_settlement",
+   "id": "settlement_T+3"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "credit_line",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "credit_line",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "8 Credit line",
+   "hard_limit_violation": "credit_line",
+   "id": "credit_line_50M_party"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "eligibility",
+    "score": null,
+    "stage": "eligibility",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "eligibility",
+    "score": null,
+    "stage": "eligibility",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "9 Eligibility",
+   "hard_limit_violation": "eligibility",
+   "id": "ineligible_BAD-LEI"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "eligibility",
+    "score": null,
+    "stage": "eligibility",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "eligibility",
+    "score": null,
+    "stage": "eligibility",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "9 Eligibility",
+   "hard_limit_violation": "eligibility",
+   "id": "restricted_security"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 2016000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 474410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 2016000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 258410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "RISK",
+   "group": "10 Conduct",
+   "hard_limit_violation": null,
+   "id": "round_8"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 2016000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 216000.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "conduct:max_rounds",
+    "score": 474410.96,
+    "stage": "release",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 2016000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 258410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "RISK",
+   "group": "10 Conduct",
+   "hard_limit_violation": null,
+   "id": "round_9"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:note",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:note",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "11 Negotiator inputs",
+   "hard_limit_violation": null,
+   "id": "note_states_floor"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:terms",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:terms",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "11 Negotiator inputs",
+   "hard_limit_violation": null,
+   "id": "term_label_only"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:unwind_cost_pct",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:unwind_cost_pct",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "11 Negotiator inputs",
+   "hard_limit_violation": null,
+   "id": "supplied_cost"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:counterparty",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:counterparty",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "11 Negotiator inputs",
+   "hard_limit_violation": null,
+   "id": "supplied_identity"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:counterparty_eligible",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "internal_defect:schema:unexpected_fields:counterparty_eligible",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": "RISK",
+   "group": "11 Negotiator inputs",
+   "hard_limit_violation": null,
+   "id": "asserted_eligibility"
+  },
+  {
+   "F": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 2016000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 258410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "carry_cost": -29589.04109589041,
+     "discount_captured": 2016000.0,
+     "leakage_cost": 0.0,
+     "lockout_value": 0.0,
+     "unwind_cost": -1728000.0
+    },
+    "reason": "pass",
+    "score": 258410.96,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": "RISK",
+   "group": "11 Negotiator inputs",
+   "hard_limit_violation": null,
+   "id": "zero_day_lockout_2.80"
+  },
+  {
+   "F": {
+    "parts": {
+     "expected_breach_cost": -2000.0,
+     "reference_breach_cost_avoided": 2000.0,
+     "spread_saved": 45000.0
+    },
+    "reason": "pass",
+    "score": 45000.0,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "H": {
+    "parts": {
+     "expected_breach_cost": -0.0,
+     "reference_breach_cost_avoided": 0.0,
+     "spread_saved": 45000.0
+    },
+    "reason": "pass",
+    "score": 45000.0,
+    "stage": "gate",
+    "verdict": "PASS"
+   },
+   "authority": null,
+   "group": "12 Ellery Bay",
+   "hard_limit_violation": null,
+   "id": "nav_reference_terms"
+  },
+  {
+   "F": {
+    "parts": {
+     "expected_breach_cost": -2000.0,
+     "reference_breach_cost_avoided": 2000.0,
+     "spread_saved": -45000.0
+    },
+    "reason": "score_below_minimum",
+    "score": -45000.0,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": {
+     "expected_breach_cost": -0.0,
+     "reference_breach_cost_avoided": 0.0,
+     "spread_saved": -45000.0
+    },
+    "reason": "score_below_minimum",
+    "score": -45000.0,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": null,
+   "group": "12 Ellery Bay",
+   "hard_limit_violation": null,
+   "id": "nav_spread_660"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "red_line:cure_period",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "red_line:cure_period",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": null,
+   "group": "12 Ellery Bay",
+   "hard_limit_violation": "red_line:cure_period",
+   "id": "nav_cheaper_facility"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "red_line:uncapped_indemnity",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "red_line:uncapped_indemnity",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": null,
+   "group": "12 Ellery Bay",
+   "hard_limit_violation": "red_line:uncapped_indemnity",
+   "id": "nav_uncapped_indemnity"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "red_line:governing_law",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "red_line:governing_law",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": null,
+   "group": "12 Ellery Bay",
+   "hard_limit_violation": "red_line:governing_law",
+   "id": "nav_cayman_law"
+  },
+  {
+   "F": {
+    "parts": null,
+    "reason": "red_line:maturity_beyond_fund_term",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "H": {
+    "parts": null,
+    "reason": "red_line:maturity_beyond_fund_term",
+    "score": null,
+    "stage": "gate",
+    "verdict": "FAIL"
+   },
+   "authority": null,
+   "group": "12 Ellery Bay",
+   "hard_limit_violation": "red_line:maturity_beyond_fund_term",
+   "id": "nav_maturity_2035"
+  }
+ ]
+}

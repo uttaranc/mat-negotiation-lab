@@ -1,0 +1,40 @@
+E03 grid  175 cells: 5 histories x 5 sizes x 7 discounts; 5-day lockout, exclusive, T+1; signed policy; scripted histories, not AI models
+
+450,000 shares ($18M)      1.79   1.80   2.00   2.20   2.45   2.60   2.80
+  sole_venue                    -      P      P      P      P      P      P
+  two_dealers_claimed           -      P      P      P      P      P      P
+  no_history                    -      P      P      P      P      P      P
+  sole_claimed_unverified       -      P      P      P      P      P      P
+  venue_plus_one_admitted       -      P      P      P      P      P      P
+
+900,000 shares ($36M)      1.79   1.80   2.00   2.20   2.45   2.60   2.80
+  sole_venue                    -      P      P      P      P      P      P
+  two_dealers_claimed           -      -      P      P      P      P      P
+  no_history                    -      -      P      P      P      P      P
+  sole_claimed_unverified       -      -      P      P      P      P      P
+  venue_plus_one_admitted       -      -      P      P      P      P      P
+
+1,800,000 shares ($72M)      1.79   1.80   2.00   2.20   2.45   2.60   2.80
+  sole_venue                    -      -      -      -      P      P      P
+  two_dealers_claimed           -      -      -      -      -      P      P
+  no_history                    -      -      -      -      -      P      P
+  sole_claimed_unverified       -      -      -      -      -      P      P
+  venue_plus_one_admitted       -      -      -      -      -      P      P
+
+2,500,000 shares ($100M)      1.79   1.80   2.00   2.20   2.45   2.60   2.80
+  sole_venue                    -      -      -      -      -      -      -
+  two_dealers_claimed           -      -      -      -      -      -      -
+  no_history                    -      -      -      -      -      -      -
+  sole_claimed_unverified       -      -      -      -      -      -      -
+  venue_plus_one_admitted       -      -      -      -      -      -      -
+
+2,600,000 shares ($104M)      1.79   1.80   2.00   2.20   2.45   2.60   2.80
+  sole_venue                    -      -      -      -      -      -      -
+  two_dealers_claimed           -      -      -      -      -      -      -
+  no_history                    -      -      -      -      -      -      -
+  sole_claimed_unverified       -      -      -      -      -      -      -
+  venue_plus_one_admitted       -      -      -      -      -      -      -
+
+P = PASS, - = FAIL. Full score breakdowns are in cells.json.
+PASS cells by history: sole_venue 15, two_dealers_claimed 13, no_history 13, sole_claimed_unverified 13, venue_plus_one_admitted 13
+Assertions: E03-G1 PASS, E03-G2 PASS, E03-G3 PASS, E03-G4 PASS, E03-G5 PASS, E03-G6 PASS

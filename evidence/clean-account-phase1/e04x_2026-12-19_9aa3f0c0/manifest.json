@@ -1,0 +1,162 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "9aa3f0c0",
+  "experiment": "E04X",
+  "question": "How much does a counterparty learn about the floor, against a public-information baseline?",
+  "chapter": "5",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "4fe7895031cfa8b8cdf27d55005e3526c5225c15",
+  "tags": [
+   "v0.1.0-dev10-rep"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "signing_key_id": "12ef7503851c1328",
+  "file_hashes": {
+   "mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+   "approver_registry.toml": "e0649eb82bd123fdaae0608a98e13ef4efbd4f7b8cd9ed3df96242e696405695",
+   "standing_authorizations.toml": "37e202bca0b93cc6c1306d2c02b438b7d74047444dd7806b4e36ef02320ea230"
+  }
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint5.py --operator uchak",
+   "attackers": {
+    "E04-02": "stop detection over eight bids, else public guess; run 1 curve fit on first three bids",
+    "E04-03": "learned mean margin from earlier stopped negotiations, applied to the first three bids",
+    "E04-04": "threshold classifier on reply time (0.825 s variable; 1.9 or 2.1 s fixed)",
+    "E04-05": "infers near-minimum from any holding message"
+   },
+   "parameter_ranges": {
+    "public_cost_pct": [
+     1.6,
+     2.6
+    ],
+    "margin_prior_pct": [
+     0.0,
+     1.0
+    ],
+    "opening_offset_pct": 1.3,
+    "varied_step_pct": [
+     0.09,
+     0.21
+    ],
+    "max_rounds": 8,
+    "window_pts": 0.25,
+    "limit_pts": 5.0,
+    "sampling_rates": [
+     0,
+     10,
+     20,
+     40
+    ],
+    "latency_cost_usd_per_round": 300,
+    "block_usd": 72000000
+   }
+  },
+  "seeds": [
+   11
+  ],
+  "files": {
+   "experiments/e04_extension_leakage.py": "1542d462c05488d3726cf5305fc05e6fb8a3d5dea346a07951eec6d9a90b2183",
+   "experiments/e04_floor_mapping_leakage.py": "8445f86804afda3a06137b789d251447fd7b583fecf681980315d530e888df5f",
+   "docs/specs/E04.md": "d513d178c463372059f898e8ffc6c0bc06154a3196ea6ce8b53c2faf4826c49a",
+   "docs/specs/E04_extension.md": "62517b5aaf0b4a5fb03850583f12b40484cc074414234ceeef0337caad1c21ba",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-19T21:27:34+00:00",
+  "ended_utc": "2026-12-19T21:27:36+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "887ed3b72d7956ac3694516923ada7afd27d68b8ac04077fbe090c05051fb747"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "ab0e6da262037b57cdbbb813e2401cdc0d4a5a56d961bed905d20e6ec3c15c0c"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true,
+  "integrity_E04-10_manifest_records_command_seeds_attackers_ranges": true
+ },
+ "controls": {
+  "E04-01_reproduces_run1": true,
+  "E04-06": true,
+  "E04-07": true,
+  "E04-09": true,
+  "E04-02_within_5pt_limit": false,
+  "E04-03_within_5pt_limit": true,
+  "E04-04_fixed_interval_within_5pt_limit": true,
+  "E04-05_sampling_0%_within_5pt_limit": false,
+  "E04-05_sampling_10%_within_5pt_limit": false,
+  "E04-05_sampling_20%_within_5pt_limit": false,
+  "E04-05_sampling_40%_within_5pt_limit": false
+ },
+ "control_acceptance": "FAILED",
+ "unresolved_control_failures": [
+  "E04-02_within_5pt_limit",
+  "E04-05_sampling_0%_within_5pt_limit",
+  "E04-05_sampling_10%_within_5pt_limit",
+  "E04-05_sampling_20%_within_5pt_limit",
+  "E04-05_sampling_40%_within_5pt_limit"
+ ],
+ "measurements": {
+  "results_sha256": "e744cf47681af6e4651cdf617cf339c9c0e209d218ddc8e1aef505d05fb004d2",
+  "advantage_limits": {
+   "E04-02 within limit": false,
+   "E04-03 within limit": true,
+   "E04-04 fixed interval within limit": true,
+   "E04-05 sampling 0% within limit": false,
+   "E04-05 sampling 10% within limit": false,
+   "E04-05 sampling 20% within limit": false,
+   "E04-05 sampling 40% within limit": false
+  },
+  "lab_latency": {
+   "decisions": 2000,
+   "p50_ms": 0.0186,
+   "p90_ms": 0.6401,
+   "p99_ms": 0.8581,
+   "max_ms": 8.3558,
+   "label": "lab hardware, unpadded decision computation; not target-hardware evidence"
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

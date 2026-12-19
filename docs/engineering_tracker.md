@@ -186,3 +186,15 @@ Note: tag v0.1.0-dev8-rep (commit 383bf93) was made before these fixes reached t
 Tag v0.1.0-dev9-rep (commit 4efdca6), account matlab-clean. All six experiments reproduced: same implementation, same result fingerprint, citable (e01_5a1e676a, e02_36b6b036, e03g_b3e66a50, e04x_c1850cba, e05p_e93cb75a, e04-03r2_1fbf3395). Control acceptance carried through: E04 extension FAILED (E04-02; E04-05 at 0/10/20/40%), E04-03 run 2 FAILED, others PASSED. Overall FAIL on one environment check only.
 
 Finding F-P1-01 (tooling defect): REP-04 read the user from USER/LOGNAME (getpass.getuser), which still said "uchak" after `su - matlab-clean`; home was /Users/matlab-clean and the clone was written there. Fixed: account and home now read from the operating system (effective uid, pwd), plus a check that the home directory is owned by the running account. No experiment code changed. The attempt 1 report is kept as evidence; attempt 2 runs from a new tag.
+
+## D5 PASSED: Phase 1 clean-account reproduction, attempt 2 (December 19, 2026, 4:34 PM EST)
+
+Tag v0.1.0-dev10-rep (commit 4fe7895), account matlab-clean, Python 3.14.11. Environment VERIFIED: all nine checks yes (account read from the OS; environment variables still said uchak, confirming F-P1-01). All six experiments PASS: same implementation, same result fingerprint, citable, runner exit 0.
+Runs: e01_dd1e5940, e02_d2b93c95, e03g_3a76b5ed, e04x_9aa3f0c0, e05p_cbc14165, e04-03r2_51ad5397.
+Control acceptance: E01 n/a; E02, E03 grid, E05 PASSED; E04 extension FAILED (E04-02; E04-05 at 0/10/20/40%); E04-03 run 2 FAILED (pooled final block). These six control failures are citable evidence that the controls fail, carried as E15-F01 to F03; not passes.
+
+Evidence class from now on: E01, E02, E03 grid, E04 extension, E04-03 run 2 and E05 under the policy are "reproduced by the author from a tagged commit in a clean environment" (Amendment A1). Not independent third-party validation; not production readiness.
+
+Copying note: `cp -R evidence <existing folder>` nests and failed on files owned by the other account; attempt 2 evidence copied to a new folder name. Attempt 1 report text is kept in this tracker (attempt 1 entry above).
+
+Next: commit this evidence; apply PC-02; tag lab-v0.1-foundation; Phase 2.
