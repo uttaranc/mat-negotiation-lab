@@ -22,6 +22,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from matlab.policyfile import FILES, PUBLIC_KEY_FILE, load_bundle, sign_file  # noqa: E402
+from matlab.release_config import COMMITTEE_FILE, EXTRA_FILES, load_release_config  # noqa: E402
 
 KEYS = Path(os.environ.get("MAT_LAB_KEYS", str(Path.home() / ".mat-lab-keys")))
 
@@ -46,18 +47,21 @@ def main() -> int:
         print("Refusing: the keys folder must be outside the repository.")
         return 2
     pdir = ROOT / "policy"
-    registry = pdir / "approver_registry.toml"
-    text = registry.read_text(encoding="utf-8")
-    text = re.sub(r'public_key = "GENERATE:([A-Za-z0-9_-]+)"',
-                  lambda m: f'public_key = "{_pub(_key(KEYS / "approvers" / (m.group(1) + ".pem")))}"', text)
-    registry.write_text(text, encoding="utf-8")
+    for keyed in ("approver_registry.toml", COMMITTEE_FILE):
+        path = pdir / keyed
+        text = path.read_text(encoding="utf-8")
+        text = re.sub(r'public_key = "GENERATE:([A-Za-z0-9_-]+)"',
+                      lambda m: f'public_key = "{_pub(_key(KEYS / "approvers" / (m.group(1) + ".pem")))}"', text)
+        path.write_text(text, encoding="utf-8")
     signer = _key(KEYS / "policy_signing.pem")
     (pdir / PUBLIC_KEY_FILE).parent.mkdir(exist_ok=True)
     (pdir / PUBLIC_KEY_FILE).write_text(_pub(signer) + "\n", encoding="utf-8")
-    for name in FILES:
+    for name in FILES + EXTRA_FILES:
         sign_file(pdir / name, signer)
     b = load_bundle(pdir)
-    print(f"Signed {len(FILES)} files with key {b.signing_key_id}. Policy {b.policy.version}, "
+    cfg, _ = load_release_config(pdir, b)
+    print(f"Release policy {cfg.version}, message types {cfg.protocol_version}.")
+    print(f"Signed {len(FILES) + len(EXTRA_FILES)} files with key {b.signing_key_id}. Policy {b.policy.version}, "
           f"sha256 {b.policy.sha256[:16]}..., {len(b.approvers)} approvers, {len(b.standing)} standing record(s).")
     print(f"Private keys: {KEYS} (outside the repository; back it up, never commit it)")
     return 0

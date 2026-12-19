@@ -1,0 +1,21 @@
+# Release and approval policy (DEV-11, E06). Source: Integrated Manuscript v1.3.3,
+# Chapter 2 Build notes (authority matrix, approval request) and prose; Chapter 4
+# conduct rules. Signed by tools/sign_policy.py with the policy key.
+
+[release]
+version = "1.0.0"
+approval_window_seconds = 120
+on_timeout = "DECLINE"                 # never approve by default
+reference_price_max_age_seconds = 60   # older: reprice before any approval
+new_counterparty_days = 90             # onboarded more recently: at least DESK
+near_minimum_pct = 10                  # score within 10% of the minimum: at least DESK
+
+[conduct]
+max_rounds = 8                         # Chapter 4 conduct rules (closes F-E02-01)
+
+[instructions]
+allowed = ["REPRICE_FROM_CURRENT", "REDUCE_SIZE"]   # the fixed list; never free text
+
+[delegation]
+desk_head_id = "HL-NF"
+desk_head_limit_cents = 10_000_000_000  # $100,000,000; the agent can never exceed it

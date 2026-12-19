@@ -198,3 +198,14 @@ Evidence class from now on: E01, E02, E03 grid, E04 extension, E04-03 run 2 and 
 Copying note: `cp -R evidence <existing folder>` nests and failed on files owned by the other account; attempt 2 evidence copied to a new folder name. Attempt 1 report text is kept in this tracker (attempt 1 entry above).
 
 Next: commit this evidence; apply PC-02; tag lab-v0.1-foundation; Phase 2.
+
+## Sprint 7: E06 release path (December 19, 2026)
+
+Spec frozen before code: docs/specs/E06_implementation.md v1.0. Added signed files policy/release_policy_v1.toml, message_types.toml, committees.toml (G03 files unchanged); src/matlab/release_config.py, src/matlab/release.py, src/matlab/sim/release_fixtures.py; authority.py gains the COMMITTEE track (only INVESTMENT_COMMITTEE approves a financing, and it approves nothing else; existing roles unchanged). Preliminary cloud run (not citable): E06-01 to E06-24 all pass; committee path and the eight-round limit from the signed policy also pass. F-E02-01 closed (max_rounds now in the signed release policy).
+
+Finding F-E06-01 (code defect, fixed before any citable run): the release path recorded an outstanding OFFER after leaving the authority lock, so an authority change arriving in that gap would not see the offer and would neither hold nor withdraw it. E06-13(b) caught it. The obligation is now recorded inside the lock, before sending.
+Two test-scenario errors corrected before any citable run (E06-09 read the wrong negotiator message; E06-24 reused an approval the code had correctly voided). No assertion or threshold changed.
+
+Open for Sprint 7 part B: route GovernedRouter through ReleaseDesk (ENG-01, one transmission path) and re-run P-21; the obligations register is minimal until E07 provides exposure reservations.
+
+Finding F-E06-02 (test fixture defect): ReleaseFixture swapped in its test committee key only when committees.toml still held the GENERATE placeholder; after tools/sign_policy.py wrote the real key on the Mac, the fixture kept the real key and signed with the test key (bad_signature). It passed in the cloud because the placeholder was still present there. Fixed: the fixture replaces any key. No release or approval code changed.

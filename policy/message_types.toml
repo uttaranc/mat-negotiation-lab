@@ -1,0 +1,18 @@
+# Message types and the binding flag (Chapter 2). Version auth-v1.0. Signed.
+version = "auth-v1.0"
+
+[types.INDICATION]
+binding = "false"
+
+[types.OFFER]
+binding = "on_acceptance"
+valid_for_seconds = 30
+irrevocable_in_window = true
+requires_approval = true
+
+[types.ACCEPT]
+binding = "true"
+requires_approval = true
+
+[types.WITHDRAW]
+binding = "false"

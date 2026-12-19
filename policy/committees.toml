@@ -1,0 +1,9 @@
+# Investment committees (Chapters 2, 4, 7): the only approvers of a binding
+# financing. Illustrative. tools/sign_policy.py fills the public key.
+
+[[committee]]
+id = "EB-IC"
+name = "Ellery Bay investment committee"
+role = "INVESTMENT_COMMITTEE"
+active = true
+public_key = "170b82a654384561956516d53223302287c92835040fbf6c663c9207825c4b1c"

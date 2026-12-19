@@ -18,10 +18,12 @@ class Authority(IntEnum):
     STANDING = 1
     DESK = 2
     RISK = 3
+    COMMITTEE = 4      # a binding financing: the investment committee only (E06, Ch 2, 4, 7)
     PROHIBITED = 9
 
 
-ROLE_AUTHORITY = {"DESK_LEAD": Authority.DESK, "RISK_OFFICER": Authority.RISK}
+ROLE_AUTHORITY = {"DESK_LEAD": Authority.DESK, "RISK_OFFICER": Authority.RISK,
+                  "INVESTMENT_COMMITTEE": Authority.COMMITTEE}
 # Chapter 2: an OFFER binds the firm if accepted in time, so it needs the same
 # approval as an ACCEPT of the same size (E06-02, decision D1).
 BINDING_TYPES = frozenset({"OFFER", "ACCEPT"})
@@ -54,4 +56,7 @@ def requires_release_authorization(message_type: str) -> bool:
 def can_authorize(role: str, required: Authority) -> bool:
     if required is Authority.PROHIBITED:
         return False                 # no role, at any level, by any route
+    if required is Authority.COMMITTEE or role == "INVESTMENT_COMMITTEE":
+        # a separate track: only the committee approves a financing, and it approves nothing else
+        return required is Authority.COMMITTEE and role == "INVESTMENT_COMMITTEE"
     return ROLE_AUTHORITY.get(role, 0) >= required
