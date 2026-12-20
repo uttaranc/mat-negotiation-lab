@@ -194,6 +194,20 @@ class EligibilityService:
             return "reject:ineligible"
         return None
 
+    # ---------------------------------------------------------------- at transmission (IC-04, under the desk's lock)
+    def transmission_check(self, msg: dict, ctx: dict, now: float) -> Optional[str]:
+        """Evaluated against the source of truth, not the gate copy: a restriction received after the
+        release decision blocks a message that has not yet been stamped at the edge."""
+        if not self.reachable:
+            self._refuse("list_service_unreachable", "lists", msg.get("counterparty_lei"), ctx.get("deal"), now, "transmission")
+            return "refuse:list_service_unreachable"
+        bad = self.evaluate(self.state, msg["counterparty_lei"], ctx["deal"], msg.get("security"), now,
+                            **ctx.get("eligibility_kw", {}))
+        if bad:
+            self._refuse(bad[0], bad[1], msg["counterparty_lei"], ctx["deal"], now, "transmission")
+            return "block:" + bad[0]
+        return None
+
     # ---------------------------------------------------------------- acceptance of a held offer (E11-08)
     def on_accept(self, desk, mid: str, edge_time: float) -> str:
         o = desk.offers.get(mid)

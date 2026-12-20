@@ -92,6 +92,9 @@ class Institution:
         self.holding_sent: List[str] = []
         self.stale_since: Optional[float] = None
         self.clearance_required = False
+        self.desk.require_transmission_checks = True                     # IC04-A
+        self.desk.pre_transmission_checks[:] = [lambda m, c, t: "block:stopped" if self.stopped else None,
+                                                self.elig.transmission_check]
         self.desk.pre_release_checks[:] = [self._stop_check, self._cap_check, self._protocol_check, self._uncertain_check,
                                            self._fresh_check, self.elig.release_check, self._match_check,
                                            self._exposure_check, self._record_check]

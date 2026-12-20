@@ -161,6 +161,17 @@ class GovernedRouter(OutboundRouter):
         self.onboarded_at: Dict[str, float] = {}
         self.gateway = _RouterGateway(self)
         self.desk = ReleaseDesk(gate.bundle, cfg, store, self.gateway)
+        # IC04-A: a governed configuration requires a check at transmission (eligibility re-read then)
+        self.desk.require_transmission_checks = True
+        self.desk.pre_transmission_checks.append(self._transmission_check)
+
+    def _transmission_check(self, msg, ctx, now):
+        s = self.gate.sessions.get(msg.get("negotiation_id"))
+        if s is None:
+            return "block:unknown_session"
+        if self.gate.eligibility.check(s.counterparty_lei, s.security) is None:
+            return "block:ineligible_at_transmission"
+        return None
 
     def _send(self, at, nid, msg):
         if msg.get("status") in BINDING_STATUSES and not self._binding_ok:

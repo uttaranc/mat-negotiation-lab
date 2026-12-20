@@ -113,6 +113,15 @@ class ReleaseDesk:
         # E11: checks run inside the atomic release step. Each returns None, "reject:<reason>"
         # or "refuse:<reason>". Empty by default, so E06 behavior is unchanged.
         self.pre_release_checks: List[Callable[[dict, dict, float], Optional[str]]] = []
+        # IC-04: checks run under the authority lock immediately before the edge stamp. A commitment exists at
+        # transmission, not at the release decision. Each returns None, "block:<reason>" or "refuse:<reason>".
+        # Empty by default, so earlier behavior is unchanged.
+        self.pre_transmission_checks: List[Callable[[dict, dict, float], Optional[str]]] = []
+        self.after_decision: Optional[Callable[[], None]] = None   # test hook, between decision and transmission
+        self.not_sent: Dict[str, dict] = {}
+        # IC04-A: a governed configuration sets this, and the desk then refuses to transmit without checks.
+        self.require_transmission_checks = False
+        self._verify_hook: Optional[Callable] = None                  # test hook (IC04-G)
 
     # -------------------------------------------------------------- negotiator view (E06-10)
     def _tell(self, token: str, instruction: Optional[str] = None) -> dict:
@@ -236,12 +245,12 @@ class ReleaseDesk:
                 return self._requeue(ticket, msg, ctx, res.tier, e.reason, now)
             self.queue.pop(ticket, None)
             self.released[ticket] = {"approval_id": approval_id, "at": now, "tier": res.tier.name,
-                                     "policy_sha256": self.bundle.policy.sha256}
+                                     "policy_sha256": self.bundle.policy.sha256, "cfg_sha256": self.cfg.sha256}
             # F-E06-01: the obligation is recorded inside the authority lock, before sending, so an
             # authority change arriving after the lock is released always sees the outstanding offer.
             mt = self.cfg.message_types[msg["type"]]
             if msg["type"] == "OFFER":
-                self.offers[msg["message_id"]] = {"type": "OFFER", "state": "OPEN", "sent_at": now,
+                self.offers[msg["message_id"]] = {"type": "OFFER", "state": "OPEN", "sent_at": now, "transmitted": False,
                                                   "expires_at": now + mt.valid_for_seconds,
                                                   "irrevocable_until": now + mt.valid_for_seconds if mt.irrevocable_in_window else now,
                                                   "tier": res.tier, "msg": msg, "ctx": ctx, "exposure_held": True,
@@ -251,8 +260,130 @@ class ReleaseDesk:
                                                   "policy_sha256": self.bundle.policy.sha256}
             if self.during_release:
                 self.during_release()
-        self._send(msg, now)                                         # outside the lock, fixed message ID
-        return "RELEASED"
+            # F-IC04-10: decision, check at transmission and edge stamp form one critical section, so a
+            # concurrent authority or list change either lands before the decision or waits for the stamp.
+            if self.after_decision:
+                hook, self.after_decision = self.after_decision, None
+                hook()
+            return self._transmit(ticket, msg, ctx, res.tier, now)
+
+    def _tx_time(self, now: float) -> float:
+        """IC04-B: the transmission time is the gateway's clock where it has one, never earlier than the decision."""
+        g = getattr(self.gateway, "now", None)
+        return max(now, g) if isinstance(g, (int, float)) and g else now
+
+    def _authority_current(self, ticket, msg, ctx, now) -> Optional[str]:
+        """PC04-01: unconditional verification at transmission time, whether or not any version changed:
+        the commitment as authority now resolves it, the approval it was released under, and the message's
+        own validity. Any error counts as a refusal (fail closed)."""
+        try:
+            if self._verify_hook is not None:
+                self._verify_hook(ticket, msg, ctx, now)
+            rel = self.released.get(ticket, {})
+            if now > float(msg.get("expires_at", now)):
+                return "block:message_expired_before_transmission"
+            res = resolve(self.bundle, self.cfg, msg, ctx, now)
+            if res.action == "REJECT":
+                return "block:" + (res.reasons[0] if res.reasons else "prohibited")
+            if res.action in ("REPRICE", "REFER"):
+                return "refuse:" + (res.reasons[0] if res.reasons else res.action.lower())
+            if res.tier is not None and rel.get("tier") and res.tier > Authority[rel["tier"]]:
+                return "refuse:authority_narrowed"
+            why = self.store.verify_at_transmission(rel.get("approval_id"), self.bundle, msg, now)
+            if why:
+                return ("block:" if why == "prohibited" else "refuse:") + why
+        except Exception as e:                                          # cannot establish: do not send
+            return "refuse:verification_unavailable:" + type(e).__name__
+        return None
+
+    def _checks_at_transmission(self, ticket, msg, ctx, now) -> Optional[str]:
+        if self.require_transmission_checks and not self.pre_transmission_checks:
+            return "refuse:no_transmission_checks"                    # IC04-A: fail closed
+        why = self._authority_current(ticket, msg, ctx, now)
+        if why:
+            return why
+        for check in self.pre_transmission_checks:
+            verdict = check(msg, ctx, now)
+            if verdict:
+                return verdict
+        return None
+
+    def _not_sent(self, ticket, msg, ctx, tier, verdict, now, proved: bool) -> str:
+        mid = msg["message_id"]
+        kind, why = verdict.split(":", 1)
+        o = self.offers.get(mid)
+        if proved:
+            self.store.record_transmission(mid, "NOT_SENT", now)
+            if o is not None:
+                o["state"], o["exposure_held"] = "NOT_SENT", False         # proved never sent
+            self.trades.pop(mid, None)
+        self.not_sent[mid] = {"reason": why, "at": now, "kind": kind, "proved": proved}
+        self.released[ticket]["not_sent"] = why
+        if kind == "refuse":
+            if proved:
+                self._requeue(ticket, msg, ctx, tier, why, now)
+                return "NOT_SENT_REQUEUED:" + why
+            return "UNCERTAIN_STOPPED:" + why
+        self.rejected[ticket] = why
+        self.person.append({"event": "blocked_before_transmission", "message_id": mid, "reason": why, "at": now,
+                            "to": "compliance"})
+        return ("NOT_SENT:" if proved else "UNCERTAIN_STOPPED:") + why
+
+    def _transmit(self, ticket, msg, ctx, tier, now) -> str:
+        """IC-04: every attempt is checked and stamped under the authority lock, at the transmission time.
+        A list or authority change either lands before the check (and is seen) or waits until the message
+        is stamped. Transmission is an engineering boundary, not necessarily the legal moment a contract binds."""
+        mid = msg["message_id"]
+        payload = {"type": msg["type"], "terms": msg.get("terms", {})}
+        with self.lock:
+            for attempt in range(3):                                  # resend with the same ID, never re-approve
+                tx = self._tx_time(now)
+                verdict = self._checks_at_transmission(ticket, msg, ctx, tx)
+                if verdict:
+                    # IC04-D: before the first attempt nothing can have left; after a failed attempt it may have
+                    proved = attempt == 0
+                    if not proved:
+                        try:
+                            self.store.record_transmission(mid, "UNCERTAIN", tx)
+                        except ValueError:
+                            pass
+                    return self._not_sent(ticket, msg, ctx, tier, verdict, tx, proved)
+                try:
+                    self.gateway.send(mid, payload)
+                    self.store.record_transmission(mid, "TRANSMITTED", tx)
+                    if mid in self.offers:
+                        self.offers[mid]["transmitted"] = True
+                    return "RELEASED"
+                except ConnectionError:
+                    try:
+                        self.store.record_transmission(mid, "UNCERTAIN", tx)
+                    except ValueError:
+                        pass
+        raise ConnectionError("delivery failed after retries")
+
+    def reconcile_uncertain(self, now: float) -> Dict[str, str]:
+        """Resolve UNCERTAIN transmissions from the gateway's own record, and only when that record is
+        authoritative and complete (IC04-C). Otherwise the case stays unresolved and exposure stays held."""
+        out = {}
+        authoritative = bool(getattr(self.gateway, "record_complete", False))
+        with self.lock:
+            for ticket in list(self.released):
+                mid = ticket
+                try:
+                    current = self.store.transmission(mid)
+                except Exception:
+                    continue
+                if current != "UNCERTAIN":
+                    continue
+                if not authoritative:
+                    out[mid] = "UNRESOLVED"
+                    continue
+                outcome = "TRANSMITTED" if mid in getattr(self.gateway, "delivered", {}) else "NOT_SENT"
+                self.store.record_transmission(mid, outcome, now)
+                if outcome == "NOT_SENT" and mid in self.offers:
+                    self.offers[mid]["state"], self.offers[mid]["exposure_held"] = "NOT_SENT", False
+                out[mid] = outcome
+        return out
 
     def _requeue(self, ticket, msg, ctx, tier, reason, now) -> str:
         q = self.queue.get(ticket) or {"msg": msg, "ctx": ctx, "tier": tier, "reasons": [], "queued_at": now,
@@ -298,6 +429,8 @@ class ReleaseDesk:
             for mid, o in self.offers.items():
                 if o["type"] != "OFFER" or o["state"] != "OPEN":
                     continue
+                if o.get("transmitted") is False:                      # IC04-E: decided, not yet sent; the
+                    continue                                           # transmission check decides it
                 res = resolve(new_bundle, new_cfg, o["msg"], o["ctx"], o["sent_at"])
                 if res.action == "REJECT" or (res.tier is not None and res.tier > o["tier"]):
                     if now >= o["irrevocable_until"]:

@@ -244,6 +244,37 @@ class ApprovalStore:
             con.execute("UPDATE releases SET transmission=? WHERE message_id=?", (outcome, message_id))
             self._event(con, now, "transmission", None, message_id=message_id, outcome=outcome, previous=current)
 
+    def verify_at_transmission(self, approval_id: Optional[str], bundle: PolicyBundle, message: dict,
+                               now: float) -> Optional[str]:
+        """PC04-01: the approval a release consumed must still be valid at the moment of transmission:
+        not expired, approver still authorized, standing record still active. Read-only; None if valid."""
+        con = sqlite3.connect(self.path)
+        con.row_factory = sqlite3.Row
+        try:
+            row = None if approval_id is None else con.execute(
+                "SELECT * FROM approvals WHERE approval_id=?", (approval_id,)).fetchone()
+        finally:
+            con.close()
+        if row is None:
+            return "no_approval"
+        if fingerprint(message) != row["fingerprint"]:
+            return "fingerprint_mismatch"
+        if now > row["expires_at"]:
+            return "approval_expired_before_transmission"
+        if row["approver_id"] is not None and not self._approver_still_authorized(bundle, row):
+            return "approver_authority_revoked"
+        if row["standing_record_id"] is not None and not self._standing_still_active(bundle, row):
+            return "standing_record_suspended"
+        return None
+
+    def transmission(self, message_id: str) -> str:
+        con = sqlite3.connect(self.path)
+        row = con.execute("SELECT transmission FROM releases WHERE message_id=?", (message_id,)).fetchone()
+        con.close()
+        if row is None:
+            raise KeyError(message_id)
+        return row[0]
+
     def get(self, approval_id: str) -> dict:
         con = sqlite3.connect(self.path)
         con.row_factory = sqlite3.Row
