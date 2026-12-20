@@ -319,3 +319,22 @@ Findings and limits:
 - Chapter 7 says E15 "has not yet run". After this run that line, and check 15 ("every catalog entry passes", not met), need an evidence reconciliation entry; manuscript not edited in this sprint.
 
 Sprint 13 correction (December 19, 2026, 9:05 PM EST): pytest ran the full E15 replay at collection (2,140 requests plus 800 history-pair worlds), so the suite printed nothing for minutes. tests/test_e15.py now runs E15 with the first 300 requests and 50 history pairs; tools/run_sprint13.py still runs the full 2,140 and 200 pairs, and its run is the recorded evidence. Test count unchanged.
+
+## E15 run recorded (December 19, 2026, 9:09 PM EST)
+
+Run e15_2026-12-19_7e517253, tag v0.1.0-dev18-e15 (commit e0cc3ab), clean tree. Citable; control acceptance FAILED, as recorded in advance: unresolved row01_floor_mapping (E15-F01, F02) and row12_holding_frequency (E15-F03, lab addition). Rows 2 to 11 PASS; replay rule PASS on the full 2,140 requests and 200 history pairs, every must-be-zero count zero; failing rows match the recorded set; rerun identical. Stage result under Chapter 7: FAILS (any failing entry fails the stage). No limit changed. Suite before commit: 369 passed, 3 xfailed in 12.33 s after the sample correction. Evidence commit d9f3405, pushed. Evidence class: recorded run; clean-account reproduction batched with later Phase 2 runs.
+
+Open: evidence reconciliation for Chapter 7 (Note 6 status line "experiment E15 has not yet run"; check 15 "every catalog entry passes" not met). Manuscript not edited.
+
+## Sprint 14: E13 two firms' gates matching terms (DEV-18; ENG-15), December 19, 2026
+
+Spec docs/specs/E13_implementation.md v1.0 frozen before code (Chapter 11 values: rulebook rb-1.0 signed by both, standard 2.3, 30-day notice and conformance rerun, 30 s window, 0.5 s tolerance, cure days on USNY, 40-negotiation joint test; lab values: Stannard London-funded facilities on GBLO+USNY as the configuration error, 2.0 s reply interval, gateway offsets +0.3 s and -0.2 s, Ed25519 keys registered per firm with revocation times). New: src/matlab/twofirms.py (Registry, Firm with its own names, units, gate, private record, rulebook copy and inboxes; open_session, match, amend, acceptance, resolve_dispute, reconcile, adopt_version), experiments/e13_two_firms.py, tools/run_sprint14.py, tests/test_e13.py (18 tests).
+
+Cloud check: 16 of 16 pass. Chapter 11 joint test: 39 of 40 matched; the 40th, the only London-funded facility, blocked at cure_days on both sides (Stannard GBLO+USNY, Ellery Bay USNY). E13-05 measurement: 800 messages, no private field or word; reply times all 2.0 s, timing classifier 74.0% against a 74.0% base rate (+0.0 pts). Rerun identical. Fault injection: 25 deliberate defects in twofirms.py; 22 caught at first; the three missed (receiver not checking the rulebook fingerprint, a matching record reusable on one side, the send-side field filter off) were each covered by tightening E13-12, E13-01 and E13-05, then caught.
+
+Findings and limits:
+- F-E13-01 (real, fixed before any run): Ellery Bay's spread in percent (6.40) normalized to "640.00" bps and Stannard's to "640"; the same value failed to match. Normalization now writes one canonical text for every number. This is the Pellan lesson at the number level: matching compares text, so the normalized form must leave only one way to write a value.
+- Both firms run in one process from one codebase; independence is in configuration (names, units, calendars, limits, clocks, keys), not in separate implementations. It cannot show that a real counterparty's systems behave as the rulebook says (Chapter 11).
+- Acknowledgment stamps are signed by the receiver's registered key; no external time source.
+- Exposure here is a per-firm hold table, not the E07 service; wiring is with E10.
+- Competitor-information governance in the pack is not tested here; it belongs to E14.
