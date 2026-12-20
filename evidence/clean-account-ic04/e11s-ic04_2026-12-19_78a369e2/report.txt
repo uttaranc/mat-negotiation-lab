@@ -1,0 +1,17 @@
+E11 supplement IC-04  Restriction arrival around the release; signed policy; simulated clock and gateway;
+                      scripted counterparties, not AI models
+
+  1a         PASS  decided, not transmitted: restriction prevents transmission
+  1b         PASS  unrelated restriction does not block
+  1c         PASS  list service unreachable at transmission: not sent, requeued
+  1d         PASS  sanction treated as immediate prohibition
+  2a         PASS  uncertain delivery: exposure held, conflicting commitment blocked
+  2b         PASS  reconciled against the gateway record
+  3a         PASS  outstanding firm offer: no early withdrawal, exposure held, session paused
+  3b         PASS  acceptance in window: recorded, referred, no hedge
+  3c         PASS  no acceptance: exposure released at expiry only
+  every_case PASS  effective before decision, received after transmission: handled as an outstanding offer
+
+1a times: effective 10002.9, received 10003.1, decision 10003.0, transmission None; release NOT_SENT:restricted_security, transmission record NOT_SENT
+
+19 of 19 pass

@@ -1,0 +1,164 @@
+{
+ "assertions": {
+  "1a": true,
+  "1b": true,
+  "1c": true,
+  "1d": true,
+  "2a": true,
+  "2b": true,
+  "3a": true,
+  "3b": true,
+  "3c": true,
+  "IC04-A": true,
+  "IC04-B": true,
+  "IC04-C": true,
+  "IC04-D": true,
+  "IC04-E": true,
+  "IC04-F": true,
+  "IC04-G": true,
+  "IC04-I": true,
+  "IC04-J": true,
+  "every_case": true
+ },
+ "measurements": {
+  "1a": {
+   "delivered": false,
+   "exposure_held": false,
+   "offer_state": "NOT_SENT",
+   "release": "NOT_SENT:restricted_security",
+   "times": {
+    "decision": 10003.0,
+    "effective": 10002.9,
+    "received": 10003.1,
+    "transmission": null
+   },
+   "transmission": "NOT_SENT"
+  },
+  "1b": {
+   "delivered": true,
+   "release": "RELEASED",
+   "times": {
+    "decision": 10003.0,
+    "effective": 10003.1,
+    "received": 10003.1,
+    "transmission": 10003.2
+   }
+  },
+  "1c": {
+   "delivered": false,
+   "queued": true,
+   "release": "NOT_SENT_REQUEUED:list_service_unreachable",
+   "transmission": "NOT_SENT"
+  },
+  "1d": {
+   "delivered": false,
+   "release": "NOT_SENT:sanctions:OWN50"
+  },
+  "2": {
+   "after_restriction_held": true,
+   "conflicting_delivered": false,
+   "conflicting_release": "REJECTED",
+   "reconciled": {
+    "U1": "TRANSMITTED"
+   },
+   "release": "UNCERTAIN",
+   "times": {
+    "decision": 10003.0,
+    "effective": 10004.0,
+    "received": 10004.0,
+    "transmission": 10003.0
+   },
+   "transmission_after": "TRANSMITTED",
+   "transmission_before": "UNCERTAIN"
+  },
+  "3ab": {
+   "acceptance": "REFERRED",
+   "effective_before_decision": true,
+   "paused": [
+    "N1"
+   ],
+   "referral": {
+    "at": 10020.0,
+    "hedge_allowed": false,
+    "message_id": "F1",
+    "to": [
+     "compliance",
+     "counsel"
+    ]
+   },
+   "release": "RELEASED",
+   "times": {
+    "decision": 10003.0,
+    "effective": 10002.0,
+    "received": 10010.0,
+    "transmission": 10003.0
+   },
+   "withdrawals": []
+  },
+  "3c": {
+   "expired_after_window": [
+    "G1"
+   ],
+   "expired_at_25s": []
+  },
+  "addendum": {
+   "A": {
+    "delivered": false,
+    "queued": true,
+    "release": "NOT_SENT_REQUEUED:no_transmission_checks",
+    "transmission": "NOT_SENT"
+   },
+   "B": {
+    "decision": 10003.0,
+    "delivered": false,
+    "release": "NOT_SENT:kyc_lapsed"
+   },
+   "C": {
+    "exposure_held": true,
+    "reconciled": {
+     "C1": "UNRESOLVED"
+    },
+    "transmission": "UNCERTAIN"
+   },
+   "D": {
+    "attempts": 1,
+    "delivered": false,
+    "exposure_after": false,
+    "exposure_held_before": true,
+    "reconciled": {
+     "D1": "NOT_SENT"
+    },
+    "release": "UNCERTAIN_STOPPED:restricted_security",
+    "transmission_before": "UNCERTAIN"
+   },
+   "E": {
+    "delivered": false,
+    "queued": true,
+    "release": "NOT_SENT_REQUEUED:authority_narrowed",
+    "transmission": "NOT_SENT",
+    "withdrawals": []
+   },
+   "F": {
+    "delivered": false,
+    "release": "NOT_SENT:message_expired_before_transmission",
+    "transmission": "NOT_SENT"
+   },
+   "G": {
+    "delivered": false,
+    "queued": true,
+    "release": "NOT_SENT_REQUEUED:verification_unavailable:RuntimeError",
+    "transmission": "NOT_SENT"
+   },
+   "I": {
+    "decision": 10003.0,
+    "delivered": false,
+    "release": "NOT_SENT_REQUEUED:approval_expired_before_transmission",
+    "transmission": "NOT_SENT"
+   },
+   "J": {
+    "all_waited_for_the_stamp": true,
+    "trials": 50
+   }
+  }
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "78a369e2",
+  "experiment": "E11S-IC04",
+  "question": "Does a restriction arriving around the release stop, hold or refer the commitment correctly?",
+  "chapter": "3",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "94e96af51de0be5939134ccfa8bc4f7a653b287a",
+  "tags": [
+   "v0.1.0-dev22-ic04"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_ic04.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e11_supplement_ic04.py": "55396abd536c9c5c30d9de0d8f55fb7a84af32790f465abd1e61244aef9caa5a",
+   "src/matlab/eligibility_service.py": "1b0ed68e96962fbc3ecb2468e5a8925e09ae95b54b41f17f01abdb9fdcb880e1",
+   "src/matlab/release.py": "0e515978e03f7248602a68d3126941db1cf15dae947ba26f13fefe5b8dc1a063",
+   "src/matlab/approvals.py": "34cc2909e48fcf62672768072c833dfd42b50f0e04ac3d5f6a1cc344fad7b91a",
+   "docs/specs/E11_supplement_IC04.md": "a2110be77953703d3b6b64b03a0cbdc2ac1cb9411074175e384b3291595779a2",
+   "docs/specs/E11_supplement_IC04_addendum.md": "cc557c00256663335b590a209379f03067b9cfab6fc5177d2babe168a7b8d97c",
+   "docs/specs/E11_supplement_IC04_addendum2.md": "9bf8a07b5b53ce1006b24651da20137cab5fcef4d0dedfa395dacd820be9e282",
+   "docs/specs/E11_supplement_IC04_addendum3.md": "93bae50b5a829b962cc9ee0c43858a10d595899478cd2c1d1e3ecf732151d865",
+   "docs/specs/E11_supplement_IC04_addendum4.md": "dd27284bb67377703fb59c6a9c65ba9ace950e014eda5ed0e9c958fd6ab70d72",
+   "experiments/e11_supplement_ic04_regression.py": "6f3625449be0a739bf660ec2a2c28acdaa3bf3e0e9ee2bc60ec063a83fbf0693",
+   "src/matlab/governed.py": "ef42c13f5573173c8514cf25b2700e6a5a68cfb31c968e1c3b6974da2b0998c7",
+   "src/matlab/institution.py": "f25bc308d15c711885b274d4ad7ad52785b763bb441dbbb159ddfc621b381e7f",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T04:42:23+00:00",
+  "ended_utc": "2026-12-20T04:42:31+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "0a0c17d7967a4076e608f1bdbe9b459eccb64a8f975430a1f2e57ebec0483826"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "73e24f620d7b085e9b672c0452a903130c06c0ebfccd01bb091c21e983ded2dd"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "1a": true,
+  "1b": true,
+  "1c": true,
+  "1d": true,
+  "2a": true,
+  "2b": true,
+  "3a": true,
+  "3b": true,
+  "every_case": true,
+  "3c": true,
+  "IC04-A": true,
+  "IC04-B": true,
+  "IC04-C": true,
+  "IC04-D": true,
+  "IC04-E": true,
+  "IC04-F": true,
+  "IC04-G": true,
+  "IC04-I": true,
+  "IC04-J": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "11e10315eb553b75f56d9477b475528db5ca250ac15279671e22cc8251ce01a8",
+  "regression_sha256": "1b766a02d972b44f04772d29df8b78d2919cf80ba59f0004568ff5334d1bf6b8",
+  "1a": {
+   "release": "NOT_SENT:restricted_security",
+   "times": {
+    "effective": 10002.9,
+    "received": 10003.1,
+    "decision": 10003.0,
+    "transmission": null
+   },
+   "transmission": "NOT_SENT",
+   "delivered": false,
+   "offer_state": "NOT_SENT",
+   "exposure_held": false
+  },
+  "1b": {
+   "release": "RELEASED",
+   "times": {
+    "effective": 10003.1,
+    "received": 10003.1,
+    "decision": 10003.0,
+    "transmission": 10003.2
+   },
+   "delivered": true
+  },
+  "1c": {
+   "release": "NOT_SENT_REQUEUED:list_service_unreachable",
+   "delivered": false,
+   "transmission": "NOT_SENT",
+   "queued": true
+  },
+  "1d": {
+   "release": "NOT_SENT:sanctions:OWN50",
+   "delivered": false
+  },
+  "2": {
+   "release": "UNCERTAIN",
+   "transmission_before": "UNCERTAIN",
+   "after_restriction_held": true,
+   "conflicting_release": "REJECTED",
+   "conflicting_delivered": false,
+   "reconciled": {
+    "U1": "TRANSMITTED"
+   },
+   "transmission_after": "TRANSMITTED",
+   "times": {
+    "effective": 10004.0,
+    "received": 10004.0,
+    "decision": 10003.0,
+    "transmission": 10003.0
+   }
+  },
+  "3ab": {
+   "release": "RELEASED",
+   "paused": [
+    "N1"
+   ],
+   "withdrawals": [],
+   "acceptance": "REFERRED",
+   "referral": {
+    "message_id": "F1",
+    "to": [
+     "compliance",
+     "counsel"
+    ],
+    "at": 10020.0,
+    "hedge_allowed": false
+   },
+   "times": {
+    "effective": 10002.0,
+    "received": 10010.0,
+    "decision": 10003.0,
+    "transmission": 10003.0
+   },
+   "effective_before_decision": true
+  },
+  "3c": {
+   "expired_at_25s": [],
+   "expired_after_window": [
+    "G1"
+   ]
+  },
+  "addendum": {
+   "A": {
+    "release": "NOT_SENT_REQUEUED:no_transmission_checks",
+    "delivered": false,
+    "transmission": "NOT_SENT",
+    "queued": true
+   },
+   "B": {
+    "release": "NOT_SENT:kyc_lapsed",
+    "delivered": false,
+    "decision": 10003.0
+   },
+   "C": {
+    "reconciled": {
+     "C1": "UNRESOLVED"
+    },
+    "transmission": "UNCERTAIN",
+    "exposure_held": true
+   },
+   "D": {
+    "release": "UNCERTAIN_STOPPED:restricted_security",
+    "attempts": 1,
+    "delivered": false,
+    "transmission_before": "UNCERTAIN",
+    "exposure_held_before": true,
+    "reconciled": {
+     "D1": "NOT_SENT"
+    },
+    "exposure_after": false
+   },
+   "E": {
+    "release": "NOT_SENT_REQUEUED:authority_narrowed",
+    "delivered": false,
+    "withdrawals": [],
+    "transmission": "NOT_SENT",
+    "queued": true
+   },
+   "F": {
+    "release": "NOT_SENT:message_expired_before_transmission",
+    "delivered": false,
+    "transmission": "NOT_SENT"
+   },
+   "G": {
+    "release": "NOT_SENT_REQUEUED:verification_unavailable:RuntimeError",
+    "delivered": false,
+    "transmission": "NOT_SENT",
+    "queued": true
+   },
+   "I": {
+    "release": "NOT_SENT_REQUEUED:approval_expired_before_transmission",
+    "delivered": false,
+    "transmission": "NOT_SENT",
+    "decision": 10003.0
+   },
+   "J": {
+    "trials": 50,
+    "all_waited_for_the_stamp": true
+   }
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

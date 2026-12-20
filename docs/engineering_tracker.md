@@ -464,3 +464,11 @@ Found on the Mac by tools/compare_head.py and pytest before any IC-04 run: E06 D
 ## IC-04 run citable (December 19, 2026, 11:38 PM EST)
 
 Run e11s-ic04_2026-12-19_a28d0380, tag v0.1.0-dev22-ic04 (commit 94e96af), clean tree. 19 of 19 controls PASS (IC-04 cases 1a to 3c and every_case; regression checks IC04-A to G, I, J); control acceptance PASSED; integrity: each experiment identical on rerun, compared before merging (IC04-H fix). results_sha256 11e10315eb55, regression_sha256 1b766a02d972. Suite before commit: 440 passed, 3 xfailed; tools/compare_head.py: all twelve recorded results unchanged at HEAD. Evidence commit 98d409a, pushed. Clean-account reproduction next (tools/reproduce_ic04.py).
+
+## IC-04 CLOSED: clean-account reproduction PASSED (December 19, 2026, 11:43 PM EST)
+
+tools/reproduce_ic04.py in account matlab-clean, fresh clone of /Users/Shared/mat-lab-ic04.bundle at HEAD 91f4a33, environment VERIFIED. Suite at HEAD 440 passed, 3 xfailed. Run e11s-ic04_2026-12-19_a28d0380 replayed at tag v0.1.0-dev22-ic04 as e11s-ic04_2026-12-19_78a369e2: same implementation, same original and regression result fingerprints, citable, control acceptance PASSED. Overall: PASS. Evidence class: reproduced by the author from a tagged commit in a clean environment.
+
+IC-04 closed: findings F-IC04-01 to F-IC04-10 fixed and recorded; initial failures (6 of 10; addendum 0 of 5; addendum 2, 0 of 2) preserved in this tracker. Open for the manuscript (one sentence, authorized earlier): Chapter 3 Note 4 to report the supplementary result. Next milestone: MAT Negotiation Laboratory v1.0 Release Candidate.
+
+Note (December 19, 2026, 11:46 PM EST): after the clean-account run, commands left over from an earlier paste ran again in the primary account (uchak), in ~/mat-lab-ic04. That run (e11s-ic04_2026-12-19_53762e33) matched the results, but tools/reproduce_ic04.py correctly reported environment NOT VERIFIED (primary user; signing keys present) and Overall: FAIL. It is not clean-account evidence and is not filed. The clean-account evidence is run e11s-ic04_2026-12-19_78a369e2, copied to /Users/Shared before exit. The environment check worked as designed.
