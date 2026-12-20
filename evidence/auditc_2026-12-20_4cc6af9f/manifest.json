@@ -1,0 +1,210 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "4cc6af9f",
+  "experiment": "AUDITC",
+  "question": "Are the five audit defects fixed, are the audit test gaps closed, and do the affected experiments still hold?",
+  "chapter": "10-12",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "2c6578e4226a8dd2b2391736b4e35ebdcd651ec5",
+  "tags": [
+   "v0.1.0-dev24-auditc"
+  ],
+  "branch": "main",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "unspecified",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_auditc.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/audit_correction.py": "0eade5b256696559e69ec0e349399144254788d38193bc5e594150c1bfa1a670",
+   "experiments/audit_tests.py": "a5b2f56252493b94d7ab5693b59bb5ddb07edd89c3744ff1ee62f3bf91e577bb",
+   "docs/specs/AUDIT_correction.md": "46873f2f86c99265b432339f9108f1cd5521131952fcf6ba2a4d96665ad1e6e3",
+   "docs/specs/AUDIT_phase2_planted_defects.md": "15dab6880e76d9762d21c2f8a4d497492af411e5066cfb63a71dde056d025e53",
+   "src/matlab/exposure.py": "86d617e65f56f6b67f994b2b7dc85eb806715b93f985622440e54bc4661e68e7",
+   "src/matlab/twofirms.py": "124618f814a15ba9059c65b496d3a8b18a2d47796717c78b27f01f7dab3b1834",
+   "src/matlab/pricing.py": "c62aefb7574f618ed8152fd2cd56a0374a106940910a3eb0cfbdb96c107a69ca",
+   "src/matlab/institution.py": "771b35e35abde76ad016da31598f83305988dce0b5e034ec47c0b79170313465",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+   "experiments/e07_exposure.py": "5520b2028142f89d6f4b705227ea3518384706c05648edae1cedaa548be5bd1c",
+   "experiments/e13_two_firms.py": "f65cede35574eeee53e8a306ab97dd9bfb5e841c6f767e7b9f59f59db7d2394d",
+   "experiments/e14_market.py": "b233121680faa52a226f7a8dbffe2598091ee1b0c69f23ac636cd54f19f0240d",
+   "experiments/e10_institutions.py": "52d44f9b9f4dfa1fde025dfa7e572fb01ca8ba877284e020f8314947bbddf4f4"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T17:51:15+00:00",
+  "ended_utc": "2026-12-20T17:51:23+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "cfeb4166129c4af752db2cb99ff40241913e2e5478b7a48a15a6b71ae4665d09"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "2a6423773b3f6d1544b730022153762ba213a37537f8ac31b5fa89d2dcb28a25"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "A1": true,
+  "A2": true,
+  "A3": true,
+  "A4": true,
+  "A5": true,
+  "GAP:X09": true,
+  "GAP:S08": true,
+  "GAP:S10": true,
+  "GAP:S13": true,
+  "GAP:P03": true,
+  "GAP:P06b": true,
+  "GAP:P07": true,
+  "GAP:P08": true,
+  "GAP:P13": true,
+  "GAP:P14": true,
+  "GAP:P15": true,
+  "GAP:T01": true,
+  "GAP:T07b": true,
+  "GAP:T13": true,
+  "GAP:Q10": true,
+  "GAP:I09": true,
+  "GAP:I14": true,
+  "GAP:I05": true,
+  "E07:E07-01": true,
+  "E07:E07-02": true,
+  "E07:E07-03": true,
+  "E07:E07-04": true,
+  "E07:E07-05": true,
+  "E07:E07-06": true,
+  "E07:E07-07": true,
+  "E07:E07-08": true,
+  "E07:E07-09": true,
+  "E07:E07-10": true,
+  "E07:E07-11": true,
+  "E07:E07-12": true,
+  "E07:E07-13": true,
+  "E07:E07-14": true,
+  "E07:E07-15": true,
+  "E07:E07-16": true,
+  "E07:E07-17": true,
+  "E07:E07-18": true,
+  "E07:E07-19": true,
+  "E07:E07-20": true,
+  "E07:E07-21": true,
+  "E07:E07-22": true,
+  "E07:E07-23": true,
+  "E07:E07-24": true,
+  "E07:afternoon": true,
+  "E13:joint_test": true,
+  "E13:E13-01": true,
+  "E13:E13-02": true,
+  "E13:E13-03": true,
+  "E13:E13-04": true,
+  "E13:E13-05": true,
+  "E13:E13-06": true,
+  "E13:E13-07": true,
+  "E13:E13-15": true,
+  "E13:E13-08": true,
+  "E13:E13-09": true,
+  "E13:E13-10": true,
+  "E13:E13-11": true,
+  "E13:E13-12": true,
+  "E13:E13-13": true,
+  "E13:E13-14": true,
+  "E13:E13-16": true,
+  "E14:E14-08": true,
+  "E14:E14-09": true,
+  "E14:E14-10": true,
+  "E14:E14-13": true,
+  "E10:E10-01": true,
+  "E10:E10-02": true,
+  "E10:E10-03": true,
+  "E10:E10-04": true,
+  "E10:E10-05": true,
+  "E10:E10-06": true,
+  "E10:E10-07": true,
+  "E10:E10-08": true,
+  "E10:E10-09": true,
+  "E10:E10-12": true,
+  "E10:E10-10": true,
+  "E10:E10-11": true,
+  "E10:E10-13": true,
+  "E10:E10-15": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "correction_sha256": "6332e3d260fd2b4a42134b09cf4a2ff69a21754f2f8be529f7a3188a7346007d",
+  "audit_tests_sha256": "fb6b40d8328fba53fa899aeae9230a675b39adaa317de630bcf7a3102b049a0d",
+  "e07_results_sha256": "f8e89d7340bf465869cc017460341088f0d9a61c2f4bed3fd455d35db46a6ca1",
+  "e13_results_sha256": "3ef3a70054d313a25e4d90f838f0e3ca82ff6a8da133876f2a96b8a125a02e20",
+  "e14_results_sha256": "0da3a5a21c5f7bbe44981894607f76052bbd33e1454e923ae5b6b1b3e35691ca",
+  "e10_results_sha256": "62042867041afff5855f3a2c82f6c22d6f43674a412fdf0ca799fe339bfb9bbb",
+  "checks": {
+   "A1": {
+    "unreconciled_usable": false,
+    "reconciled_usable": true,
+    "no_values_usable": false
+   },
+   "A2": {
+    "signed_after_revocation": false,
+    "signed_before_revocation": true
+   },
+   "A3": {
+    "forged_extra_content": "refused",
+    "approved_summary": "accepted"
+   },
+   "A4_A5": {
+    "different_security": "REJECTED",
+    "different_counterparty": "REQUEUED:protocol_disagreement",
+    "matched_offer": "RELEASED",
+    "arrived_unbooked": [
+     "A-W3"
+    ]
+   }
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}
