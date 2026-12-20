@@ -1,6 +1,6 @@
 """Reproduce one recorded run from its own tag in a clean environment (Amendment A1).
 
-    python tools/reproduce_run.py --operator uchak --environment clean-account \\
+    python tools/reproduce_run.py --operator uchak --environment clean-account \
         --run <primary run id> --tag <tag> --runner <tools/run_x.py> --suite "446 passed"
 
 Same checks as tools/reproduce_phase2.py: environment verified (REP-04), full suite at HEAD, the run replayed in a
@@ -41,7 +41,7 @@ def main() -> int:
     env = dict(os.environ, MAT_ENVIRONMENT=a.environment); env.pop("PYTHONPATH", None)
     print("--- full test suite at HEAD", flush=True)
     t = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=ROOT, env=env, capture_output=True, text=True)
-    found = re.findall(r"(\\d+ passed(?:, \\d+ \\w+)*)", t.stdout)
+    found = re.findall(r"(\d+ passed(?:, \d+ \w+)*)", t.stdout)
     suite = found[-1] if found else "no summary line"
     suite_ok = t.returncode == 0 and suite.startswith(a.suite) and "3 xfailed" in suite
     pm = manifest(EV / a.run)
@@ -80,8 +80,8 @@ def main() -> int:
               "|---|---|---|---|---|---|---|---|---|", row, "", f"Overall: {'PASS' if ok else 'FAIL'}", "",
               "Reproduction by the author in a clean environment under Amendment A1; not independent validation and not production readiness."]
     out = EV / f"reproduction_{prefix.rstrip('_')}_{dt.date.today().isoformat()}_{a.environment}_{uuid.uuid4().hex[:8]}.md"
-    out.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
-    print("\\n".join(lines))
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
     return 0 if ok else 1
 
 
