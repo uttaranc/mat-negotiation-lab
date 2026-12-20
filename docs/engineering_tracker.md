@@ -264,3 +264,19 @@ Recorded limits and deviations:
 - The service is not yet wired into the release desk's pre-release check; E07 exercises it directly. Wiring is with E10.
 - Breach policy approval is a set of approved request ids, not a signed approval; the Chapter 2 approval store is not reused here.
 - E07 cannot show that a firm has found every system that uses its limits (Chapter 10).
+
+## E07 run citable (December 19, 2026, 5:52 PM EST)
+
+Run e07_2026-12-19_1cc043b6, tag v0.1.0-dev15-e07 (commit b7f076e), clean tree. E07-01 to E07-24 all PASS plus the healthcare afternoon in both orders ($149.5M arrival order, fund refused; $142.5M fund first, block refused; matches Chapter 10 Note 1); control acceptance PASSED; rerun identical. F-E07-01 resolved for this run: E07-01 (40 trials), E07-02 (10 trials of 12 simultaneous requests) and E07-20 (10 trials of 8 simultaneous retries) ran with real threads on the Mac and passed. Full pytest suite not pasted for this tag (expected 317 passed, 3 xfailed); confirm at next sprint. Evidence commit 5f9e620, pushed. Evidence class: recorded run; clean-account reproduction batched with later Phase 2 runs.
+
+## Sprint 11: E09 emergency stop and recovery (DEV-16; ENG-12, ENG-13), December 19, 2026
+
+Spec docs/specs/E09_implementation.md v1.0 frozen before code (Chapter 9 values: prices 2 s, volume and volatility 5 s, heartbeat 1 s, suspension 10 s, surge 3 x normal with sector move above 2%, 30 s irrevocable window; lab values: heartbeat failure beyond 2 s, loss limit $500,000, withdrawal effective on the counterparty's acknowledgment at the gateway, restart sign-off returns SUPERVISED at $10M). New: src/matlab/stop.py (gateway, booking, exposure holds and risk outside the stop; release critical section with stop checks at the door and before transmission and freshness recheck at release; STOP per the Build notes; standard holding, closing and withdrawal texts; inbound acceptances booked and reported after the stop; obligations list from record, gateway and booking including earlier days, PRELIMINARY until reconciled and signed; freshness from source time with fail-closed provenance; five automatic stop conditions; restart with two different signatures, clearance where required, no open obligations or unexplained breaks, stage and cap from the sign-off), experiments/e09_stop.py, tools/run_sprint11.py, tests/test_e09.py (23 tests).
+
+Cloud check: 21 of 21 pass; Chapter 9 afternoon under the rebuilt stop: the 4:17:14 Lowmoor acceptance is booked after the stop and hedged at 4:40, loss at the open $885,000 against $1,053,000, missed hedge of $168,000 avoided (matches Note 1); rerun identical. Fault injection: 26 deliberate defects in stop.py, each caught (three surfaced as errors in the experiment rather than a single failed assertion, which still fails the suite; one, releasing exposure on uncertain transmission, was missed at first because the scenario only held the uncertain offer through the stop; E09-17 extended to an uncertain release with no stop, then caught).
+
+Recorded limits and deviations:
+- Stop during a release (E09-16) is driven by a deterministic hook between the door check and transmission, not real threads.
+- Exposure holds use a hold table in stop.py, not the E07 ExposureService; wiring is with E10.
+- Booking break detection compares the gateway's accepted offers with booked trades only; settlement and hedging systems are simulated flags.
+- E09 cannot show that a firm's real stop reaches every real system, or that its people can produce the obligations list in time (the drill target of ten minutes is untested).
