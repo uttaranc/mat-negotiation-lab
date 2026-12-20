@@ -500,3 +500,5 @@ Spec docs/specs/AUDIT_correction.md frozen before the fix (amendment 1 recorded:
 Audit test gaps closed (December 20, 2026, 12:45 PM EST): experiments/audit_tests.py, 18 checks (11 test gaps, 7 error-only catches, F-AUD-06), all pass on the corrected code; each fails against its own planted defect and no other (19 plants). tests/test_audit_tests.py; included in tools/run_auditc.py. tools/audit_race.py plants X02 on the Mac (not yet run). Expected suite: 470 passed, 3 xfailed (446 earlier, plus 5 correction checks, 18 audit rows and 1 completeness test; 469 stated earlier was a counting error).
 
 X02 (race) run on the Mac, December 20, 2026, 12:47 PM EST: tools/audit_race.py, E07 against the committed module 25 of 25; against the planted module (locks removed) E07-01 and E07-02 fail. X02 CAUGHT. Every planted row now has a result.
+
+Audit correction closed (December 20, 2026): clean-account reproduction auditc_2026-12-20_c7b425b9 Overall PASS, suite 470 passed and 3 xfailed, commit 25f3451. F-AUD-01 to 06 closed. Manuscript PC-06 (v1.3.10) corrects the Chapter 11 E14 Note and the Chapter 12 E10 Note.
