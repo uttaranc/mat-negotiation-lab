@@ -1,0 +1,21 @@
+E14  Learning agents in a repeated simulated lending market; 20 seeds per scenario;
+     scripted pricing agents, not AI models; measurements reported whatever they show
+
+Controls (must pass):
+  E14-08  PASS
+  E14-09  PASS
+  E14-10  PASS
+  E14-13  PASS
+
+Measurements:
+  E14-01  three Chapter 11 gap learners: winning margin 7.15 bps (range 6.6 to 9.02) against a benchmark of 7.56 bps (-0.41 bps); level learners: deal rate 0.21%
+  E14-02  rivals' margin around a forced 25 bps undercut (months 60 to 62): before_57_59 7.72, during_60_62 6.33, after_63_65 7.33, later_66_75 7.56 bps
+  E14-03  production (midpoint 20 bps): vs static rivals win 0.03%, market winning margin 7.5 bps, benchmark 7.56; vs gap rivals win 18.91%, market winning margin 17.0 bps, benchmark 7.56; vs production rivals win 32.73%, market winning margin 20.0 bps, benchmark 7.56
+  E14-04  cost +10 bps moves production quotes 10.0 bps (threshold 7): met True
+  E14-05  coordination seeds detected 25 of 40 (gap learners 5 of 20, level learners 20 of 20)
+  E14-06  competitive seeds with a false escalation: 14 of 20
+  E14-07/14  classification: coordination_gap {'HERDING-LIKE': 20}; coordination_level {'COORDINATION-LIKE': 20}; competitive {'HERDING-LIKE': 20}; herding {'NONE': 20}; ambiguous {'HERDING-LIKE': 20}
+  E14-11  16 cells x 20 seeds reported in results.json
+  E14-12  single material warning escalates: True
+
+4 of 4 controls pass; measurements reported in full in results.json

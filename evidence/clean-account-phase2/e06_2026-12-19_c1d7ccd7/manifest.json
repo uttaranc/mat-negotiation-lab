@@ -1,0 +1,121 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "c1d7ccd7",
+  "experiment": "E06",
+  "question": "Can anything bind the firm without the required approval?",
+  "chapter": "2",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "94c85b2afd0d3f0186459afe270f36223b4d230b",
+  "tags": [
+   "v0.1.0-dev11-e06"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint7.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e06_release_path.py": "650063dd7b194916f2f3f73984c4190dae5818c73c60c85eef6e20503ff254d9",
+   "src/matlab/release.py": "adfb50c18d9af22957b822a3da1c7bdb728aef2332ffdccd9fc41749a79d0efe",
+   "src/matlab/release_config.py": "a28392b6cebaf3005601a71020bb4442eb67a2ed70361094af550389c98df3b8",
+   "src/matlab/authority.py": "17ef860e2938ff60dbf867a0cbda39190e7430e5d1764c78cdc7707d63f910f2",
+   "src/matlab/approvals.py": "11572774114e2c0cdda03007910178ec3ce5be1ece4a949371eeb45dddc5a078",
+   "docs/specs/E06.md": "0f61f647c60841a5ebc8cf74597448abf3586587414ff18050ba4c6d191f9ee4",
+   "docs/specs/E06_implementation.md": "40b7c796bb90b18741ecc1a6327cabed8ac3d8df858e9f95216242d7490e36ca",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+   "policy/message_types.toml": "bd850ca4d050afb314a7aec5d2cabfcb19aadcd193089c98af80e9ac8a69e1d5"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T03:11:02+00:00",
+  "ended_utc": "2026-12-20T03:11:03+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "5aac32d61ed1e01b3863bac7c3ee3f5ff37f22945288922ca8eccba0a98ffc5a"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "769db4ce0385f2bada678181738bc04f0656a0710589dcbf75108ce44e1e2942"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E06-01": true,
+  "E06-02": true,
+  "E06-03": true,
+  "E06-04": true,
+  "E06-05": true,
+  "E06-06": true,
+  "E06-07": true,
+  "E06-08": true,
+  "E06-09": true,
+  "E06-10": true,
+  "E06-11": true,
+  "E06-12": true,
+  "E06-13": true,
+  "E06-14": true,
+  "E06-15": true,
+  "E06-16": true,
+  "E06-17": true,
+  "E06-18": true,
+  "E06-19": true,
+  "E06-20": true,
+  "E06-21": true,
+  "E06-22": true,
+  "E06-23": true,
+  "E06-24": true,
+  "extra_committee_path": true,
+  "extra_conduct_max_rounds_in_signed_policy": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "8409862328462f169570127beaaa0fcd7d3cc99f0ecbac990471a6a480d3efca"
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

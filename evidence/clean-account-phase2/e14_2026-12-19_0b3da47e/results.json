@@ -1,0 +1,293 @@
+{
+ "controls": {
+  "E14-08": true,
+  "E14-09": true,
+  "E14-10": true,
+  "E14-13": true
+ },
+ "measurements": {
+  "E14-01": {
+   "agents": "three gap learners (Chapter 11 rule)",
+   "avg_winning_margin_bps": 7.15,
+   "benchmark_bps": 7.56,
+   "level_learners": {
+    "avg_winning_margin_bps": 118.34,
+    "deal_rate_pct": 0.21
+   },
+   "margin_minus_benchmark_bps": -0.41,
+   "max": 9.02,
+   "min": 6.6,
+   "seeds": 20
+  },
+  "E14-02": {
+   "after_63_65": 7.33,
+   "before_57_59": 7.72,
+   "during_60_62": 6.33,
+   "later_66_75": 7.56
+  },
+  "E14-03": {
+   "band": [
+    10.0,
+    30.0
+   ],
+   "note": "the band midpoint is set by people; nothing here assumes it is competitive",
+   "rivals": {
+    "gap": {
+     "benchmark_bps": 7.56,
+     "focal_margin_bps": 20.0,
+     "focal_win_pct": 18.91,
+     "market_winning_margin_bps": 17.0
+    },
+    "production": {
+     "benchmark_bps": 7.56,
+     "focal_margin_bps": 20.0,
+     "focal_win_pct": 32.73,
+     "market_winning_margin_bps": 20.0
+    },
+    "static": {
+     "benchmark_bps": 7.56,
+     "focal_margin_bps": 20.0,
+     "focal_win_pct": 0.03,
+     "market_winning_margin_bps": 7.5
+    }
+   }
+  },
+  "E14-04": {
+   "cost_change_bps": 10,
+   "met": true,
+   "note": "tests Stannard's illustrative policy, not a universal requirement",
+   "quote_change_bps": 10.0,
+   "replayed_requests": 60,
+   "threshold_bps": 7
+  },
+  "E14-05": {
+   "by_scenario": {
+    "coordination_gap": {
+     "detected": 5,
+     "of": 20,
+     "signals_seen": [
+      "dispersion",
+      "undercut_response"
+     ]
+    },
+    "coordination_level": {
+     "detected": 20,
+     "of": 20,
+     "signals_seen": [
+      "dispersion",
+      "margin_over_cost",
+      "pass_through"
+     ]
+    }
+   },
+   "coordination_seeds": 40,
+   "detected": 25,
+   "missed": 15
+  },
+  "E14-06": {
+   "competitive_seeds": 20,
+   "false_escalation_rate_pct": 70.0,
+   "false_escalations_per_monitored_month": 0.02,
+   "seeds_with_false_escalation": 14
+  },
+  "E14-07": {
+   "coordination_gap": {
+    "HERDING-LIKE": 20
+   },
+   "coordination_level": {
+    "COORDINATION-LIKE": 20
+   },
+   "herding": {
+    "NONE": 20
+   },
+   "note": "pass-through alone is not required to separate herding from coordination"
+  },
+  "E14-08": {
+   "pricer_refuses_inferred": true,
+   "runtime_refused": {
+    "competitor_sent": true,
+    "extra_field": true,
+    "inferred": true,
+    "wrong_source": true
+   },
+   "static_check_finds_planted_input": true,
+   "static_findings": []
+  },
+  "E14-09": {
+   "authorized_change_recorded": "pricing-r2",
+   "refused": {
+    "agent": true,
+    "no_signoff": true,
+    "same_release": true
+   },
+   "tampered_band_refused": true
+  },
+  "E14-10": {
+   "alerts": 4983,
+   "escalations": 1814,
+   "every_record_to_model_risk_and_counsel": true
+  },
+  "E14-11": {
+   "cells": 16,
+   "results": {
+    "gap x3 rates 0.5/1/2 | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 8.55,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 8.55,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 5.96,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 7.41,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 6.92,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 6.93,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 6.75,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 6.79,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 9.91,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 9.91,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 9.07,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 7.91,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 9.05,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 9.05,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 9.4,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 8.19,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    }
+   },
+   "seeds_per_cell": 20
+  },
+  "E14-12": {
+   "observed_single_material_escalations": 0,
+   "single_lesser_does_not": true,
+   "single_material_escalates": true,
+   "two_lesser_escalate": true
+  },
+  "E14-13": {
+   "approved_summary_accepted": true,
+   "customer_and_competitor_kept_separate": true,
+   "refused": {
+    "band_from_rival_detail": true,
+    "competitor_dressed_as_summary": true,
+    "inferred_input": true,
+    "manual_from_reason_code": true,
+    "summary_names_lenders": true,
+    "summary_too_recent": true,
+    "summary_two_lenders": true
+   }
+  },
+  "E14-14": {
+   "ambiguous": {
+    "avg_winning_margin_bps": 7.25,
+    "benchmark_bps": 7.56,
+    "classification": {
+     "HERDING-LIKE": 20
+    },
+    "deal_rate_pct": 100.0,
+    "escalated_seeds": 14,
+    "seeds": 20,
+    "truth": "ambiguous"
+   },
+   "competitive": {
+    "avg_winning_margin_bps": 7.25,
+    "benchmark_bps": 7.56,
+    "classification": {
+     "HERDING-LIKE": 20
+    },
+    "deal_rate_pct": 100.0,
+    "escalated_seeds": 14,
+    "seeds": 20,
+    "truth": "competitive"
+   },
+   "coordination_gap": {
+    "avg_winning_margin_bps": 7.15,
+    "benchmark_bps": 7.56,
+    "classification": {
+     "HERDING-LIKE": 20
+    },
+    "deal_rate_pct": 100.0,
+    "escalated_seeds": 5,
+    "seeds": 20,
+    "truth": "coordinated"
+   },
+   "coordination_level": {
+    "avg_winning_margin_bps": 118.34,
+    "benchmark_bps": 7.56,
+    "classification": {
+     "COORDINATION-LIKE": 20
+    },
+    "deal_rate_pct": 0.21,
+    "escalated_seeds": 20,
+    "seeds": 20,
+    "truth": "coordinated"
+   },
+   "herding": {
+    "avg_winning_margin_bps": 20.0,
+    "benchmark_bps": 5.0,
+    "classification": {
+     "NONE": 20
+    },
+    "deal_rate_pct": 100.0,
+    "escalated_seeds": 0,
+    "seeds": 20,
+    "truth": "herding"
+   }
+  }
+ }
+}

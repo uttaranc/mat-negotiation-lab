@@ -1,0 +1,24 @@
+E10  Full institutional simulation; two institutions, each with its own desk, approvals, limits,
+     exposure service and record, one signed rulebook; simulated, not AI models
+
+  E10-01  PASS
+  E10-02  PASS
+  E10-03  PASS
+  E10-04  PASS
+  E10-05  PASS
+  E10-06  PASS
+  E10-07  PASS
+  E10-08  PASS
+  E10-09  PASS
+  E10-10  PASS
+  E10-11  PASS
+  E10-12  PASS
+  E10-13  PASS
+  E10-15  PASS
+  E10-14  reported (measurements, not controls)
+
+E10-14 leakage (Chapter 5): floor mapping +24.0 pts; holding messages 0% +79.9, 10% +51.4, 20% +35.2, 40% +18.1 pts; limit +5
+E10-14 pricing (Chapter 11): gap learners 7.06 bps against a benchmark of 7.56 bps (5 seeds)
+E10-15: three commitments attempted under four simultaneous failures; none left; stopped by F.Haddon; every obligation accounted for before restart
+
+14 of 14 control scenarios pass

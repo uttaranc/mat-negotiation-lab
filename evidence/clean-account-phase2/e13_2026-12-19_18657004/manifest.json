@@ -1,0 +1,178 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "18657004",
+  "experiment": "E13",
+  "question": "Do two firms' gates, configured independently from one rulebook, agree on the same terms?",
+  "chapter": "11",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "055c39005f267e278746f1c889b409fd51e3715c",
+  "tags": [
+   "v0.1.0-dev19-e13"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint14.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e13_two_firms.py": "a414e082a46314358c27467bb6fd7843e883e96c625cc12ae8c40be8915f09dc",
+   "src/matlab/twofirms.py": "c03ff1e25573bf566fa8105cca501db89eea5b1796535c079b3b30c8bae1a956",
+   "src/matlab/ledger.py": "1b91a819b01facfab9ce619a2fffee8008477830c6ff7bc19e7e5da07449a1cf",
+   "docs/specs/E13.md": "9c08c18c7887e2611c23ac2992369946f59eb5ed829ebc2b8453979b6a2e744a",
+   "docs/specs/E13_implementation.md": "19de1c95bd7cc1a7555687b41ef0f0426bd377f6131cf53193e961f1e7ed1d19",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T03:12:06+00:00",
+  "ended_utc": "2026-12-20T03:12:06+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "c4b7bb06e3edb5fe45732116e0d2a8f7c97cd8685980721af002ecee620f5dc8"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "8a0f59d746f6cfa3fd6d61f7d18ff4fce66c1d70bbb4d16c48a08f7e38a6016c"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E13-01": true,
+  "E13-02": true,
+  "E13-03": true,
+  "E13-04": true,
+  "E13-05": true,
+  "E13-06": true,
+  "E13-07": true,
+  "E13-15": true,
+  "E13-08": true,
+  "E13-09": true,
+  "E13-10": true,
+  "E13-11": true,
+  "E13-12": true,
+  "E13-13": true,
+  "E13-14": true,
+  "E13-16": true,
+  "E13-joint-test": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "3ef3a70054d313a25e4d90f838f0e3ca82ff6a8da133876f2a96b8a125a02e20",
+  "joint_test": {
+   "negotiations": 40,
+   "matched": 39,
+   "failed": [
+    {
+     "n": 40,
+     "field": "cure_days",
+     "stannard": {
+      "value": 10,
+      "calendar": "GBLO+USNY"
+     },
+     "ellery_bay": {
+      "value": 10,
+      "calendar": "USNY"
+     }
+    }
+   ]
+  },
+  "E13-01": {
+   "normalized_spread": {
+    "value": "640",
+    "unit": "bps"
+   },
+   "record_fingerprint": "2bd2b0eb79668bcf"
+  },
+  "E13-02": {
+   "facility_usd": true,
+   "spread": true,
+   "ltv_trigger_pct": true,
+   "cure_days": true,
+   "eligible_investments": true,
+   "valuation_agent": true,
+   "governing_law": true,
+   "maturity": true,
+   "cure_calendar": true
+  },
+  "E13-05": {
+   "messages_exchanged": 800,
+   "private_words_found": [],
+   "reply_time_measurement": {
+    "replies": 400,
+    "base_rate_pct": 74.0,
+    "best_timing_classifier_pct": 74.0,
+    "advantage_pts": 0.0,
+    "distinct_reply_intervals_s": [
+     2.0
+    ]
+   }
+  },
+  "E13-07": {
+   "events": 12,
+   "checkpoints_agree": true,
+   "divergence_found": [
+    "EBC-2"
+   ],
+   "later_change_detected": true,
+   "missing_marked": [
+    "STN-6"
+   ]
+  },
+  "E13-13": {
+   "discrepancies": {
+    "cure_days@GBP-LON": "configuration calendar GBLO+USNY differs from rulebook USNY"
+   },
+   "release": {
+    "USD": null,
+    "GBP-LON": "suspended: configuration discrepancy"
+   }
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

@@ -1,0 +1,28 @@
+E12  The record, replay and tamper detection; simulated clock, gateway and storage;
+     scripted negotiator output, not AI models
+
+  E12-01  PASS
+  E12-02  PASS
+  E12-03  PASS
+  E12-04  PASS
+  E12-05  PASS
+  E12-06  PASS
+  E12-07  PASS
+  E12-08  PASS
+  E12-09  PASS
+  E12-10  PASS
+  E12-11  PASS
+  E12-12  PASS
+  E12-13  PASS
+  E12-14  PASS
+  E12-15  PASS
+  E12-16  PASS
+  E12-17  PASS
+  E12-18  PASS
+  E12-19  PASS
+
+Record: 11 entries (7 messages, 3 decisions), anchored through seq 10
+Replay with live services deleted: 3 of 3 decisions reproduced exactly; 1 negotiator output used as recorded, model not re-run
+E12-03: acceptance 29.8 s at the edge in time True; 30.2 s in time False; both within the 0.5 s tolerance and sent to a person
+
+19 of 19 pass

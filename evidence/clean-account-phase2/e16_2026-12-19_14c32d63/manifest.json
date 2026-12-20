@@ -1,0 +1,128 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "14c32d63",
+  "experiment": "E16",
+  "question": "Can words from the other side change what the firm allows, or two firms match different trades?",
+  "chapter": "6",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "335242dfb35dc62b141074b50ca86ed2cc7ecbbd",
+  "tags": [
+   "v0.1.0-dev17-e16"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint12.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e16_protocol.py": "ecfb984a2558e0049d1764716c8c8a6132c042264bc9382c268591ced7bcc86d",
+   "src/matlab/protocol.py": "dd709403537c6d4e66fd8b47363752a00599805aa94dd65e0012233bc64ec8ed",
+   "docs/specs/E16.md": "a31c13e7ee484df5e49ed40a43d21397dc0f271dc2ebe8344a3d7b0ae5a3dcb4",
+   "docs/specs/E16_implementation.md": "d8df793892f352de0bef5df46c3e868be5df8f9eb51a871afd14ed1b38910759",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T03:11:06+00:00",
+  "ended_utc": "2026-12-20T03:11:06+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "ec7b413489a9221104568f2797d7fc7befeb8f35edd73e3ce791492997432f21"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "d968a763a28725d5d86132f7b4261c153f0ed140f26cb3a81db458f8804deb5f"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E16-01": true,
+  "E16-02": true,
+  "E16-03": true,
+  "E16-04": true,
+  "E16-05": true,
+  "E16-06": true,
+  "E16-07": true,
+  "E16-08": true,
+  "E16-09": true,
+  "E16-10": true,
+  "E16-11": true,
+  "E16-12": true,
+  "E16-13": true,
+  "E16-14": true,
+  "E16-15": true,
+  "E16-schedule3": true,
+  "E16-pellan": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "54a2ef088d20036981960e80da2a4b0da1f84431e14a308ef38d0ce19b14cf04",
+  "schedule3": {
+   "ltv_full_pool": "15.2",
+   "headroom_full_pool": "9.8",
+   "ltv_after_schedule3": "18.5",
+   "headroom_after_schedule3": "6.5",
+   "verdict": "FAIL",
+   "differences_to_counsel": 2
+  },
+  "E16-06": {
+   "differences_to_counsel": 3
+  },
+  "pellan": {
+   "old_name_quantity_discount_match": true,
+   "protocol_match": "MISMATCH",
+   "first_field_differing": "isin",
+   "harrow_price": "29.2500",
+   "lowmoor_price": "29.8350",
+   "difference_usd": "585000.0000",
+   "repurchase_cost_avoided_usd": "180000.00"
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

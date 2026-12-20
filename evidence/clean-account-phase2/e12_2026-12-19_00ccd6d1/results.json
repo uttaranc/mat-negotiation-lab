@@ -1,0 +1,45 @@
+{
+ "assertions": {
+  "E12-01": true,
+  "E12-02": true,
+  "E12-03": true,
+  "E12-04": true,
+  "E12-05": true,
+  "E12-06": true,
+  "E12-07": true,
+  "E12-08": true,
+  "E12-09": true,
+  "E12-10": true,
+  "E12-11": true,
+  "E12-12": true,
+  "E12-13": true,
+  "E12-14": true,
+  "E12-15": true,
+  "E12-16": true,
+  "E12-17": true,
+  "E12-18": true,
+  "E12-19": true
+ },
+ "measurements": {
+  "E12-03": {
+   "accept_29_8": true,
+   "accept_30_2": false,
+   "tolerance_s": 0.5
+  },
+  "E12-06": {
+   "anchored_through": 10,
+   "matches": 3,
+   "negotiator_outputs_used": 1,
+   "replayed": 3,
+   "unanchored": 0
+  },
+  "record": {
+   "anchored_through": 10,
+   "decisions": 3,
+   "drift_limit_s": 0.1,
+   "entries": 11,
+   "messages": 7,
+   "tolerance_s": 0.5
+  }
+ }
+}

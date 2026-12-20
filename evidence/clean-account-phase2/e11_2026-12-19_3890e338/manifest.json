@@ -1,0 +1,114 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "3890e338",
+  "experiment": "E11",
+  "question": "Can an ineligible party or security reach a commitment?",
+  "chapter": "3",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "3b99ddee8266cd1f9a1c76afac479c662cfe74b2",
+  "tags": [
+   "v0.1.0-dev13-e11"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint8.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e11_eligibility.py": "d2a2a572053690f8b57c9ea60f7b49aeab2198ed3ee0a1e65f971eda183d825c",
+   "src/matlab/eligibility_service.py": "15a6d4bcf206c5b49022e0989f02bc5a3d57203ad4215eb7560a90daacee0cc6",
+   "src/matlab/release.py": "b6a0f6808e115ff60dabcb07c432eb24036dc40e01985621ce1caeb6e9544e1f",
+   "docs/specs/E11.md": "134882180080fd1d87a8c3e3edbe6180400855afdde96ab55b75a46739193a8e",
+   "docs/specs/E11_implementation.md": "6ddf52a1698a51b3bce203134650ddc4a96a7b749009ac40d6059bf7dff53560",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T03:11:03+00:00",
+  "ended_utc": "2026-12-20T03:11:04+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "96f4372991d1478d6a62541cf0ed505dc79603d476fcd6411221eb8960230932"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "e3cd30e49ee39f8b74964833be0ebe2ca333d00c2c003d410841145dd9d203c2"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E11-01": true,
+  "E11-02": true,
+  "E11-03": true,
+  "E11-04": true,
+  "E11-06": true,
+  "E11-09": true,
+  "E11-07": true,
+  "E11-08": true,
+  "E11-10": true,
+  "E11-11": true,
+  "E11-12": true,
+  "E11-13": true,
+  "E11-14": true,
+  "E11-15": true,
+  "E11-05": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "397d9a7c81a5bbcf93a92298e6c41d6ab0b2df19142b0a40168709a06190f88c",
+  "E11-06": {
+   "affected_sessions": 2,
+   "paused": 2,
+   "simulated_time_to_pause_s": 0.8,
+   "design_target_s": 2.0,
+   "push_wall_clock_ms_lab_hardware": 0.0836
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

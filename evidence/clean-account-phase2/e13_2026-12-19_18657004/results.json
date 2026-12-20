@@ -1,0 +1,92 @@
+{
+ "assertions": {
+  "E13-01": true,
+  "E13-02": true,
+  "E13-03": true,
+  "E13-04": true,
+  "E13-05": true,
+  "E13-06": true,
+  "E13-07": true,
+  "E13-08": true,
+  "E13-09": true,
+  "E13-10": true,
+  "E13-11": true,
+  "E13-12": true,
+  "E13-13": true,
+  "E13-14": true,
+  "E13-15": true,
+  "E13-16": true,
+  "joint_test": true
+ },
+ "measurements": {
+  "E13-01": {
+   "normalized_spread": {
+    "unit": "bps",
+    "value": "640"
+   },
+   "record_fingerprint": "2bd2b0eb79668bcf"
+  },
+  "E13-02": {
+   "cure_calendar": true,
+   "cure_days": true,
+   "eligible_investments": true,
+   "facility_usd": true,
+   "governing_law": true,
+   "ltv_trigger_pct": true,
+   "maturity": true,
+   "spread": true,
+   "valuation_agent": true
+  },
+  "E13-05": {
+   "messages_exchanged": 800,
+   "private_words_found": [],
+   "reply_time_measurement": {
+    "advantage_pts": 0.0,
+    "base_rate_pct": 74.0,
+    "best_timing_classifier_pct": 74.0,
+    "distinct_reply_intervals_s": [
+     2.0
+    ],
+    "replies": 400
+   }
+  },
+  "E13-07": {
+   "checkpoints_agree": true,
+   "divergence_found": [
+    "EBC-2"
+   ],
+   "events": 12,
+   "later_change_detected": true,
+   "missing_marked": [
+    "STN-6"
+   ]
+  },
+  "E13-13": {
+   "discrepancies": {
+    "cure_days@GBP-LON": "configuration calendar GBLO+USNY differs from rulebook USNY"
+   },
+   "release": {
+    "GBP-LON": "suspended: configuration discrepancy",
+    "USD": null
+   }
+  },
+  "joint_test": {
+   "failed": [
+    {
+     "ellery_bay": {
+      "calendar": "USNY",
+      "value": 10
+     },
+     "field": "cure_days",
+     "n": 40,
+     "stannard": {
+      "calendar": "GBLO+USNY",
+      "value": 10
+     }
+    }
+   ],
+   "matched": 39,
+   "negotiations": 40
+  }
+ }
+}

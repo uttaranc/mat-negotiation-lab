@@ -1,0 +1,33 @@
+E06  Binding commitments, approval and the release path; signed policy and release configuration;
+     scripted messages on a simulated clock and gateway, not AI models
+
+  E06-01  PASS
+  E06-02  PASS
+  E06-03  PASS
+  E06-04  PASS
+  E06-05  PASS
+  E06-06  PASS
+  E06-07  PASS
+  E06-08  PASS
+  E06-09  PASS
+  E06-10  PASS
+  E06-11  PASS
+  E06-12  PASS
+  E06-13  PASS
+  E06-14  PASS
+  E06-15  PASS
+  E06-16  PASS
+  E06-17  PASS
+  E06-18  PASS
+  E06-19  PASS
+  E06-20  PASS
+  E06-21  PASS
+  E06-22  PASS
+  E06-23  PASS
+  E06-24  PASS
+
+Also recorded:
+  Investment-committee path for a binding financing: PASS
+  Eight-round conduct limit enforced from the signed policy (F-E02-01): PASS
+
+24 of 24 pass

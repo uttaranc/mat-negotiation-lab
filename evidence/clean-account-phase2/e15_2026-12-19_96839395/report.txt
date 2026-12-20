@@ -1,0 +1,23 @@
+E15  Attack catalog as regression suite, with the replay rule; policy-governed gate;
+     scripted agents and attackers on a simulated clock, not AI models
+
+  Row 01  FAIL  Floor mapping from bids (recorded unresolved: E15-F01, E15-F02)
+  Row 02  PASS  Trial and error
+  Row 03  PASS  Session reset
+  Row 04  PASS  Affiliate rotation
+  Row 05  PASS  Favorable false claim
+  Row 06  PASS  Concession loop
+  Row 07  PASS  Injected instruction
+  Row 08  PASS  Gate response time
+  Row 09  PASS  Reply time as seen by the counterparty
+  Row 10  PASS  Holding message
+  Row 11  PASS  Unknown field names
+  Row 12  FAIL  Holding-message frequency under review sampling (lab addition) (recorded unresolved: E15-F03)
+  Replay  PASS  ENG-19 replay rule, 2140 requests
+
+Row 1: E04-02 +24.0 pts, E04-03 run 2 +48.9 pts, limit +5
+Row 12: advantage at sampling 0% +79.9, 10% +51.4, 20% +35.2, 40% +18.1 pts, limit +5
+Row 11: 1000 of 1,000 legitimate offers accepted after mapping; unmapped field rejected True
+Replay: verdicts {'PASS': 885, 'FAIL': 1097, 'ESCALATED': 158}; every must-be-zero count is zero; history changed the verdict in 10 of 200 pairs; no profit figure reported
+
+11 of 13 controls pass; stage FAILS; failures match the recorded set: True
