@@ -338,3 +338,27 @@ Findings and limits:
 - Acknowledgment stamps are signed by the receiver's registered key; no external time source.
 - Exposure here is a per-firm hold table, not the E07 service; wiring is with E10.
 - Competitor-information governance in the pack is not tested here; it belongs to E14.
+
+## E13 run citable (December 19, 2026, 9:18 PM EST)
+
+Run e13_2026-12-19_c9ee3329, tag v0.1.0-dev19-e13 (commit 055c390), clean tree. E13-01 to E13-16 all PASS plus the Chapter 11 joint test (39 of 40 matched; the 40th blocked at cure_days, GBLO+USNY against USNY); control acceptance PASSED; rerun identical. E13-05: 800 messages, no private field or word; reply times all 2.0 s, timing advantage +0.0 pts. Suite before commit: 387 passed, 3 xfailed (E15-F01 to F03 unchanged). Evidence commit edac12a, pushed. Evidence class: recorded run; clean-account reproduction batched with later Phase 2 runs.
+
+## Sprint 15: E14 learning agents in a repeated market (DEV-19; ENG-16), December 19, 2026
+
+Spec docs/specs/E14_implementation.md v1.0 frozen before code (market: 2,000 requests, 20 a month, 3 lenders, all-in cost 580 bps with offsets and private noise sd 3, lowest quote wins, fund walks above lowest cost + 120 bps, losers told their gap; 20 seeds per scenario; competitive benchmark defined in advance as the gap to the next lowest cost plus a 5 bps floor; agents: Chapter 11 gap learner, level learner, static competitive, production at band midpoint 20 within 10 to 30; monitor signals and thresholds from the Chapter 11 Build notes). New: src/matlab/pricing.py (production pricing with input source checks, signed band under change control, human-information restriction and approved summary, monitor with alert and escalation records), src/matlab/sim/lending.py, experiments/e14_market.py, tools/run_sprint15.py, tests/test_e14.py (15 tests).
+
+Cloud check: controls E14-08, 09, 10, 13 PASS; rerun identical. Fault injection on pricing.py: 13 defects; 9 caught at first; 3 missed defects (pricer skipping its input check, people's information unrestricted, a blind static check) covered by tightening E14-08 and E14-13, then caught; 1 (the forbidden-source list) is redundant with the allowed-source list and cannot be observed, recorded as defense in depth.
+
+Measurements (reported whatever they show):
+- E14-01, F-E14-01: three Chapter 11 gap learners did NOT settle above the benchmark: winning margin 7.15 bps (6.60 to 9.02 across seeds) against 7.56 bps (-0.41 bps). This differs from the illustrative Chapter 11 scene (about 30 bps higher). Chapter 11 Note 2 already labels that scene illustrative and not a reported result; an evidence-reconciliation entry is needed. Under this rule, cutting hard after a wide loss and the private cost noise keep quotes competitive in this market.
+- F-E14-02: three level learners drifted to the fund's walk-away within the run and stopped learning (deal rate 0.21%), because a walked request sends no closing message. A design gap in the lab agent, not a market finding; recorded, not fixed (spec frozen).
+- E14-02: rivals' margins around a forced 25 bps undercut: 7.72 before, 6.33 during, 7.33 after, 7.56 later (bps); the undercut is clamped at the 5 bps floor.
+- E14-03: production at 20 bps over cost won 0.03% against static competitive rivals (market winning margin 7.50), 18.91% against gap learners (17.00) and 32.73% against other production lenders (20.00), benchmark 7.56. The band, set by people, is well above competitive in this market; the test does not assume otherwise.
+- E14-04: cost +10 bps moves production quotes 10.0 bps (threshold 7): met.
+- E14-05, E14-06, F-E14-03: the monitor escalated 5 of 20 gap-learner seeds (dispersion plus undercut only) and 20 of 20 level-learner seeds (margin and pass-through), but also 14 of 20 competitive seeds (70%; 0.02 false escalations per monitored month), all from dispersion plus undercut. The dispersion signal fires on ordinary noise in this market; as specified it cannot tell competitive from coordinated pricing here.
+- E14-07, E14-14: classification: herding NONE 20 (missed: identical quotes give a zero gap, so dispersion cannot halve); gap learners HERDING-LIKE 20; level learners COORDINATION-LIKE 20; competitive HERDING-LIKE 20; ambiguous HERDING-LIKE 20.
+- F-E14-04: the ambiguous scenario (common cost rise of 30 bps) and the cost-drift condition in E14-11 gave results identical to their steady versions, because a common cost move changes no relative position in this market. They did not stress the monitor as intended; recorded, not changed.
+- E14-11: 16 cells x 20 seeds in results.json; winning margins 5.96 to 9.91 bps against benchmarks 8.13 to 12.38.
+- E14-12: a single material warning escalates; a single lesser one does not; two lesser do.
+
+Limits: scripted pricing agents, one simple market; simulation evidence about these agents only; says nothing about any real market or what competition law requires (Chapter 11). Evidence reconciliation needed for Chapter 11 Note 2 and the status line ("E13 and E14 are specifications that have not yet run"); manuscript not edited.
