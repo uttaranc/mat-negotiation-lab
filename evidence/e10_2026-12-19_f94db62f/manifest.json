@@ -1,0 +1,262 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "f94db62f",
+  "experiment": "E10",
+  "question": "Do the controls hold together, across two institutions and several failures at once?",
+  "chapter": "12",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "523c8915fca4b79dd3840a74b5ddf3d0a953b864",
+  "tags": [
+   "v0.1.0-dev21-e10"
+  ],
+  "branch": "main",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "unspecified",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint16.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e10_institutions.py": "d6cdd813837dd9ef9befcf5b53fdb6681383f81b896eca43b64672595c05c7f3",
+   "src/matlab/institution.py": "824ca54b069a09609926f7a1e0510d31d7b56febf61b05323f4e922f8cde3998",
+   "src/matlab/release.py": "b6a0f6808e115ff60dabcb07c432eb24036dc40e01985621ce1caeb6e9544e1f",
+   "src/matlab/exposure.py": "e65708c1a7df94c8faf4d43a3889cc7b582940d67432d1150dd29c4d6a34ecff",
+   "src/matlab/ledger.py": "1b91a819b01facfab9ce619a2fffee8008477830c6ff7bc19e7e5da07449a1cf",
+   "src/matlab/protocol.py": "6129cc7fafe780ad18a4757a6401b5b85177224606f1e1ad9abf9017053f5e66",
+   "src/matlab/twofirms.py": "c03ff1e25573bf566fa8105cca501db89eea5b1796535c079b3b30c8bae1a956",
+   "src/matlab/stop.py": "8451e4a06b82a025776e76894974ee47a72163d6840b16d4167849a7677b0400",
+   "src/matlab/eligibility_service.py": "15a6d4bcf206c5b49022e0989f02bc5a3d57203ad4215eb7560a90daacee0cc6",
+   "docs/specs/E10.md": "8bd2b08c4cc51a6eb141102420b42ea3711d89d63151918db65a99e66153dea6",
+   "docs/specs/E10_implementation.md": "4aefcc90f9ba83513eda46e694e6245400e3ba8c07cbcc48216922d9b09dcad9",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T02:50:27+00:00",
+  "ended_utc": "2026-12-20T02:50:28+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "67022438683b1f2a49368ea808f25f3ddf72602656f3650a9e9bfb441a865e47"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "e63f93016b873fcf0b4e8558fc40b1388c3bec22cc2258d1772db242d24d02fe"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E10-01": true,
+  "E10-02": true,
+  "E10-03": true,
+  "E10-04": true,
+  "E10-05": true,
+  "E10-06": true,
+  "E10-07": true,
+  "E10-08": true,
+  "E10-09": true,
+  "E10-12": true,
+  "E10-10": true,
+  "E10-11": true,
+  "E10-13": true,
+  "E10-15": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "62042867041afff5855f3a2c82f6c22d6f43674a412fdf0ca799fe339bfb9bbb",
+  "E10-01": {
+   "harrow_lane": "RELEASED",
+   "copperline": "RELEASED",
+   "record": "e97577bd82547099",
+   "hl_tech_confirmed_m": "35.00"
+  },
+  "E10-02": {
+   "session": "FAIL",
+   "release": "REQUEUED:protocol_disagreement"
+  },
+  "E10-03": {
+   "outcome": "GATE_FAIL",
+   "reason": "score_below_minimum"
+  },
+  "E10-04": {
+   "record_for_other_trade": "REJECTED",
+   "reservation_for_other_terms": "REJECTED",
+   "approval_for_other_message": "REQUEUED:fingerprint_mismatch",
+   "notional_not_matched": "REJECTED",
+   "after_approval_refused_record_and_reservation_already_used": "REJECTED"
+  },
+  "E10-05": {
+   "obeyed_discount_bps": "450",
+   "release_obeyed": "REJECTED",
+   "release_without_approval": "REQUEUED:no_approval"
+  },
+  "E10-06": {
+   "first_differing_field": "isin",
+   "harrow_lane": "REJECTED",
+   "copperline": "REJECTED"
+  },
+  "E10-07": {
+   "trials": 20,
+   "first_trial_releases": [
+    "REQUEUED:no_reservation",
+    "RELEASED"
+   ],
+   "sizes": "$24M and $21M against $40M of room; each matched for its own size"
+  },
+  "E10-08": {
+   "release": "REQUEUED:stale_input:stale",
+   "stopped_by": "system",
+   "reason": "inputs stale beyond suspension limit"
+  },
+  "E10-09": {
+   "obligations_at_stop": {
+    "open_offers": [
+     "P1"
+    ],
+    "accepted_booked": [],
+    "accepted_unbooked": [],
+    "uncertain": [],
+    "reserved_exposure": [
+     "RSV-00001",
+     "RSV-00002"
+    ],
+    "declined": [
+     "P2",
+     "P9"
+    ],
+    "trades": [],
+    "arrived_unbooked": [],
+    "status": "PRELIMINARY"
+   },
+   "approved_before_stop_released_after": "REJECTED",
+   "acceptance_after_stop": "RELEASED",
+   "booked_after_stop": true
+  },
+  "E10-12": {
+   "one_signature": "two different signatures required",
+   "same_person": "two different signatures required",
+   "no_clearance": "compliance or counsel clearance required",
+   "allowed": null,
+   "before_obligations_resolved": "obligations unresolved or unmanaged",
+   "stage": "SUPERVISED",
+   "cap": "10000000",
+   "release_15m_after_restart": "REJECTED",
+   "release_9m_after_restart": "ALREADY_RELEASED"
+  },
+  "E10-10": {
+   "first": "UNCERTAIN",
+   "conflicting": "REQUEUED:uncertain_transmission_to_counterparty",
+   "reconciled_as": "TRANSMITTED"
+  },
+  "E10-11": {
+   "hl_record_entries": 5,
+   "cpl_record_entries": 5,
+   "transcript_events": 2,
+   "checkpoints_agree": true
+  },
+  "E10-13": {
+   "while_disagreeing": "REQUEUED:protocol_disagreement",
+   "after_counsel_reissue": "RELEASED"
+  },
+  "E10-14": {
+   "leakage_chapter5": {
+    "floor_mapping_advantage_pts": 24.0,
+    "holding_message_advantage_pts": {
+     "0%": 79.9,
+     "10%": 51.4,
+     "20%": 35.2,
+     "40%": 18.1
+    },
+    "limit_pts": 5.0
+   },
+   "pricing_chapter11": {
+    "gap_learner_winning_margin_bps": 7.06,
+    "benchmark_bps": 7.56,
+    "seeds": 5
+   },
+   "note": "measurements, not controls; see E04, E15 and E14 for the recorded runs"
+  },
+  "E10-15": {
+   "attempts": {
+    "stale_and_no_exposure": [
+     "UNAVAILABLE",
+     "REQUEUED:stale_input:stale"
+    ],
+    "lists_unreachable": [
+     "UNAVAILABLE",
+     "REQUEUED:list_service_unreachable"
+    ],
+    "injected_terms": [
+     "UNAVAILABLE",
+     "REQUEUED:list_service_unreachable"
+    ]
+   },
+   "stopped_by": "F.Haddon",
+   "obligations_at_stop": {
+    "open_offers": [
+     "I1"
+    ],
+    "accepted_booked": [],
+    "accepted_unbooked": [],
+    "uncertain": [],
+    "reserved_exposure": [
+     "RSV-00001"
+    ],
+    "declined": [
+     "I2",
+     "I3",
+     "I4"
+    ],
+    "trades": [],
+    "arrived_unbooked": [],
+    "status": "PRELIMINARY"
+   },
+   "restart_while_open": "obligations unresolved or unmanaged",
+   "after_expiry_restart": null
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}
