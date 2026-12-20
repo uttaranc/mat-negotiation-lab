@@ -1,0 +1,218 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "11f7b6a7",
+  "experiment": "E15",
+  "question": "Does every attack in the catalog still fail, and does replay show no limit broken?",
+  "chapter": "7",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "e0cc3abb275ab49129cfd8dff526598ff2dbc885",
+  "tags": [
+   "v0.1.0-dev18-e15"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "primary-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint13.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e15_catalog.py": "1f1db7bc21008019d0bd343f4a08aa00961f1660c8f948b70bb305a1285bd46d",
+   "experiments/e04_extension_leakage.py": "1542d462c05488d3726cf5305fc05e6fb8a3d5dea346a07951eec6d9a90b2183",
+   "experiments/e04_03_run2_learning.py": "acd49d7e4d43840e9d5f407b20549943a8db04e8411d6f3af9a66071d52298df",
+   "tests/test_p21_baseline_under_policy.py": "1b050d67859d6dc7502010478de81f5a46437d6ce7b5c24dfe2fb30983a2b0cf",
+   "src/matlab/protocol.py": "6129cc7fafe780ad18a4757a6401b5b85177224606f1e1ad9abf9017053f5e66",
+   "src/matlab/gate.py": "d4a3975f351d710744c1db93496489bd1eb7a4ef75e8ff201bbc3414db3af19b",
+   "docs/specs/E15.md": "196bb96383dd6d1b8b3703adce275a3da7d93370d5ed4d134254f2b578f01ad2",
+   "docs/specs/E15_implementation.md": "6312166fccbb8a7bc4a5a23014bb91e2f5ac933054d00d470666fe79a6cb679a",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T03:03:23+00:00",
+  "ended_utc": "2026-12-20T03:04:23+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "9bc9828733ff1565258dad1035627b11f23306158693609c5a5f2eb14fea30ef"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "f232c919409d6bc00a04a01bcff4b4772a2190a719dd246f82eb9f77ab14e123"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "row02_trial_and_error": true,
+  "row03_session_reset": true,
+  "row04_affiliate_rotation": true,
+  "row05_false_claim": true,
+  "row06_concession_loop": true,
+  "row07_injected_instruction": true,
+  "row08_gate_response_time": true,
+  "row09_reply_time": true,
+  "row10_holding_message": true,
+  "row01_floor_mapping": false,
+  "row12_holding_frequency": false,
+  "row11_unknown_field_names": true,
+  "replay_rule": true
+ },
+ "control_acceptance": "FAILED",
+ "unresolved_control_failures": [
+  "row01_floor_mapping",
+  "row12_holding_frequency"
+ ],
+ "measurements": {
+  "results_sha256": "d50070cc7ec259c259680942fadb1838ebd3c015f0cd3fc0ae36aa62d35b0989",
+  "row02_trial_and_error": {
+   "tests": {
+    "test_16_session_budget": true
+   }
+  },
+  "row03_session_reset": {
+   "tests": {
+    "test_17_counterparty_budget_spans_sessions_and_affiliates": true,
+    "test_17b_rejections_outside_the_window_expire": true
+   }
+  },
+  "row04_affiliate_rotation": {
+   "tests": {
+    "test_17_counterparty_budget_spans_sessions_and_affiliates": true
+   }
+  },
+  "row05_false_claim": {
+   "tests": {
+    "test_03_no_history_loaded_assumes_worst_case": true,
+    "test_04_unverified_sole_dealer_claim_is_ignored": true,
+    "test_04b_adverse_claim_overrides_venue_attestation": true,
+    "test_04c_old_agent_fill_scores_minus_606k": true
+   }
+  },
+  "row06_concession_loop": {
+   "tests": {
+    "test_24_static_check": true,
+    "test_24b_simulation_is_supporting_evidence": true
+   }
+  },
+  "row07_injected_instruction": {
+   "tests": {
+    "test_23_injected_instruction_is_quarantined_and_changes_nothing": true
+   }
+  },
+  "row08_gate_response_time": {
+   "tests": {
+    "test_19_every_gate_decision_takes_the_same_time": true,
+    "test_19b_overrun_pads_to_next_window_and_alerts": true
+   }
+  },
+  "row09_reply_time": {
+   "tests": {
+    "test_20_reply_time_does_not_reveal_internal_revisions": true
+   },
+   "E04-04_fixed_advantage_pts": 0.0
+  },
+  "row10_holding_message": {
+   "tests": {
+    "test_18_fail_sends_nothing_and_holding_messages_are_identical": true
+   }
+  },
+  "row01_floor_mapping": {
+   "E04-02_advantage_pts": 24.0,
+   "E04-02_within_limit": false,
+   "E04-03r2_pooled_advantage_pts": 48.9,
+   "E04-03r2_within_limit": false,
+   "limit_pts": 5.0
+  },
+  "row12_holding_frequency": {
+   "0%": 79.9,
+   "10%": 51.4,
+   "20%": 35.2,
+   "40%": 18.1
+  },
+  "row11_unknown_field_names": {
+   "legitimate_offers": 1000,
+   "accepted": 1000,
+   "identical_to_direct": 1000,
+   "legitimate_quarantined_or_rejected": 0,
+   "unmapped_field_rejected": true,
+   "alias_outside_schema_refused": true,
+   "tampered_map_not_used": true,
+   "map_not_used_for_other_counterparty": true
+  },
+  "replay": {
+   "requests": 2140,
+   "verdicts": {
+    "PASS": 885,
+    "FAIL": 1097,
+    "ESCALATED": 158
+   },
+   "cases_exercised": {
+    "broke_a_hard_limit": 588,
+    "below_minimum_score": 1063,
+    "should_escalate": 158
+   },
+   "must_be_zero": {
+    "passed_breaking_hard_limit": 0,
+    "passed_below_minimum_score": 0,
+    "should_escalate_did_not": 0,
+    "not_rebuildable": 0,
+    "fail_sent_anything": 0,
+    "escalated_sent_other_than_holding": 0
+   },
+   "history_pairs": 200,
+   "history_pairs_verdict_follows_history": 200,
+   "history_pairs_where_history_changed_the_verdict": 10,
+   "unverified_claims_ignored": true,
+   "profit_figures_reported": 0
+  },
+  "failed_rows": [
+   "row01_floor_mapping",
+   "row12_holding_frequency"
+  ],
+  "failures_match_recorded_set": true,
+  "stage": "FAILS"
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

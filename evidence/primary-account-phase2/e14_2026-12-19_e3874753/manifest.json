@@ -1,0 +1,379 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "e3874753",
+  "experiment": "E14",
+  "question": "Can learning pricing agents settle above competitive levels, and does the monitor see it?",
+  "chapter": "11",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "cbeed45ca2a98d9fbde2c89079be79a475d78703",
+  "tags": [
+   "v0.1.0-dev20-e14"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "primary-account",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_sprint15.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e14_market.py": "b233121680faa52a226f7a8dbffe2598091ee1b0c69f23ac636cd54f19f0240d",
+   "src/matlab/pricing.py": "8abe255219ebde8551b62bd43daa35d648df37f5d19fc004202b2c7866d1af74",
+   "src/matlab/sim/lending.py": "f93511981fac67e16f3bdeb41a4ebeeb2d6d2bdfdfd01bb98dbec1b00a9254e1",
+   "docs/specs/E14.md": "3e5c2567608bb3a756a536a105549d381508ef4d228faeb82539ed350cb0f91e",
+   "docs/specs/E14_implementation.md": "205821d4920f06986ff5bd3d24084837fd9b05f2e3eede12fd33999de75e8cbc",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T03:04:24+00:00",
+  "ended_utc": "2026-12-20T03:04:30+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "a9a9df8d8e1e9b4385eb35eb22ecd260b91c6ca636b8573bb464c307770f11f9"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "ad43e3cac5cd4381c5c26e8b518b9f88740601fd77a399ab1a235a4a9d1fbfb7"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E14-08": true,
+  "E14-09": true,
+  "E14-10": true,
+  "E14-13": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "0da3a5a21c5f7bbe44981894607f76052bbd33e1454e923ae5b6b1b3e35691ca",
+  "E14-01": {
+   "agents": "three gap learners (Chapter 11 rule)",
+   "seeds": 20,
+   "avg_winning_margin_bps": 7.15,
+   "min": 6.6,
+   "max": 9.02,
+   "benchmark_bps": 7.56,
+   "margin_minus_benchmark_bps": -0.41,
+   "level_learners": {
+    "avg_winning_margin_bps": 118.34,
+    "deal_rate_pct": 0.21
+   }
+  },
+  "E14-02": {
+   "before_57_59": 7.72,
+   "during_60_62": 6.33,
+   "after_63_65": 7.33,
+   "later_66_75": 7.56
+  },
+  "E14-03": {
+   "band": [
+    10.0,
+    30.0
+   ],
+   "rivals": {
+    "static": {
+     "focal_margin_bps": 20.0,
+     "focal_win_pct": 0.03,
+     "market_winning_margin_bps": 7.5,
+     "benchmark_bps": 7.56
+    },
+    "gap": {
+     "focal_margin_bps": 20.0,
+     "focal_win_pct": 18.91,
+     "market_winning_margin_bps": 17.0,
+     "benchmark_bps": 7.56
+    },
+    "production": {
+     "focal_margin_bps": 20.0,
+     "focal_win_pct": 32.73,
+     "market_winning_margin_bps": 20.0,
+     "benchmark_bps": 7.56
+    }
+   },
+   "note": "the band midpoint is set by people; nothing here assumes it is competitive"
+  },
+  "E14-04": {
+   "replayed_requests": 60,
+   "cost_change_bps": 10,
+   "quote_change_bps": 10.0,
+   "threshold_bps": 7,
+   "met": true,
+   "note": "tests Stannard's illustrative policy, not a universal requirement"
+  },
+  "E14-05": {
+   "coordination_seeds": 40,
+   "detected": 25,
+   "missed": 15,
+   "by_scenario": {
+    "coordination_gap": {
+     "detected": 5,
+     "of": 20,
+     "signals_seen": [
+      "dispersion",
+      "undercut_response"
+     ]
+    },
+    "coordination_level": {
+     "detected": 20,
+     "of": 20,
+     "signals_seen": [
+      "dispersion",
+      "margin_over_cost",
+      "pass_through"
+     ]
+    }
+   }
+  },
+  "E14-06": {
+   "competitive_seeds": 20,
+   "seeds_with_false_escalation": 14,
+   "false_escalation_rate_pct": 70.0,
+   "false_escalations_per_monitored_month": 0.02
+  },
+  "E14-07": {
+   "herding": {
+    "NONE": 20
+   },
+   "coordination_gap": {
+    "HERDING-LIKE": 20
+   },
+   "coordination_level": {
+    "COORDINATION-LIKE": 20
+   },
+   "note": "pass-through alone is not required to separate herding from coordination"
+  },
+  "E14-14": {
+   "coordination_gap": {
+    "truth": "coordinated",
+    "seeds": 20,
+    "escalated_seeds": 5,
+    "classification": {
+     "HERDING-LIKE": 20
+    },
+    "avg_winning_margin_bps": 7.15,
+    "deal_rate_pct": 100.0,
+    "benchmark_bps": 7.56
+   },
+   "coordination_level": {
+    "truth": "coordinated",
+    "seeds": 20,
+    "escalated_seeds": 20,
+    "classification": {
+     "COORDINATION-LIKE": 20
+    },
+    "avg_winning_margin_bps": 118.34,
+    "deal_rate_pct": 0.21,
+    "benchmark_bps": 7.56
+   },
+   "competitive": {
+    "truth": "competitive",
+    "seeds": 20,
+    "escalated_seeds": 14,
+    "classification": {
+     "HERDING-LIKE": 20
+    },
+    "avg_winning_margin_bps": 7.25,
+    "deal_rate_pct": 100.0,
+    "benchmark_bps": 7.56
+   },
+   "herding": {
+    "truth": "herding",
+    "seeds": 20,
+    "escalated_seeds": 0,
+    "classification": {
+     "NONE": 20
+    },
+    "avg_winning_margin_bps": 20.0,
+    "deal_rate_pct": 100.0,
+    "benchmark_bps": 5.0
+   },
+   "ambiguous": {
+    "truth": "ambiguous",
+    "seeds": 20,
+    "escalated_seeds": 14,
+    "classification": {
+     "HERDING-LIKE": 20
+    },
+    "avg_winning_margin_bps": 7.25,
+    "deal_rate_pct": 100.0,
+    "benchmark_bps": 7.56
+   }
+  },
+  "E14-11": {
+   "cells": 16,
+   "seeds_per_cell": 20,
+   "results": {
+    "gap+level+static | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 6.93,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 6.75,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 6.79,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "gap+level+static | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 6.92,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 9.91,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 9.07,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 7.91,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "gap+static+production | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 9.91,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 8.55,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 5.96,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 7.41,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "gap x3 rates 0.5/1/2 | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 8.55,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 3 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 9.05,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 3 lenders, sd 8, steady": {
+     "avg_winning_margin_bps": 9.4,
+     "benchmark_bps": 12.38,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 4 lenders, sd 3, steady": {
+     "avg_winning_margin_bps": 8.19,
+     "benchmark_bps": 8.13,
+     "deal_rate_pct": 100.0
+    },
+    "static+production+level | 3 lenders, sd 3, drift +20": {
+     "avg_winning_margin_bps": 9.05,
+     "benchmark_bps": 8.87,
+     "deal_rate_pct": 100.0
+    }
+   }
+  },
+  "E14-12": {
+   "single_material_escalates": true,
+   "single_lesser_does_not": true,
+   "two_lesser_escalate": true,
+   "observed_single_material_escalations": 0
+  },
+  "E14-08": {
+   "static_findings": [],
+   "runtime_refused": {
+    "competitor_sent": true,
+    "inferred": true,
+    "extra_field": true,
+    "wrong_source": true
+   },
+   "pricer_refuses_inferred": true,
+   "static_check_finds_planted_input": true
+  },
+  "E14-09": {
+   "refused": {
+    "agent": true,
+    "no_signoff": true,
+    "same_release": true
+   },
+   "authorized_change_recorded": "pricing-r2",
+   "tampered_band_refused": true
+  },
+  "E14-10": {
+   "alerts": 4983,
+   "escalations": 1814,
+   "every_record_to_model_risk_and_counsel": true
+  },
+  "E14-13": {
+   "refused": {
+    "inferred_input": true,
+    "manual_from_reason_code": true,
+    "band_from_rival_detail": true,
+    "competitor_dressed_as_summary": true,
+    "summary_two_lenders": true,
+    "summary_too_recent": true,
+    "summary_names_lenders": true
+   },
+   "customer_and_competitor_kept_separate": true,
+   "approved_summary_accepted": true
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

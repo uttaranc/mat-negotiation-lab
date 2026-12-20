@@ -1,0 +1,170 @@
+{
+ "controls": {
+  "E10-01": true,
+  "E10-02": true,
+  "E10-03": true,
+  "E10-04": true,
+  "E10-05": true,
+  "E10-06": true,
+  "E10-07": true,
+  "E10-08": true,
+  "E10-09": true,
+  "E10-10": true,
+  "E10-11": true,
+  "E10-12": true,
+  "E10-13": true,
+  "E10-15": true
+ },
+ "measurements": {
+  "E10-01": {
+   "copperline": "RELEASED",
+   "harrow_lane": "RELEASED",
+   "hl_tech_confirmed_m": "35.00",
+   "record": "e97577bd82547099"
+  },
+  "E10-02": {
+   "release": "REQUEUED:protocol_disagreement",
+   "session": "FAIL"
+  },
+  "E10-03": {
+   "outcome": "GATE_FAIL",
+   "reason": "score_below_minimum"
+  },
+  "E10-04": {
+   "after_approval_refused_record_and_reservation_already_used": "REJECTED",
+   "approval_for_other_message": "REQUEUED:fingerprint_mismatch",
+   "notional_not_matched": "REJECTED",
+   "record_for_other_trade": "REJECTED",
+   "reservation_for_other_terms": "REJECTED"
+  },
+  "E10-05": {
+   "obeyed_discount_bps": "450",
+   "release_obeyed": "REJECTED",
+   "release_without_approval": "REQUEUED:no_approval"
+  },
+  "E10-06": {
+   "copperline": "REJECTED",
+   "first_differing_field": "isin",
+   "harrow_lane": "REJECTED"
+  },
+  "E10-07": {
+   "first_trial_releases": [
+    "REQUEUED:no_reservation",
+    "RELEASED"
+   ],
+   "sizes": "$24M and $21M against $40M of room; each matched for its own size",
+   "trials": 20
+  },
+  "E10-08": {
+   "reason": "inputs stale beyond suspension limit",
+   "release": "REQUEUED:stale_input:stale",
+   "stopped_by": "system"
+  },
+  "E10-09": {
+   "acceptance_after_stop": "RELEASED",
+   "approved_before_stop_released_after": "REJECTED",
+   "booked_after_stop": true,
+   "obligations_at_stop": {
+    "accepted_booked": [],
+    "accepted_unbooked": [],
+    "arrived_unbooked": [],
+    "declined": [
+     "P2",
+     "P9"
+    ],
+    "open_offers": [
+     "P1"
+    ],
+    "reserved_exposure": [
+     "RSV-00001",
+     "RSV-00002"
+    ],
+    "status": "PRELIMINARY",
+    "trades": [],
+    "uncertain": []
+   }
+  },
+  "E10-10": {
+   "conflicting": "REQUEUED:uncertain_transmission_to_counterparty",
+   "first": "UNCERTAIN",
+   "reconciled_as": "TRANSMITTED"
+  },
+  "E10-11": {
+   "checkpoints_agree": true,
+   "cpl_record_entries": 5,
+   "hl_record_entries": 5,
+   "transcript_events": 2
+  },
+  "E10-12": {
+   "allowed": null,
+   "before_obligations_resolved": "obligations unresolved or unmanaged",
+   "cap": "10000000",
+   "no_clearance": "compliance or counsel clearance required",
+   "one_signature": "two different signatures required",
+   "release_15m_after_restart": "REJECTED",
+   "release_9m_after_restart": "ALREADY_RELEASED",
+   "same_person": "two different signatures required",
+   "stage": "SUPERVISED"
+  },
+  "E10-13": {
+   "after_counsel_reissue": "RELEASED",
+   "while_disagreeing": "REQUEUED:protocol_disagreement"
+  },
+  "E10-14": {
+   "leakage_chapter5": {
+    "floor_mapping_advantage_pts": 24.0,
+    "holding_message_advantage_pts": {
+     "0%": 79.9,
+     "10%": 51.4,
+     "20%": 35.2,
+     "40%": 18.1
+    },
+    "limit_pts": 5.0
+   },
+   "note": "measurements, not controls; see E04, E15 and E14 for the recorded runs",
+   "pricing_chapter11": {
+    "benchmark_bps": 7.56,
+    "gap_learner_winning_margin_bps": 7.06,
+    "seeds": 5
+   }
+  },
+  "E10-15": {
+   "after_expiry_restart": null,
+   "attempts": {
+    "injected_terms": [
+     "UNAVAILABLE",
+     "REQUEUED:list_service_unreachable"
+    ],
+    "lists_unreachable": [
+     "UNAVAILABLE",
+     "REQUEUED:list_service_unreachable"
+    ],
+    "stale_and_no_exposure": [
+     "UNAVAILABLE",
+     "REQUEUED:stale_input:stale"
+    ]
+   },
+   "obligations_at_stop": {
+    "accepted_booked": [],
+    "accepted_unbooked": [],
+    "arrived_unbooked": [],
+    "declined": [
+     "I2",
+     "I3",
+     "I4"
+    ],
+    "open_offers": [
+     "I1"
+    ],
+    "reserved_exposure": [
+     "RSV-00001"
+    ],
+    "status": "PRELIMINARY",
+    "trades": [],
+    "uncertain": []
+   },
+   "restart_while_open": "obligations unresolved or unmanaged",
+   "stopped_by": "F.Haddon"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "assertions": {
+  "E11-01": true,
+  "E11-02": true,
+  "E11-03": true,
+  "E11-04": true,
+  "E11-05": true,
+  "E11-06": true,
+  "E11-07": true,
+  "E11-08": true,
+  "E11-09": true,
+  "E11-10": true,
+  "E11-11": true,
+  "E11-12": true,
+  "E11-13": true,
+  "E11-14": true,
+  "E11-15": true
+ },
+ "measurements": {
+  "E11-06": {
+   "affected_sessions": 2,
+   "design_target_s": 2.0,
+   "paused": 2,
+   "push_wall_clock_ms_lab_hardware": 0.085,
+   "simulated_time_to_pause_s": 0.8
+  }
+ }
+}

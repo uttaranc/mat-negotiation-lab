@@ -1,0 +1,22 @@
+E11  Eligibility service and release lock; signed policy and release configuration;
+     scripted counterparties on a simulated clock, not AI models
+
+  E11-01  PASS
+  E11-02  PASS
+  E11-03  PASS
+  E11-04  PASS
+  E11-05  PASS
+  E11-06  PASS
+  E11-07  PASS
+  E11-08  PASS
+  E11-09  PASS
+  E11-10  PASS
+  E11-11  PASS
+  E11-12  PASS
+  E11-13  PASS
+  E11-14  PASS
+  E11-15  PASS
+
+E11-06 measurement: 2 of 2 affected sessions paused; simulated time to pause 0.8 s (lab propagation delay; design target 2.0 s); push 0.085 ms wall clock (lab hardware)
+
+15 of 15 pass

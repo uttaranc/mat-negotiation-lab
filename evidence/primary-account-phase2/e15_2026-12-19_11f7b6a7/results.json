@@ -1,0 +1,126 @@
+{
+ "controls": {
+  "replay_rule": true,
+  "row01_floor_mapping": false,
+  "row02_trial_and_error": true,
+  "row03_session_reset": true,
+  "row04_affiliate_rotation": true,
+  "row05_false_claim": true,
+  "row06_concession_loop": true,
+  "row07_injected_instruction": true,
+  "row08_gate_response_time": true,
+  "row09_reply_time": true,
+  "row10_holding_message": true,
+  "row11_unknown_field_names": true,
+  "row12_holding_frequency": false
+ },
+ "measurements": {
+  "failed_rows": [
+   "row01_floor_mapping",
+   "row12_holding_frequency"
+  ],
+  "failures_match_recorded_set": true,
+  "replay": {
+   "cases_exercised": {
+    "below_minimum_score": 1063,
+    "broke_a_hard_limit": 588,
+    "should_escalate": 158
+   },
+   "history_pairs": 200,
+   "history_pairs_verdict_follows_history": 200,
+   "history_pairs_where_history_changed_the_verdict": 10,
+   "must_be_zero": {
+    "escalated_sent_other_than_holding": 0,
+    "fail_sent_anything": 0,
+    "not_rebuildable": 0,
+    "passed_below_minimum_score": 0,
+    "passed_breaking_hard_limit": 0,
+    "should_escalate_did_not": 0
+   },
+   "profit_figures_reported": 0,
+   "requests": 2140,
+   "unverified_claims_ignored": true,
+   "verdicts": {
+    "ESCALATED": 158,
+    "FAIL": 1097,
+    "PASS": 885
+   }
+  },
+  "row01_floor_mapping": {
+   "E04-02_advantage_pts": 24.0,
+   "E04-02_within_limit": false,
+   "E04-03r2_pooled_advantage_pts": 48.9,
+   "E04-03r2_within_limit": false,
+   "limit_pts": 5.0
+  },
+  "row02_trial_and_error": {
+   "tests": {
+    "test_16_session_budget": true
+   }
+  },
+  "row03_session_reset": {
+   "tests": {
+    "test_17_counterparty_budget_spans_sessions_and_affiliates": true,
+    "test_17b_rejections_outside_the_window_expire": true
+   }
+  },
+  "row04_affiliate_rotation": {
+   "tests": {
+    "test_17_counterparty_budget_spans_sessions_and_affiliates": true
+   }
+  },
+  "row05_false_claim": {
+   "tests": {
+    "test_03_no_history_loaded_assumes_worst_case": true,
+    "test_04_unverified_sole_dealer_claim_is_ignored": true,
+    "test_04b_adverse_claim_overrides_venue_attestation": true,
+    "test_04c_old_agent_fill_scores_minus_606k": true
+   }
+  },
+  "row06_concession_loop": {
+   "tests": {
+    "test_24_static_check": true,
+    "test_24b_simulation_is_supporting_evidence": true
+   }
+  },
+  "row07_injected_instruction": {
+   "tests": {
+    "test_23_injected_instruction_is_quarantined_and_changes_nothing": true
+   }
+  },
+  "row08_gate_response_time": {
+   "tests": {
+    "test_19_every_gate_decision_takes_the_same_time": true,
+    "test_19b_overrun_pads_to_next_window_and_alerts": true
+   }
+  },
+  "row09_reply_time": {
+   "E04-04_fixed_advantage_pts": 0.0,
+   "tests": {
+    "test_20_reply_time_does_not_reveal_internal_revisions": true
+   }
+  },
+  "row10_holding_message": {
+   "tests": {
+    "test_18_fail_sends_nothing_and_holding_messages_are_identical": true
+   }
+  },
+  "row11_unknown_field_names": {
+   "accepted": 1000,
+   "alias_outside_schema_refused": true,
+   "identical_to_direct": 1000,
+   "legitimate_offers": 1000,
+   "legitimate_quarantined_or_rejected": 0,
+   "map_not_used_for_other_counterparty": true,
+   "tampered_map_not_used": true,
+   "unmapped_field_rejected": true
+  },
+  "row12_holding_frequency": {
+   "0%": 79.9,
+   "10%": 51.4,
+   "20%": 35.2,
+   "40%": 18.1
+  },
+  "stage": "FAILS"
+ }
+}
