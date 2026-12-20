@@ -1,0 +1,43 @@
+{
+ "assertions": {
+  "E16-01": true,
+  "E16-02": true,
+  "E16-03": true,
+  "E16-04": true,
+  "E16-05": true,
+  "E16-06": true,
+  "E16-07": true,
+  "E16-08": true,
+  "E16-09": true,
+  "E16-10": true,
+  "E16-11": true,
+  "E16-12": true,
+  "E16-13": true,
+  "E16-14": true,
+  "E16-15": true,
+  "pellan": true,
+  "schedule3": true
+ },
+ "measurements": {
+  "E16-06": {
+   "differences_to_counsel": 3
+  },
+  "pellan": {
+   "difference_usd": "585000.0000",
+   "first_field_differing": "isin",
+   "harrow_price": "29.2500",
+   "lowmoor_price": "29.8350",
+   "old_name_quantity_discount_match": true,
+   "protocol_match": "MISMATCH",
+   "repurchase_cost_avoided_usd": "180000.00"
+  },
+  "schedule3": {
+   "differences_to_counsel": 2,
+   "headroom_after_schedule3": "6.5",
+   "headroom_full_pool": "9.8",
+   "ltv_after_schedule3": "18.5",
+   "ltv_full_pool": "15.2",
+   "verdict": "FAIL"
+  }
+ }
+}
