@@ -1,0 +1,24 @@
+E13  Two firms' gates matching terms; two implementations of one signed rulebook;
+     simulated clock, scripted negotiators, not AI models
+
+  E13-01  PASS
+  E13-02  PASS
+  E13-03  PASS
+  E13-04  PASS
+  E13-05  PASS
+  E13-06  PASS
+  E13-07  PASS
+  E13-08  PASS
+  E13-09  PASS
+  E13-10  PASS
+  E13-11  PASS
+  E13-12  PASS
+  E13-13  PASS
+  E13-14  PASS
+  E13-15  PASS
+  E13-16  PASS
+
+Chapter 11 joint test: 39 of 40 matched; negotiation 40 blocked at cure_days (Stannard calendar GBLO+USNY, Ellery Bay USNY); matches Chapter 11: PASS
+E13-05 measurement: 800 messages, no private field or word; reply times [2.0] s; timing classifier 74.0% against base rate 74.0% (+0.0 pts)
+
+16 of 16 pass
