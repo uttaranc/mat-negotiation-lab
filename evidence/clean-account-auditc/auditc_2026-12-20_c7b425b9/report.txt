@@ -1,0 +1,37 @@
+Audit correction checks (docs/specs/AUDIT_correction.md)
+
+  A1  PASS  fund holdings reconciled to the published value
+  A2  PASS  checkpoint signatures respect revocation
+  A3  PASS  approved summary checked by structure, extra content refused
+  A4  PASS  release binds instrument, side and counterparty to the matched record
+  A5  PASS  arrived but unbooked acceptances are listed
+
+5 of 5 pass
+
+Audit test gaps and explicit assertions
+
+  X09   PASS
+  S08   PASS
+  S10   PASS
+  S13   PASS
+  P03   PASS
+  P06b  PASS
+  P07   PASS
+  P08   PASS
+  P13   PASS
+  P14   PASS
+  P15   PASS
+  T01   PASS
+  T07b  PASS
+  T13   PASS
+  Q10   PASS
+  I09   PASS
+  I14   PASS
+  I05   PASS
+
+18 of 18 pass
+
+E07: 25 of 25 pass, results f8e89d7340bf
+E13: 17 of 17 pass, results 3ef3a70054d3
+E14: 4 of 4 pass, results 0da3a5a21c5f
+E10: 14 of 14 pass, results 62042867041a
