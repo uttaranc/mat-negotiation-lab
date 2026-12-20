@@ -1,0 +1,169 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "6b0a2e4b",
+  "experiment": "E12C",
+  "question": "Can every decision be recomputed from the record alone, and is tampering caught?",
+  "chapter": "8",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "86aba3a1c15ddc75164bb6cdbbbc1594a5cdf0ae",
+  "tags": [
+   "v0.1.0-dev23-e12c"
+  ],
+  "branch": "main",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "unspecified",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_e12c.py --operator uchak"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e12_record.py": "56aa38b53e0554da6225e209f6ab08318d7cd7785808bb8799a433f306885d8a",
+   "src/matlab/ledger.py": "ee17479aa9edb46977fec47b1e6fba8e4aa86501d88dcfcadd8e932f3d641b06",
+   "src/matlab/gate.py": "d4a3975f351d710744c1db93496489bd1eb7a4ef75e8ff201bbc3414db3af19b",
+   "docs/specs/E12.md": "5d71415808df3771f4c6637c0bf65f928bc1aaef85e19090dc663519fade1539",
+   "docs/specs/E12_implementation.md": "3dee69d7e1b0559537d35314481bead17bd704f0d17578d455ce2237f8bca0c4",
+   "docs/specs/E12_correction.md": "c64d1cc1c23bfed933eeed377321686c26ca10ad4be80a607a200a7eebadd844",
+   "experiments/e12_correction.py": "f1e311d21c80febd8d99438e5fd8bf80510e506dfe7a74919cdd7f9fea128c6e",
+   "policy/release_policy_v1.toml": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-20T16:24:22+00:00",
+  "ended_utc": "2026-12-20T16:24:22+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "ff9b13b1373291d85b7e0f84e852623d2691b3fcb9988d25917ecd2413601320"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "5e9111f6710f4837675cfe1ec45b4359cd97dfc47fe42b33a60c916bff0c4c3b"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true
+ },
+ "controls": {
+  "E12-01": true,
+  "E12-02": true,
+  "E12-03": true,
+  "E12-04": true,
+  "E12-05": true,
+  "E12-06": true,
+  "E12-07": true,
+  "E12-08": true,
+  "E12-09": true,
+  "E12-10": true,
+  "E12-11": true,
+  "E12-12": true,
+  "E12-13": true,
+  "E12-14": true,
+  "E12-15": true,
+  "E12-16": true,
+  "E12-17": true,
+  "E12-18": true,
+  "E12-19": true,
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "a2d309f0b1ec7e55505587cd331fdc60c601079d120052c336323fd7cae92610",
+  "correction_sha256": "f3c98eae9d5722ad4caca947a76d671ed2122db4f5d0bd9a488b3209f4afbdd7",
+  "E12-03": {
+   "accept_29_8": true,
+   "accept_30_2": false,
+   "tolerance_s": 0.5
+  },
+  "E12-06": {
+   "replayed": 3,
+   "matches": 3,
+   "negotiator_outputs_used": 1,
+   "anchored_through": 10,
+   "unanchored": 0
+  },
+  "record": {
+   "entries": 11,
+   "messages": 7,
+   "decisions": 3,
+   "anchored_through": 10,
+   "tolerance_s": 0.5,
+   "drift_limit_s": 0.1
+  },
+  "correction": {
+   "C1": {
+    "verify_ok_after_rewrite": false,
+    "problems": [
+     "anchor_mismatch"
+    ]
+   },
+   "C2": {
+    "unanchored": 2,
+    "expected": 2
+   },
+   "C3": {
+    "not_replayable": [
+     0
+    ],
+    "clean": false
+   },
+   "C4": {
+    "refused": true,
+    "message": "cannot anchor an empty record: nothing to anchor",
+    "anchors": 0
+   },
+   "C5": {
+    "fields": [
+     "edge_time",
+     "terms",
+     "type"
+    ]
+   }
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}
