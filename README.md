@@ -47,4 +47,10 @@ The repository version that matches a printed edition is tagged, for example `v1
 
 ## License
 
-Not yet chosen. The book text stays under the author's copyright. The code will carry an open-source license (Apache 2.0 or MIT) before the repository goes public. See `docs/release_plan.md`.
+- **Code** (`src/`, `institutional_gate/`, `baseline/`, `tests/`, `tools/`, `experiments/`, `policy/`): Apache License 2.0. See `LICENSE` and `NOTICE`.
+- **Documentation and records** (`docs/`, `evidence/`, `research_results/`): CC BY-NC-ND 4.0. See `docs/LICENSE.md`.
+- **The book** is not part of this repository and is not licensed here.
+
+This is a teaching and testing tool, not production or trading software. Everything in it is simulated.
+
+Copyright 2026 Uttaran Chakrabarti.

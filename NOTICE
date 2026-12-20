@@ -1,0 +1,24 @@
+mat-negotiation-lab
+Copyright 2026 Uttaran Chakrabarti
+
+This product is the companion laboratory for the book "Building the Machine
+Across the Table: How to Design Agents That Negotiate for Your Firm"
+(Writ & Ledger Books, 2027).
+
+The source code, tests, tools, experiments and configuration are licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+The documentation, specifications, reports and recorded evidence in docs/,
+evidence/ and research_results/ are licensed under the Creative Commons
+Attribution-NonCommercial-NoDerivatives 4.0 International License
+(see docs/LICENSE.md).
+
+The text of the book is not part of this repository and is not licensed
+here. All rights in the book are reserved.
+
+"Writ & Ledger" and "Writ & Ledger Books" are names of the publisher. No
+license is granted to use them, or the author's name, to endorse or promote
+any modified version of this work.
+
+This laboratory is a teaching and testing tool. It is not production or
+trading software, and passing its tests does not make a design safe to use.
