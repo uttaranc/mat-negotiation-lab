@@ -472,3 +472,14 @@ tools/reproduce_ic04.py in account matlab-clean, fresh clone of /Users/Shared/ma
 IC-04 closed: findings F-IC04-01 to F-IC04-10 fixed and recorded; initial failures (6 of 10; addendum 0 of 5; addendum 2, 0 of 2) preserved in this tracker. Open for the manuscript (one sentence, authorized earlier): Chapter 3 Note 4 to report the supplementary result. Next milestone: MAT Negotiation Laboratory v1.0 Release Candidate.
 
 Note (December 19, 2026, 11:46 PM EST): after the clean-account run, commands left over from an earlier paste ran again in the primary account (uchak), in ~/mat-lab-ic04. That run (e11s-ic04_2026-12-19_53762e33) matched the results, but tools/reproduce_ic04.py correctly reported environment NOT VERIFIED (primary user; signing keys present) and Overall: FAIL. It is not clean-account evidence and is not filed. The clean-account evidence is run e11s-ic04_2026-12-19_78a369e2, copied to /Users/Shared before exit. The environment check worked as designed.
+
+## E12 correction: five defects in the committed record module (December 20, 2026, 11:20 AM EST)
+
+Source: a review of the committed src/matlab/ledger.py (commit 696bf7d) in a separate conversation ("MAT Negotiation Lab Phase 2 Sprint 9"). That conversation's own files diverged from the repository and are not used; the repository is the source of truth. Each finding was confirmed against the committed code, then docs/specs/E12_correction.md was frozen. Against 696bf7d's ledger.py: 0 of 5 checks pass.
+- F-E12-01 (material): anchors were a list on the record object, so the record's keepers could rewrite the chain and the anchor together and verification passed. The spec and Chapter 8 require anchors the keepers cannot change. Fixed: separate append-only AnchorArchive returning copies.
+- F-E12-02: the unanchored count used sequence numbers and was wrong after a gap in the anchored stretch (1 reported, 2 actual). Fixed: counts entries.
+- F-E12-03: replay of a decision with no recorded build raised KeyError. Fixed: NOT_REPLAYABLE.
+- F-E12-04: anchoring an empty record raised IndexError. Fixed: clear ValueError, nothing written.
+- F-E12-05 and F-E12-06: the counterparty view carried message_id, which the spec does not list, and E12-13 checked against the code's own field list. Fixed: type, terms and edge_time only; E12-13 now checks the spec's fields. E12-16 now simulates a missing archive and a failed anchor through the archive.
+
+After the fix (cloud): checks 5 of 5; E12 19 of 19 (cloud results fingerprint a2d309f0b1ec; whether it matches the recorded run is settled by tools/compare_head.py on the Mac); E09, E07, E13, E10 unchanged. The recorded E12 run e12_2026-12-19_c86fbea9 and its reproduction stand as the record of the defective code. New runner tools/run_e12c.py records E12 with the correction checks (separate fingerprints, compared before merging); new general tools/reproduce_run.py. Chapter 8 Note 4 to be corrected after the clean-account reproduction.

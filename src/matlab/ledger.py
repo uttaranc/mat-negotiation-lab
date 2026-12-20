@@ -74,10 +74,25 @@ class EdgeClock:
         return reference_time + self.drift, drifting
 
 
+class AnchorArchive:
+    """Write-once store run by others (F-E12-01). Append only; every read returns copies, so the record's
+    keepers cannot alter an anchor through anything the record exposes."""
+
+    def __init__(self) -> None:
+        self._records: List[dict] = []
+
+    def append(self, a: dict) -> dict:
+        self._records.append(copy.deepcopy(a))
+        return copy.deepcopy(a)
+
+    def all(self) -> List[dict]:
+        return copy.deepcopy(self._records)
+
+
 class Ledger:
-    def __init__(self, clock: Optional[EdgeClock] = None) -> None:
+    def __init__(self, clock: Optional[EdgeClock] = None, archive: Optional[AnchorArchive] = None) -> None:
         self.entries: List[dict] = []
-        self.anchors: List[dict] = []          # the write-once archive: keepers cannot alter it
+        self.archive = archive or AnchorArchive()
         self.clock = clock or EdgeClock()
         self.partial: List[dict] = []
         self._next = 0
@@ -99,10 +114,14 @@ class Ledger:
         self.entries.append(e)
         return e
 
+    @property
+    def anchors(self) -> List[dict]:
+        return self.archive.all()                      # copies: editing them changes nothing
+
     def anchor(self, now: float) -> dict:
-        a = {"seq": self.entries[-1]["seq"], "hash": self.entries[-1]["hash"], "at": now}
-        self.anchors.append(a)
-        return a
+        if not self.entries:                           # F-E12-04
+            raise ValueError("cannot anchor an empty record: nothing to anchor")
+        return self.archive.append({"seq": self.entries[-1]["seq"], "hash": self.entries[-1]["hash"], "at": now})
 
     # ------------------------------------------------------------------ verification
     def verify(self, now: Optional[float] = None) -> dict:
@@ -119,18 +138,20 @@ class Ledger:
                 problems.append({"seq": e["seq"], "problem": "edited"})
             by_seq.setdefault(e["seq"], e)
             prev, expect = e["hash"], e["seq"] + 1
-        last_anchor = self.anchors[-1] if self.anchors else None
-        for a in self.anchors:
+        anchors = self.anchors
+        last_anchor = anchors[-1] if anchors else None
+        for a in anchors:
             e = by_seq.get(a["seq"])
             if e is None:
                 problems.append({"seq": a["seq"], "problem": "anchored_entry_missing"})
             elif e["hash"] != a["hash"]:
                 problems.append({"seq": a["seq"], "problem": "anchor_mismatch"})
-        anchored = last_anchor["seq"] + 1 if last_anchor else 0
+        # F-E12-02: count entries, not sequence numbers
+        covered = sum(1 for e in self.entries if last_anchor and e["seq"] <= last_anchor["seq"])
         report = {"ok": not problems, "problems": problems, "entries": len(self.entries),
                   "anchored_through": last_anchor["seq"] if last_anchor else None,
-                  "unanchored": max(0, len(self.entries) - anchored),
-                  "independently_verified": anchored if not problems else 0,
+                  "unanchored": len(self.entries) - covered,
+                  "independently_verified": covered if not problems else 0,
                   "anchor_overdue": bool(now is not None and (last_anchor is None or now - last_anchor["at"] > ANCHOR_INTERVAL_S)),
                   "drift_marked": [e["seq"] for e in self.entries if e.get("drift_marked")]}
         return report
@@ -188,8 +209,9 @@ def replay(ledger: Ledger, store: VersionedStore, builds: BuildRegistry, negotia
             continue
         if e["kind"] not in DECISION_KINDS:
             continue
-        b = builds.builds.get(e["build"]["id"])
-        if b is None or b[1] != e["build"]["fingerprint"]:
+        build = e.get("build") or {}                  # F-E12-03: no recorded build is not replayable
+        b = builds.builds.get(build.get("id"))
+        if b is None or b[1] != build.get("fingerprint"):
             out["not_replayable"].append(e["seq"])
             continue
         inputs, bad, altered = {}, False, False
@@ -220,7 +242,7 @@ def replay(ledger: Ledger, store: VersionedStore, builds: BuildRegistry, negotia
 
 # ---------------------------------------------------------------------- views and access
 
-COUNTERPARTY_FIELDS = ("message_id", "type", "terms", "edge_time")
+COUNTERPARTY_FIELDS = ("type", "terms", "edge_time")      # F-E12-05: the spec's fields only
 
 
 class Views:

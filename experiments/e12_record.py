@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 from matlab.gate import block_score
-from matlab.ledger import (TOLERANCE_S, DRIFT_LIMIT_S, BuildRegistry, EdgeClock, Ledger, VersionedStore, Views,
+from matlab.ledger import (AnchorArchive, TOLERANCE_S, DRIFT_LIMIT_S, BuildRegistry, EdgeClock, Ledger, VersionedStore, Views,
                            fp, may_replace, offer_state, replay, window_decision)
 
 SOURCE = Path(__file__).read_text(encoding="utf-8")
@@ -238,9 +238,10 @@ def run():
     views = Views(l13)
     cv = views.counterparty_view("ops-1", "COPPERLINE", "C.Hollin", T0 + 300)
     flat = json.dumps(cv)
-    r["E12-13"] = (cv and all(set(x) <= {"message_id", "type", "terms", "edge_time"} for x in cv)
+    r["E12-13"] = (cv and all(set(x) <= {"type", "terms", "edge_time"} for x in cv)
                    and "LOWMOOR" not in flat and "score" not in flat and "reason" not in flat
-                   and "limit" not in flat and {x["message_id"] for x in cv} == {"IN-1", "OUT-1", "IN-2"})
+                   and "limit" not in flat and len(cv) == 3
+                   and all(set(x) == {"type", "terms", "edge_time"} for x in cv))       # F-E12-06: the spec's fields
     v14 = [e for e in l13.entries if e["kind"] == "VIEW"]
     r["E12-14"] = (len(v14) == 1 and v14[0]["requester"] == "ops-1" and v14[0]["approver"] == "C.Hollin"
                    and v14[0]["contents_fingerprint"] == fp(cv) and "decision_time" in v14[0] and l13.verify()["ok"])
@@ -257,9 +258,9 @@ def run():
     l16 = copy.deepcopy(led)
     l16.write("MESSAGE_IN", NEG, T0 + 500, message_id="IN-11", counterparty="COPPERLINE", type="QUERY", terms={})
     v16 = l16.verify(now=T0 + 500)
-    l16b = copy.deepcopy(led); l16b.anchors = []
+    l16b = copy.deepcopy(led); l16b.archive = AnchorArchive()             # no archive reachable
     v16b = l16b.verify(now=T0 + 500)
-    l16c = copy.deepcopy(led); l16c.anchors[-1]["hash"] = "f" * 64
+    l16c = copy.deepcopy(led); l16c.archive._records[-1]["hash"] = "f" * 64   # the archive's own record differs
     v16c = l16c.verify(now=T0 + 150)
     r["E12-16"] = (v16["anchor_overdue"] and v16["unanchored"] == 1 and v16["independently_verified"] == len(led.entries)
                    and v16b["anchor_overdue"] and v16b["independently_verified"] == 0
