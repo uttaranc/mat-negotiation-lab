@@ -1,19 +1,21 @@
-# Install and reproduce, mat-negotiation-lab v1.0.0-rc1
+# Install and reproduce, mat-negotiation-lab v1.0-first-edition
 
-Release candidate v1.0.0-rc1, prepared December 20, 2026, against HEAD 5df4b26 (audit correction closed). Private repository. Not for distribution until employer IP and external-release review (G01) is complete.
+First edition release, tag `v1.0-first-edition`, the version described in *Building the Machine Across the Table*. Repository: https://github.com/uttaranc/mat-negotiation-lab. Code under Apache 2.0, documentation and records under CC BY-NC-ND 4.0 (see LICENSE, NOTICE and docs/LICENSE.md).
 
 ## Requirements
 
-- Python 3.14 (tested on 3.14.11, macOS). Other recent versions are untested.
+- Python 3.11 or later. Tested on Python 3.14.11 on macOS only; other versions and systems are untested. Check with `python3 --version`.
 - Two packages: `cryptography>=42`, `pytest>=8`. No cloud account, network access or AI model is needed; runners refuse network access while they run.
 - Git, to check out tags. About 1 MB of disk for the repository.
 
 ## Install
 
 ```
-git clone <repository> mat-negotiation-lab
+git clone https://github.com/uttaranc/mat-negotiation-lab.git
 cd mat-negotiation-lab
-python3 -m venv .venv && source .venv/bin/activate
+git checkout v1.0-first-edition
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -22,7 +24,9 @@ pip install -r requirements.txt
 ```
 pytest -q
 ```
-Expected: **470 passed, 3 xfailed**. The three expected failures are the open controls E15-F01 to F03 and must show as xfailed, never passed.
+On Windows, activate with `.venv\Scripts\activate` instead. Type each command on its own line; don't paste comments after a command.
+
+Expected: **470 passed, 3 xfailed** (confirmed from a fresh clone of the GitHub repository on December 20, 2026). The three expected failures are the open controls E15-F01 to F03 and must show as xfailed, never passed.
 
 ## Reproduce a recorded run
 
