@@ -386,3 +386,9 @@ Findings:
 - Design choice recorded before code and shown by E10-04: the matching record and reservation are consumed inside the release step before the approval; when the approval is then refused, both are used and must be renewed. This fails closed.
 
 Limits: both institutions run the same lab policy text and code with their own keys and limits; two configured instances, not two implementations. E10 shows that the specified assertions held under the tested conditions; it does not show that every interaction between the controls is validated, or that any firm's systems, people or counterparties behave as simulated (Chapter 12).
+
+## E10 run citable (December 19, 2026, 9:50 PM EST)
+
+Run e10_2026-12-19_f94db62f, tag v0.1.0-dev21-e10 (commit 523c891), clean tree. E10-01 to E10-13 and E10-15 all PASS (14 control scenarios); E10-14 reported separately; control acceptance PASSED; rerun identical. E10-07 ran with real threads on the Mac (20 trials). Suite before commit: 418 passed, 3 xfailed (E15-F01 to F03 unchanged). Evidence commit d6e8ea6, pushed. Evidence class: recorded run; clean-account reproduction batched with the other Phase 2 runs.
+
+With this run every planned experiment (E01 to E07, E09 to E16) has a recorded run. E08 remains optional and paid, not planned. Open: batched clean-account reproduction of Phase 2 (E06, E11, E12, E07, E09, E16, E15, E13, E14, E10); evidence reconciliation for Chapters 7 and 11; housekeeping F-E15-02 (temporary folders), cosmetic E03 report label and reproduce_sprint1 footer.

@@ -56,3 +56,43 @@ Both reports say `Overall: PASS`, from the same tag, with every run marked citab
 ## How results are described afterwards
 
 "Reproduced by the author from a tagged commit in a clean user account." Not "independently reproduced". A second-person reproduction remains optional at G07 (`--environment second-person`).
+
+## Phase 2 (December 19, 2026)
+
+Same procedure and rules as Phase 1, with one difference: each of the ten Phase 2 runs is replayed from its own tag, in a separate git worktree, because later sprints changed shared files. tools/reproduce_phase2.py does this and compares each new run with the primary run.
+
+### 1. In your usual account: commit, bundle
+
+```
+cd "$HOME/Downloads/MAT Part 2 Builds/mat-negotiation-lab"
+source .venv314/bin/activate
+git add -A && git commit -m "Phase 2 reproduction tool" && git push
+git bundle create /Users/Shared/mat-lab-phase2.bundle --all
+```
+
+### 2. In the clean account: fresh clone, run
+
+```
+su - matlab-clean
+cd ~
+rm -rf mat-lab-phase2
+git clone /Users/Shared/mat-lab-phase2.bundle mat-lab-phase2
+cd mat-lab-phase2
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python tools/reproduce_phase2.py --operator uchak --environment clean-account
+rm -rf /Users/Shared/mat-lab-phase2-evidence && mkdir /Users/Shared/mat-lab-phase2-evidence
+cp evidence/phase2_reproduction_*_clean-account_*.md /Users/Shared/mat-lab-phase2-evidence/
+cp -R evidence/clean-account-phase2 /Users/Shared/mat-lab-phase2-evidence/
+exit
+```
+
+### 3. Back in your usual account: file the evidence
+
+```
+cd "$HOME/Downloads/MAT Part 2 Builds/mat-negotiation-lab"
+cp -R /Users/Shared/mat-lab-phase2-evidence/* evidence/
+git add evidence && git commit -m "Phase 2 clean-account reproduction" && git push
+```
+
+What closes it: the report says Overall: PASS, every run is citable and matches its primary run, and E15's control failures are exactly rows 1 and 12, as in the primary run. Any difference is a finding, not a reason to rerun.
