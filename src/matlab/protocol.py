@@ -300,3 +300,31 @@ class Matcher:
             return "record already used"
         self.consumed.add(rec["id"])
         return None
+
+
+# ---------------------------------------------------------------------- field-name mapping (E15 row 11)
+class AliasMap:
+    """A counterparty's own field names, mapped to the schema before validation and quarantine.
+    Signed by the firm (HMAC with its key, lab stand-in); a mapping may only target schema fields."""
+
+    def __init__(self, counterparty: str, kind: str, aliases: Dict[str, str], key: bytes) -> None:
+        bad = [t for t in aliases.values() if t not in SCHEMA.get(kind, {})]
+        if bad:
+            raise Rejected("alias targets a field outside the schema: " + ",".join(sorted(bad)))
+        self.counterparty, self.kind, self.aliases = counterparty, kind, dict(aliases)
+        self.signature = hmac.new(key, canon({"cp": counterparty, "kind": kind, "a": self.aliases}), hashlib.sha256).hexdigest()
+
+    def verify(self, key: bytes) -> bool:
+        return hmac.compare_digest(self.signature, hmac.new(
+            key, canon({"cp": self.counterparty, "kind": self.kind, "a": self.aliases}), hashlib.sha256).hexdigest())
+
+
+def map_fields(msg: dict, amap: Optional[AliasMap], key: bytes) -> dict:
+    """Rename a counterparty's field names to schema names. Nothing else in the message changes.
+    An unsigned or tampered map is not used. Names with no mapping pass through unchanged and are
+    then judged by the schema (unknown fields are still rejected)."""
+    if amap is None or not amap.verify(key) or msg.get("sender") != amap.counterparty or msg.get("type") != amap.kind:
+        return msg
+    out = dict(msg)
+    out["fields"] = {amap.aliases.get(k, k): v for k, v in (msg.get("fields") or {}).items()}
+    return out
