@@ -61,6 +61,11 @@ class HoldingsSource:
             return None
         if abs(sum((D(str(h["weight"])) for h in f["holdings"]), ZERO) - D("1")) > self.tol:
             return None
+        # F-AUD-01: the holdings must reconcile with the fund's published value, not only have weights summing to one
+        if not f["holdings"] or any("value" not in h for h in f["holdings"]) or f["value"] <= 0:
+            return None
+        if abs(sum((D(str(h["value"])) for h in f["holdings"]), ZERO) - f["value"]) > self.tol * f["value"]:
+            return None
         return f
 
 

@@ -82,6 +82,7 @@ class Institution:
         self.peer: Optional["Institution"] = None
         self.endpoint = None                                   # twofirms.Firm: rulebook copy and transcript
         self.protocol_ok: Dict[str, bool] = {}
+        self.securities: Dict[str, dict] = {}                 # security register: symbol -> listing (ISIN, venue)
         self.stopped = False
         self.stop_record: Optional[dict] = None
         self.stage, self.cap = "PRODUCTION", D("100000000")
@@ -135,6 +136,12 @@ class Institution:
             return "reject:commitment_differs_from_matched_terms"
         if D(str(msg["notional"])) != D(t["shares"]) * t["reference_price"]["value"]:     # F-E10-01
             return "reject:notional_differs_from_matched_terms"
+        trade = rec.get("trade") or {}                         # F-AUD-04: instrument, side and counterparty are bound too
+        if self.securities.get(msg.get("security")) != {"isin": trade.get("isin"), "venue": trade.get("venue")}:
+            return "reject:instrument_differs_from_matched_terms"
+        me, them = (("buyer_lei", "seller_lei") if self.side == "BUY" else ("seller_lei", "buyer_lei"))
+        if trade.get(me) != self.lei or trade.get(them) != msg["counterparty_lei"]:
+            return "reject:party_or_side_differs_from_matched_terms"
         why = self.matcher.release(normalize(sub), rec, "PASS", True)
         return None if why is None else "reject:matching:" + why
 
@@ -207,7 +214,8 @@ class Institution:
             return "UNCERTAIN"
 
     def receive(self, sender: "Institution", message_id: str, payload: dict, now: float) -> None:
-        self.received.append({"from": sender.lei, "id": message_id, "type": payload["type"], "at": now})
+        self.received.append({"from": sender.lei, "id": message_id, "type": payload["type"], "at": now,
+                              "of": (payload.get("terms") or {}).get("of")})          # F-AUD-05
         self.record.write("MESSAGE_IN", "-", now, message_id=message_id, type=payload["type"], terms=payload.get("terms", {}))
         for f, other in ((self.endpoint, sender.endpoint),):
             if f is not None and other is not None:
@@ -256,7 +264,7 @@ class Institution:
         offers = {k: v for k, v in self.desk.offers.items() if v["type"] == "OFFER"}
         reserved = [rid for rid, r in self.exposure.reservations.items() if r["state"] == "RESERVED"]
         arrived_unbooked = [x["id"] for x in self.received if x["type"] == "ACCEPT"
-                            and offers.get(x.get("of_id", ""), {}).get("state") == "OPEN"]
+                            and offers.get(x.get("of") or "", {}).get("state") == "OPEN"]
         return {"open_offers": sorted(k for k, v in offers.items() if v["state"] == "OPEN"),
                 "accepted_booked": sorted(k for k, v in offers.items() if v["state"] == "ACCEPTED" and k in self.booked),
                 "accepted_unbooked": sorted(k for k, v in offers.items() if v["state"] == "ACCEPTED" and k not in self.booked),

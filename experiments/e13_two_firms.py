@@ -228,7 +228,7 @@ def run():
                    and len(miss["marked"]) == 1 and after_mark["agree"]
                    and any(x["marker"] for x in e5.transcript))
     private = json.dumps([cs, ce, div.get("exchanged"), s.entry_hashes(), e.entry_hashes()], default=str).lower()
-    r["E13-15"] = (set(cs) == {"day", "count", "root", "firm", "sig"} and agree["agree"]
+    r["E13-15"] = (set(cs) == {"day", "count", "root", "firm", "at", "sig"} and agree["agree"]       # "at": signing time (AUDIT_correction amendment 1)
                    and not any(w in private for w in ("score", "verdict", "limit", "min_spread", "max_spread", "reason"))
                    and all(len(h) == 64 for h in s.entry_hashes().values())
                    and not any(x["kind"] == "GATE_DECISION" for x in s.transcript if isinstance(x, dict) and "kind" in x))

@@ -18,8 +18,8 @@ M = D("1000000")
 T0 = 14 * 3600 + 5 * 60.0                    # 2:05 PM on the simulated clock
 HC_NAMES = [f"HC{i:02d}" for i in range(1, 21)]
 OT_NAMES = [f"OT{i:02d}" for i in range(1, 21)]
-FUND_HOLDINGS = [{"name": "BIGPHARMA", "sector": "HEALTHCARE", "weight": "0.30"}] + [
-    {"name": f"HF{i:02d}", "sector": "HEALTHCARE", "weight": "0.07"} for i in range(1, 11)]
+FUND_HOLDINGS = [{"name": "BIGPHARMA", "sector": "HEALTHCARE", "weight": "0.30", "value": "0.30"}] + [
+    {"name": f"HF{i:02d}", "sector": "HEALTHCARE", "weight": "0.07", "value": "0.07"} for i in range(1, 11)]   # value per unit (F-AUD-01)
 TRIALS = 40
 BURST = 12                                 # 12 requests of $10M against $110M: 11 fit
 

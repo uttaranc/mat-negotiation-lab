@@ -245,8 +245,8 @@ class Firm:
     def checkpoint(self, day: int, now: float) -> dict:
         entries = sorted(self.transcript, key=lambda e: e["id"])
         root = fp(entries)
-        body = canon({"day": day, "count": len(entries), "root": root, "firm": self.lei})
-        cp = {"day": day, "count": len(entries), "root": root, "firm": self.lei, "sig": sign(self.key, body)}
+        body = canon({"day": day, "count": len(entries), "root": root, "firm": self.lei, "at": now})   # F-AUD-02: signing time is signed
+        cp = {"day": day, "count": len(entries), "root": root, "firm": self.lei, "at": now, "sig": sign(self.key, body)}
         self.checkpoints[day] = cp
         return cp
 
@@ -375,8 +375,9 @@ def resolve_dispute(offeror: Firm, offer_id: str, persons: Dict[str, str], outco
 def reconcile(a: Firm, b: Firm, day: int) -> dict:
     """Compare signed checkpoints; on difference exchange per-entry hashes only, never content."""
     ca, cb = a.checkpoints[day], b.checkpoints[day]
-    ok_sigs = (a.registry.verify(b.lei, cb["sig"], canon({k: cb[k] for k in ("day", "count", "root", "firm")}), 0.0)
-               and b.registry.verify(a.lei, ca["sig"], canon({k: ca[k] for k in ("day", "count", "root", "firm")}), 0.0))
+    keys = ("day", "count", "root", "firm", "at")         # F-AUD-02: verified at the time each was signed, not time zero
+    ok_sigs = (a.registry.verify(b.lei, cb["sig"], canon({k: cb[k] for k in keys}), cb["at"])
+               and b.registry.verify(a.lei, ca["sig"], canon({k: ca[k] for k in keys}), ca["at"]))
     if ca["root"] == cb["root"]:
         return {"agree": True, "signatures_ok": ok_sigs, "divergent": [], "marked": []}
     ha, hb = a.entry_hashes(), b.entry_hashes()

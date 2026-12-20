@@ -67,6 +67,8 @@ def world(cpl_rule_extra=None):
     cpl = Institution("CPL", CPL, "SELL", [HL], limits(), {"sector:TECH": 20 * M})
     INSTANCES.extend([hl, cpl])
     hl.peer, cpl.peer = cpl, hl
+    for inst in (hl, cpl):
+        inst.securities["XYZ"] = {"isin": ADR, "venue": "XNYS"}       # security register (F-AUD-04)
     reg = Registry()
     kh, kc = edkey("hl-rulebook"), edkey("cpl-rulebook")
     reg.register(HL, kh.public_key()); reg.register(CPL, kc.public_key())

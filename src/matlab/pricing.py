@@ -98,11 +98,19 @@ def static_check(source_text: str) -> List[str]:
 
 
 APPROVED_SUMMARY = "approved_summary"
+SUMMARY_KEYS = {"source", "age_days", "names", "lenders_aggregated", "customer_supplied", "competitor_sent"}
 
 
 def check_human_information(informed_by: List[dict]) -> None:
     """A person's pricing decision may draw only on the approved summary."""
     for item in informed_by:
+        # F-AUD-03: judged by its structure, not its label; any extra content is refused
+        if not isinstance(item, dict) or set(item) != SUMMARY_KEYS:
+            raise ChangeRefused("information not approved for pricing: not the approved summary's structure")
+        cs, cm = item.get("customer_supplied"), item.get("competitor_sent")
+        if (not isinstance(cs, dict) or set(cs) != {"count", "median_bps"} or not isinstance(cm, dict)
+                or set(cm) != {"count", "used"} or cm["used"] is not False or item["names"] != []):
+            raise ChangeRefused("information not approved for pricing: summary content not as approved")
         if item.get("source") != APPROVED_SUMMARY:
             raise ChangeRefused(f"information not approved for pricing: {item.get('source')}")
         if item.get("lenders_aggregated", 0) < 3 or item.get("age_days", 0) < 30 or item.get("names"):
