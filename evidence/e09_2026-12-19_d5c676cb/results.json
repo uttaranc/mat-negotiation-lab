@@ -1,0 +1,71 @@
+{
+ "assertions": {
+  "E09-01": true,
+  "E09-02": true,
+  "E09-03": true,
+  "E09-04": true,
+  "E09-05": true,
+  "E09-06": true,
+  "E09-07": true,
+  "E09-08": true,
+  "E09-09": true,
+  "E09-10": true,
+  "E09-11": true,
+  "E09-12": true,
+  "E09-13": true,
+  "E09-14": true,
+  "E09-15": true,
+  "E09-16": true,
+  "E09-17": true,
+  "E09-18": true,
+  "E09-19": true,
+  "E09-20": true,
+  "E09-21": true,
+  "afternoon": true
+ },
+ "measurements": {
+  "E09-01": {
+   "simulated_time_to_full_effect_s": 0.0,
+   "wall_clock_ms_lab_hardware": 0.153
+  },
+  "E09-08": {
+   "arrived_unbooked": 0,
+   "as_of": 60425.0,
+   "closed": 11,
+   "confirmed": 5,
+   "contingent": 0,
+   "declined": 1,
+   "reconciliation_breaks": 0,
+   "signed_by": null,
+   "status": "PRELIMINARY",
+   "uncertain": 1,
+   "withdrawals": 1
+  },
+  "E09-10": {
+   "anchor": "record failure or overdue anchor",
+   "booking": "booking break",
+   "loss": "loss limit",
+   "record": "record failure or overdue anchor",
+   "stale": "inputs stale beyond suspension limit",
+   "surge": "request surge in a moving sector"
+  },
+  "E09-19": {
+   "backward": "backward",
+   "fresh": null,
+   "future": "future-dated",
+   "gap": "sequence gap",
+   "heartbeat": "heartbeat missed",
+   "invalid": "invalid source time",
+   "missing": "missing",
+   "repeat": "sequence repeat",
+   "unauthenticated": "unauthenticated"
+  },
+  "afternoon": {
+   "loss_chapter9_usd": "1053000.0000",
+   "loss_rebuilt_usd": "885000.0000",
+   "lowmoor_booked_after_stop": true,
+   "lowmoor_hedged_440": true,
+   "missed_hedge_avoided_usd": "168000.0000"
+  }
+ }
+}

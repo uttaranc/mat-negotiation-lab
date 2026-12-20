@@ -1,0 +1,29 @@
+E09  Emergency stop and recovery; simulated clock, feeds and gateway;
+     scripted counterparties, not AI models
+
+  E09-01  PASS
+  E09-02  PASS
+  E09-03  PASS
+  E09-04  PASS
+  E09-05  PASS
+  E09-06  PASS
+  E09-07  PASS
+  E09-08  PASS
+  E09-09  PASS
+  E09-10  PASS
+  E09-11  PASS
+  E09-12  PASS
+  E09-13  PASS
+  E09-14  PASS
+  E09-15  PASS
+  E09-16  PASS
+  E09-17  PASS
+  E09-18  PASS
+  E09-19  PASS
+  E09-20  PASS
+  E09-21  PASS
+
+E09-01 measurement: stop in full effect 0.0 s simulated after it was pressed (during a release, which was aborted); 0.153 ms wall clock (lab hardware)
+Chapter 9 afternoon under the rebuilt stop: Lowmoor acceptance at 4:17:14 booked True, hedged at 4:40 True; loss at the open $885,000 against $1,053,000; missed hedge avoided $168,000; matches Chapter 9 Note 1: PASS
+
+21 of 21 pass
