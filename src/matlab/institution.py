@@ -11,7 +11,8 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from matlab.approvals import ApprovalStore
+from matlab.approvals import ApprovalStore, approval_statement, fingerprint
+from matlab.assignment import TaskIntegrity, sign_assignment
 from matlab.controls import Controls
 from matlab.eligibility_service import EligibilityService, Entity, Snapshot
 from matlab.exposure import ExposureService, Limit, ManualOutageBook
@@ -109,6 +110,26 @@ class Institution:
                                             self.record if self.controls.record_controls else None)
             self.desk.pre_transmission_checks[0] = self.outbound.transmission_check
             self.desk.pre_release_checks[0] = self.outbound.release_check
+            if any((self.controls.task_scope, self.controls.contact_budgets, self.controls.withdrawal_budget,
+                    self.controls.progress_reconciliation)):
+                TaskIntegrity(self.outbound, self.desk, self.controls, self.record)
+
+    # ------------------------------------------------------------------ E17 task integrity (C2 only)
+    def assign(self, aid, negotiations, now, agents=("block",), signer=None, key=None):
+        """The desk head signs an assignment (design section 3). Returns None or the refusal reason."""
+        signer = signer or self.cfg.desk_head_id
+        a = sign_assignment(key or self.fx.approver_keys[signer], signer, aid, agents, negotiations, now)
+        return self.outbound.task.assign(a, now)
+
+    def incident_order(self, msg, by):
+        """A signed order from a named person with operational authority (design 2.5)."""
+        return {"by": by, "signature": self.fx.approver_keys[by].sign(approval_statement(fingerprint(msg))).hex()}
+
+    def controls_tick(self, now):
+        if self.outbound is not None and self.outbound.task is not None:
+            self.gw.now = now
+            return self.outbound.task.tick(now)
+        return {}
 
     def close(self) -> None:
         self._tmp.cleanup()
@@ -287,7 +308,7 @@ class Institution:
         for t, m in held:
             h = {"negotiation_id": m.get("negotiation_id", "-"), "message_id": t + "-HOLD", "type": "HOLDING",
                  "counterparty_lei": m.get("counterparty_lei"), "text": self.outbound.types.texts["HOLDING"]}
-            if self.desk.submit(h, {"authorized_by": "stop"}, now).get("token") == "PASS":
+            if self.desk.submit(h, {"authorized_by": self.outbound.stop_token}, now).get("token") == "PASS":
                 self.holding_sent.append(t)
 
     def tick(self, now, live_sessions=1):

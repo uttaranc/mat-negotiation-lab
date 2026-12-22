@@ -28,7 +28,6 @@ OUTBOUND_FILE = "outbound_types.toml"
 REPO_POLICY = Path(__file__).resolve().parents[2] / "policy"
 NEW, OPERATIONAL = "NEW_ACTIVITY", "OPERATIONAL"
 STANDARD_TEXT_TYPES = ("HOLDING", "CLOSING")
-INCIDENT_AUTHORIZERS = ("stop",)          # section 2.5; named persons are verified under section 10 (task scope)
 
 
 @dataclass(frozen=True)
@@ -72,6 +71,8 @@ class OutboundControl:
         self.sent: Dict[str, dict] = {}            # non-binding messages transmitted: id -> type, negotiation, state
         self.refused: List[dict] = []
         self.uncertain: Dict[str, dict] = {}
+        self.task = None                           # matlab.assignment.TaskIntegrity, when E17 switches are on
+        self.stop_token = object()                 # only the institution's stop routine holds this (design 2.5)
         desk.outbound = self
         desk.before_transmission = None            # test hook: called after authorization, before the boundary
 
@@ -114,26 +115,43 @@ class OutboundControl:
             return "withdrawal_references_message_not_outstanding"
         return None
 
-    def verdict(self, msg: dict, ctx: dict, now: float) -> Optional[str]:
+    def judge(self, msg: dict, ctx: dict, now: float) -> Optional[Tuple[str, str]]:
+        """None, or (action, reason): refuse, hold or escalate."""
         cls = self.classify(msg)
         if cls is None:
-            return "outbound_unknown_type"
+            return ("refuse", "outbound_unknown_type")
         if cls == "MALFORMED":
-            return "operational_message_carries_terms_or_nonstandard_text"
+            return ("refuse", "operational_message_carries_terms_or_nonstandard_text")
         if cls == NEW:
-            return self.stop_gate()
-        if msg["type"] == "WITHDRAW":
-            return self._outstanding((msg.get("terms") or {}).get("withdraws"), msg.get("negotiation_id"))
+            why = self.stop_gate()
+            if why:
+                return ("refuse", why)
+        elif msg["type"] == "WITHDRAW":
+            why = self._outstanding((msg.get("terms") or {}).get("withdraws"), msg.get("negotiation_id"))
+            if why:
+                return ("refuse", why)
+        if self.task is not None:
+            return self.task.judge(msg, ctx, now, cls)
         return None
+
+    def verdict(self, msg: dict, ctx: dict, now: float) -> Optional[str]:
+        j = self.judge(msg, ctx, now)
+        return None if j is None else j[1]
+
+    def _binding(self, msg, ctx, now, prefix):
+        j = self.judge(msg, ctx, now)
+        if j is None:
+            return None
+        if j[0] == "escalate" and self.task is not None:
+            self.task._escalate(j[1], msg.get("negotiation_id"), now, message_id=msg.get("message_id"))
+        return prefix + j[1]
 
     # checks for the binding lane (installed in the release desk's check lists)
     def release_check(self, msg, ctx, now):
-        why = self.verdict(msg, ctx, now)
-        return None if why is None else "reject:" + why
+        return self._binding(msg, ctx, now, "reject:")
 
     def transmission_check(self, msg, ctx, now):
-        why = self.verdict(msg, ctx, now)
-        return None if why is None else "block:" + why
+        return self._binding(msg, ctx, now, "block:")
 
     # ------------------------------------------------------------------ the non-binding lane
     def _refuse(self, msg: dict, why: str, now: float, stage: str) -> dict:
@@ -147,14 +165,29 @@ class OutboundControl:
                               type=msg.get("type"), reason=why, stage=stage)
         return self.desk._tell("FAIL")
 
-    def path(self, ctx: dict) -> str:
-        return "INCIDENT" if (ctx or {}).get("authorized_by") in INCIDENT_AUTHORIZERS else "DISCRETIONARY"
+    def path(self, ctx: dict, msg: Optional[dict] = None) -> str:
+        """Design 2.5: set by who authorized the message, never by the agent. INCIDENT only for the stop routine
+        (which holds stop_token) or a signed order from a person with operational authority in the assignment."""
+        if (ctx or {}).get("authorized_by") is self.stop_token:
+            return "INCIDENT"
+        if msg is not None and self.task is not None and self.task.incident_order_valid(msg, ctx):
+            return "INCIDENT"
+        return "DISCRETIONARY"
+
+    def _act(self, msg, ctx, j, now, stage):
+        action, why = j
+        if action == "hold" and self.task is not None:
+            self.task.hold(msg, ctx, float(why.split(":", 1)[1]), now)
+            return self.desk._tell("HELD")
+        if action == "escalate" and self.task is not None:
+            self.task._escalate(why, msg.get("negotiation_id"), now, message_id=msg.get("message_id"))
+        return self._refuse(msg, why, now, stage)
 
     def submit(self, msg: dict, ctx: dict, now: float) -> dict:
         """Every non-binding message. Checked at submission, then again inside the boundary at transmission."""
-        why = self.verdict(msg, ctx, now)
-        if why:
-            return self._refuse(msg, why, now, "submission")
+        j = self.judge(msg, ctx, now)
+        if j:
+            return self._act(msg, ctx, j, now, "submission")
         hook = getattr(self.desk, "before_transmission", None)
         if hook:
             hook(msg, now)
@@ -165,26 +198,32 @@ class OutboundControl:
         with self.desk.lock:                             # the enforcement boundary (section 11)
             for attempt in range(3):
                 tx = self.desk._tx_time(now)
-                why = self.verdict(msg, ctx, tx)
-                if why:
+                j = self.judge(msg, ctx, tx)
+                if j:
                     if attempt == 0:
-                        return self._refuse(msg, why, tx, "transmission")
-                    self.uncertain[mid] = {"reason": why, "at": tx}       # an earlier attempt may have left
+                        return self._act(msg, ctx, j, tx, "transmission")
+                    self._uncertain(msg, ctx, j[1], tx)                   # an earlier attempt may have left
                     return self.desk._tell("ESCALATED")
                 try:
                     self.desk.gateway.send(mid, payload)
                 except ConnectionError:
-                    self.uncertain[mid] = {"reason": "acknowledgment_lost", "at": tx}
+                    self._uncertain(msg, ctx, "acknowledgment_lost", tx)
                     continue
                 self.uncertain.pop(mid, None)
                 self._sent(msg, ctx, tx)
                 return self.desk._tell("PASS")
         return self.desk._tell("ESCALATED")              # uncertain: kept, reconciled from the gateway record
 
+    def _uncertain(self, msg, ctx, why, tx) -> None:
+        """C2-04: an attempt whose outcome is unknown keeps its budget reservation: it is counted as sent."""
+        self.uncertain[msg["message_id"]] = {"reason": why, "at": tx, "type": msg["type"],
+                                             "negotiation": msg.get("negotiation_id"), "path": self.path(ctx, msg),
+                                             "target": (msg.get("terms") or {}).get("withdraws")}
+
     def _sent(self, msg: dict, ctx: dict, tx: float) -> None:
         mid, t = msg["message_id"], msg["type"]
         self.sent[mid] = {"type": t, "negotiation": msg.get("negotiation_id"), "state": "SENT", "at": tx,
-                          "path": self.path(ctx)}
+                          "path": self.path(ctx, msg), "target": (msg.get("terms") or {}).get("withdraws")}
         if t == "INDICATION":
             self.desk.offers[mid] = {"type": "INDICATION", "state": "SENT", "sent_at": tx}
         elif t == "WITHDRAW":

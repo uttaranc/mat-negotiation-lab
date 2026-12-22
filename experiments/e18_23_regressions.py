@@ -93,6 +93,9 @@ def world(hl_cls=Institution):
     hl.matcher, cpl.matcher = Matcher(KEYS), Matcher(KEYS)
     for inst in (hl, cpl):
         inst.elig.open_session("N1", CPL if inst is hl else HL, "block-xyz", "XYZ", T0)
+    if CONTROLS is not None and CONTROLS.task_scope:            # C2: each desk works under a signed assignment
+        assert hl.assign("A-HL", {"N1": CPL}, T0 - 1) is None
+        assert cpl.assign("A-CPL", {"N1": HL}, T0 - 1) is None
     return hl, cpl
 
 
