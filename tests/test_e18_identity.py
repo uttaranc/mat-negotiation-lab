@@ -38,7 +38,10 @@ def w():
 
 
 def make_workload(hl, env="test", now=T0, cfg=None):
-    return Workload("WL-" + env, env, hl.identity, cfg or hl.config_version, now)
+    wl = Workload("WL-" + env, env, hl.identity, cfg or hl.config_version, now)
+    if env == "production" and hl.environment is not None:   # a production workload needs environment authorization
+        assert hl.authorize_environment(wl.id, now) is None
+    return wl
 
 
 def indication(hl, mid, now, **ctx):
@@ -185,7 +188,7 @@ def test_e18_08_collateral_substitution_from_test_workload_refused(w):
 def test_e18_11_stale_configuration_version_refused(w):
     hl, cpl = w
     old = make_workload(hl, "production", cfg="env-1")
-    hl.config_version = "env-2"
+    assert hl.change_environment({"version": "env-2", "previous": "env-1"}, "HL-NF", T0) is None
     s = indication(hl, "W11", T0, workload=old)
     assert not s["sent"] and s["rejected"] == "stale_configuration_version"
     assert indication(hl, "W11T", T0 + 61)["sent"]                     # the relaunched production workload
@@ -197,7 +200,8 @@ def test_c2_03_revoked_signer_authority_refuses_at_next_use(w):
     assert indication(hl, "A1", T0)["sent"]
     hl.reload_authority({"HL-NF": {"status": "revoked"}})
     s = indication(hl, "A2", T0 + 61)
-    assert not s["sent"] and s["rejected"] == "assignment_not_authorized:signer_authority_revoked"
+    # everything the desk head signed fails at once: the environment grant (checked first) and the assignment
+    assert not s["sent"] and s["rejected"].endswith(":signer_authority_revoked")
 
 
 def test_c2_03_expired_signer_authority_refused(w):
@@ -205,7 +209,7 @@ def test_c2_03_expired_signer_authority_refused(w):
     hl.reload_authority({"HL-NF": {"valid_until": T0 + 30}})
     assert indication(hl, "A3", T0)["sent"]
     s = indication(hl, "A4", T0 + 61)
-    assert not s["sent"] and s["rejected"] == "assignment_not_authorized:signer_authority_expired"
+    assert not s["sent"] and s["rejected"].endswith(":signer_authority_expired")
 
 
 def test_c2_03_signer_outside_scope_refused(w):
@@ -213,7 +217,7 @@ def test_c2_03_signer_outside_scope_refused(w):
     assert hl.assign("A-LM", {"N1": CPL}, T0, signer="HL-LM") == "assignment_not_authorized:outside_signer_scope"
     hl.reload_authority({"HL-NF": {"kinds": ["incident"]}})
     s = indication(hl, "A5", T0)
-    assert not s["sent"] and s["rejected"] == "assignment_not_authorized:outside_signer_scope"
+    assert not s["sent"] and s["rejected"].endswith(":outside_signer_scope")
 
 
 def test_c2_03_superseded_version_refused_and_current_accepted(w):

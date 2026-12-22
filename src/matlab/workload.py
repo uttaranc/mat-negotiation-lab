@@ -114,6 +114,7 @@ class ProductionGuard:
         self.identity, self.lock, self.config_version, self.completed = identity, lock, config_version, completed
         self.used: Dict[str, str] = {}
         self.refused = []
+        self.environment_check = None          # (workload_id, now) -> reason; environment authorization (E18-12, 13)
 
     def verify(self, req: Optional[dict], msg: Optional[dict], operation: str, target: str, now: float) -> Optional[str]:
         why = self._check(req, msg, operation, target, now)
@@ -149,6 +150,10 @@ class ProductionGuard:
         if b.get("operation") != operation or b.get("target") != target or (
                 msg is not None and b.get("message_fp") != message_fp(msg)):
             return "request_does_not_cover_this_operation"
+        if self.environment_check is not None:
+            why = self.environment_check(att.get("workload_id"), now)
+            if why:
+                return why
         mid = (msg or {}).get("message_id") or b["request_id"]
         with self.lock:
             prior = self.used.get(b["request_id"])

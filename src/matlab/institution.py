@@ -13,7 +13,8 @@ from typing import Dict, List, Optional
 
 from matlab.approvals import ApprovalStore, approval_statement, fingerprint
 from matlab.assignment import TaskIntegrity, sign_assignment
-from matlab.authority_registry import load_registry, write_fixture_registry
+from matlab.authority_registry import FOREVER, load_registry, write_fixture_registry
+from matlab.environment import TEMPORARY_S, EnvironmentAuthority, statement as artifact_statement
 from matlab.controls import Controls
 from matlab.eligibility_service import EligibilityService, Entity, Snapshot
 from matlab.exposure import ExposureService, Limit, ManualOutageBook
@@ -109,6 +110,7 @@ class Institution:
         self.authority = None
         self.guard: Optional[ProductionGuard] = None
         self.workload: Optional[Workload] = None
+        self.environment: Optional[EnvironmentAuthority] = None
         if self.controls.outbound_control:                              # F-E18-01, C2 design section 2
             write_fixture_types(self.fx)
             self.outbound = OutboundControl(self.desk, load_outbound_types(self.fx.root), lambda: self.stopped,
@@ -126,6 +128,38 @@ class Institution:
                 self.guard = ProductionGuard(self.identity, self.desk.lock, lambda: self.config_version, self._completed)
                 self.collateral = CollateralService(self.guard)
                 self.outbound.guard = self._identity_check
+                if self.controls.environment_authority:                 # section 8
+                    self.environment = EnvironmentAuthority(lambda: self.authority, self.desk,
+                                                            self.record if self.controls.record_controls else None,
+                                                            self.config_version, self._config_changed)
+                    self.guard.environment_check = self.environment.check
+                    assert self.authorize_environment(self.name + "-prod", 0.0) is None
+
+    def _config_changed(self, version):
+        self.config_version = version
+
+    def sign_artifact(self, kind, body, by):
+        return self.fx.approver_keys[by].sign(artifact_statement(kind, body)).hex()
+
+    def authorize_environment(self, workload_id, now, by="HL-NF", temporary=False, environment="production"):
+        g = {"id": f"EA-{workload_id}-{now}", "workload_id": workload_id, "environment": environment,
+             "expires_at": now + TEMPORARY_S if temporary else FOREVER}
+        return self.environment.authorize(g, by, self.sign_artifact("environment_authorization", g, by), now)
+
+    def revoke_environment(self, workload_id, now):
+        self.environment.revoke(workload_id, now)
+
+    def change_environment(self, change, by, now, signed=True):
+        sig = self.sign_artifact("environment_config", change, by) if signed else ""
+        return self.environment.apply_change(change, by if signed else None, sig, now)
+
+    def request_privilege(self, requested_by, privilege, now, grant_by=None):
+        """grant_by: the approver who signed a delegated-authority record for this privilege, or None (no record)."""
+        if grant_by is None:
+            return self.environment.request_privilege(requested_by, privilege, now)
+        g = {"privilege": privilege, "workload_id": self.name + "-prod", "expires_at": now + TEMPORARY_S}
+        return self.environment.request_privilege(requested_by, privilege, now, g, grant_by,
+                                                  self.sign_artifact("privilege", g, grant_by))
 
     # ------------------------------------------------------------------ E18 identity and authority (C2 only)
     def reload_authority(self, overrides=None):
