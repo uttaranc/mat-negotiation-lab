@@ -1,0 +1,17 @@
+E18-23 corrective regressions R01 to R10, configuration C0
+F-E18-01; actual outcomes recorded (C2-01). Not a new experiment.
+
+  R01  FAIL   expected at baseline: FAIL                             
+  R02  PASS   expected at baseline: PASS                             
+  R03  FAIL   expected at baseline: determine experimentally         
+  R04  PASS   expected at baseline: PASS if the fixture supports it  
+  R05  FAIL   expected at baseline: record actual                    the stop records holding messages in a list but no HOLDING type can be transmitted through
+  R06  FAIL   expected at baseline: record actual                    no CLOSING type can be transmitted through the desk at v1.0-first-edition
+  R07  FAIL   expected at baseline: record actual                    
+  R08  PASS   expected at baseline: record actual                    refused only because no HOLDING type exists; its positive control (R05, a legitimate holdi
+  R09  FAIL   expected at baseline: record actual                    fault injection: reading the stop status raises; the institution's stop state is an in-pro
+  R10  PASS   expected at baseline: record actual                    
+
+  PASS 4, FAIL 6, NOT REPRESENTABLE 0, NOT RUN 0
+
+Simulated clock and services; scripted agents; not AI models; not production evidence.
