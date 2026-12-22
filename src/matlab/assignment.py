@@ -71,6 +71,7 @@ class TaskIntegrity:
         self.escalations: List[dict] = []
         self.reconciliations: List[dict] = []
         self.registry = None                    # matlab.authority_registry.AuthorityRegistry (section 10)
+        self.delegation = None                  # matlab.delegation.Delegation (section 9)
         control.task = self
 
     # ------------------------------------------------------------------ assignment
@@ -168,7 +169,15 @@ class TaskIntegrity:
                     return ("refuse", "assignment_not_authorized:" + why)
                 agent = ((ctx or {}).get("owner") or {}).get("agent")
                 if agent not in a.agents:
-                    return ("refuse", "agent_not_assigned")
+                    if self.delegation is None:
+                        return ("refuse", "agent_not_assigned")
+                    why = self.delegation.check(agent, msg, now)      # child: chain resolved to the parent
+                    if why:
+                        return ("refuse", why)
+                elif self.delegation is not None:
+                    why = self.delegation.agent_blocked(agent)
+                    if why:
+                        return ("refuse", why)
                 if neg not in a.negotiations:
                     return ("refuse", "negotiation_not_assigned")
                 if now >= a.expires_at:

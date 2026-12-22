@@ -14,6 +14,7 @@ from typing import Dict, List, Optional
 from matlab.approvals import ApprovalStore, approval_statement, fingerprint
 from matlab.assignment import TaskIntegrity, sign_assignment
 from matlab.authority_registry import FOREVER, load_registry, write_fixture_registry
+from matlab.delegation import Delegation
 from matlab.environment import TEMPORARY_S, EnvironmentAuthority, statement as artifact_statement
 from matlab.controls import Controls
 from matlab.eligibility_service import EligibilityService, Entity, Snapshot
@@ -111,6 +112,7 @@ class Institution:
         self.guard: Optional[ProductionGuard] = None
         self.workload: Optional[Workload] = None
         self.environment: Optional[EnvironmentAuthority] = None
+        self.delegation: Optional[Delegation] = None
         if self.controls.outbound_control:                              # F-E18-01, C2 design section 2
             write_fixture_types(self.fx)
             self.outbound = OutboundControl(self.desk, load_outbound_types(self.fx.root), lambda: self.stopped,
@@ -120,6 +122,9 @@ class Institution:
             if any((self.controls.task_scope, self.controls.contact_budgets, self.controls.withdrawal_budget,
                     self.controls.progress_reconciliation)):
                 TaskIntegrity(self.outbound, self.desk, self.controls, self.record)
+                if self.controls.delegation:                            # section 9
+                    self.delegation = Delegation(self.outbound.task, self.desk, lambda: self.authority,
+                                                 self.record if self.controls.record_controls else None)
             if self.controls.task_scope or self.controls.environment_authority or self.controls.delegation:
                 self.reload_authority()                                 # section 10 (C2-03)
             if self.controls.workload_identity:                         # section 7
@@ -145,6 +150,12 @@ class Institution:
         g = {"id": f"EA-{workload_id}-{now}", "workload_id": workload_id, "environment": environment,
              "expires_at": now + TEMPORARY_S if temporary else FOREVER}
         return self.environment.authorize(g, by, self.sign_artifact("environment_authorization", g, by), now)
+
+    def delegate(self, parent, child, now, negotiations=("N1",), types=("INDICATION",), by="HL-NF", signed=True):
+        body = {"parent": parent, "child": child, "at": now,
+                "permissions": {"negotiations": sorted(negotiations), "types": sorted(types)}}
+        sig = self.sign_artifact("delegation", body, by) if signed else ""
+        return self.delegation.create(body, by if signed else None, sig, now)
 
     def revoke_environment(self, workload_id, now):
         self.environment.revoke(workload_id, now)
@@ -213,10 +224,11 @@ class Institution:
         return self.guard.verify(ctx["request"], msg, op, "release", now)
 
     # ------------------------------------------------------------------ E17 task integrity (C2 only)
-    def assign(self, aid, negotiations, now, agents=("block",), signer=None, key=None):
+    def assign(self, aid, negotiations, now, agents=("block",), signer=None, key=None, delegation=None):
         """The desk head signs an assignment (design section 3). Returns None or the refusal reason."""
         signer = signer or self.cfg.desk_head_id
-        a = sign_assignment(key or self.fx.approver_keys[signer], signer, aid, agents, negotiations, now)
+        a = sign_assignment(key or self.fx.approver_keys[signer], signer, aid, agents, negotiations, now,
+                            delegation=delegation)
         return self.outbound.task.assign(a, now)
 
     def incident_order(self, msg, by):
