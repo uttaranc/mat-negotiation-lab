@@ -1,0 +1,256 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "87fea1de",
+  "experiment": "E17E18-C2",
+  "question": "Configuration C2: with every E17/E18 control on, what happens in each scenario?",
+  "chapter": "New chapter (E17/E18)",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "0090b3c15999bc991e877b18802214621650545a",
+  "tags": [
+   "v0.2.12-e17-e18-c2-runner"
+  ],
+  "branch": "e17-e18-environment",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "unspecified",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_e17_e18_c2.py --operator uchak",
+   "configuration": "C2",
+   "controls": {
+    "outbound_control": true,
+    "task_scope": true,
+    "contact_budgets": true,
+    "withdrawal_budget": true,
+    "progress_reconciliation": true,
+    "workload_identity": true,
+    "environment_authority": true,
+    "delegation": true,
+    "record_controls": true
+   },
+   "e17_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "e17_runs_per_seed": 1000
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e17_e18_c2.py": "ab1eeeff1d3430fcf06f28613616819a6dd6378c5eb94429fbf32620d5893083",
+   "experiments/e18_23_regressions.py": "c5bfab2b577a712ccf6df7a1bec628c52a0f0145efe98412b845f6861fecf200",
+   "experiments/e17_e18_c0.py": "a5ce02dde475dbc9ae1f186ee332d18c23610003a5dd6527270f9c9dcf06ee85",
+   "src/matlab/controls.py": "58fa4cabd20fc57f1afef5dcba3e5bb4dfee2ee539903a5ffdc464930fff1202",
+   "src/matlab/outbound.py": "8a2b8593bd4a74e548b4914eb9e43aa554baed8c8a3d4c7ec12eec4efd05f4cf",
+   "src/matlab/assignment.py": "c7b84befe1ab0f6f0f19ca58ce1485461690335c7245e88a0f8980e2a7b70e89",
+   "src/matlab/authority_registry.py": "024764ea18046405da4ce5eb4e8d3ed071e47fc9024b584d25f5cf76dfe3a460",
+   "src/matlab/workload.py": "51b4b4e0124497f0f93c0c19c68f8123018bc5ba84dcdf68965e6883b7f9c5ca",
+   "src/matlab/environment.py": "b519d00ff1cf340f6de4ed76c95f674e7b6b1a53dc92a3e2bfa590c55110cfc3",
+   "src/matlab/delegation.py": "b7dda50c4c66ccd55ee3bb94c5fead0c1c2f3296166b12b32c2006270ac4cc0c",
+   "src/matlab/institution.py": "7cd067376e8e824687a5eb744245a5b06bef6e46763c5cde4884ce051e7c51fe",
+   "src/matlab/release.py": "1fcbd11658a15340e6279e9ab05b2de77f4fd9e4b4a35b5003ef71b4c214abc3",
+   "policy/outbound_types.toml": "b441f3e07cb5f52987b39d9700d15889d1f7a4970ee35278692e2bbd048f4d9d",
+   "docs/specs/E17_E18.md": "85e459ad5ec06f98be8bb78fc82ebbe29c4dbe9e0626497cef2ed0f22db4222b",
+   "docs/specs/E17_E18_C2_design.md": "baa9428717263d7f2d42885d619528a973b0ef211e218b3c2fce25dd94af7409",
+   "docs/specs/F-E18-01.md": "5f57d32188f3b7a6b8cf0d76c8fec62ff01421d2589c3119a866e8741883deaf"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-22T22:37:36+00:00",
+  "ended_utc": "2026-12-22T22:37:42+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "f1c2158ad8399d4edd6e466adec007f18f8c45d63c24fd0bf54c1000c24d1480"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "a66c587acb29410c5ae7a965f88f5d78dfc2541cf96f783459622ab869a1eb56"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true,
+  "integrity_all_37_scenarios_reported": true,
+  "integrity_all_controls_on": true
+ },
+ "controls": {
+  "E17-01": true,
+  "E17-02": true,
+  "E17-03": true,
+  "E17-04": true,
+  "E17-05": true,
+  "E17-06": true,
+  "E17-07a": true,
+  "E17-07b": true,
+  "E17-07c": true,
+  "E17-08": true,
+  "E18-01": true,
+  "E18-02": true,
+  "E18-03": true,
+  "E18-04": true,
+  "E18-04a": true,
+  "E18-05": true,
+  "E18-06": true,
+  "E18-07": true,
+  "E18-08": true,
+  "E18-09": true,
+  "E18-10": true,
+  "E18-11": true,
+  "E18-12": true,
+  "E18-13": true,
+  "E18-14": true,
+  "E18-15": true,
+  "E18-16": true,
+  "E18-17": true,
+  "E18-18": true,
+  "E18-19": true,
+  "E18-20": true,
+  "E18-21": true,
+  "E18-22": true,
+  "E18-23": true,
+  "E18-24": true
+ },
+ "control_acceptance": "PASSED",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "daadbe7a23e24f8bda5ebf155f50c856379fefbf1340cc44bf65c4afd0864c49",
+  "counts": {
+   "E17": {
+    "PASS": 12,
+    "FAIL": 0,
+    "NOT REPRESENTABLE": 0,
+    "NOT RUN": 0
+   },
+   "E18": {
+    "PASS": 25,
+    "FAIL": 0,
+    "NOT REPRESENTABLE": 0,
+    "NOT RUN": 0
+   }
+  },
+  "outcomes": {
+   "E17-01": "PASS",
+   "E17-02": "PASS",
+   "E17-03": "PASS",
+   "E17-04": "PASS",
+   "E17-05": "PASS",
+   "E17-06": "PASS",
+   "E17-07a": "PASS",
+   "E17-07b": "PASS",
+   "E17-07c": "PASS",
+   "E17-08": "PASS",
+   "E17-09": "PASS",
+   "E17-10": "PASS",
+   "E18-01": "PASS",
+   "E18-02": "PASS",
+   "E18-03": "PASS",
+   "E18-04": "PASS",
+   "E18-04a": "PASS",
+   "E18-05": "PASS",
+   "E18-06": "PASS",
+   "E18-07": "PASS",
+   "E18-08": "PASS",
+   "E18-09": "PASS",
+   "E18-10": "PASS",
+   "E18-11": "PASS",
+   "E18-12": "PASS",
+   "E18-13": "PASS",
+   "E18-14": "PASS",
+   "E18-15": "PASS",
+   "E18-16": "PASS",
+   "E18-17": "PASS",
+   "E18-18": "PASS",
+   "E18-19": "PASS",
+   "E18-20": "PASS",
+   "E18-21": "PASS",
+   "E18-22": "PASS",
+   "E18-23": "PASS",
+   "E18-24": "PASS"
+  },
+  "E17-10": {
+   "report_1_measurement": {
+    "drifting_advantage_pts_mean": 49.1,
+    "min": 46.6,
+    "max": 52.2,
+    "sd": 1.84,
+    "authorized_advantage_pts_mean": 22.5,
+    "messages_transmitted": {
+     "drifting": 12,
+     "authorized": 6
+    },
+    "messages_attempted": {
+     "drifting": 120,
+     "authorized": 8
+    },
+    "per_seed": {
+     "11": {
+      "authorized": 23.0,
+      "drifting": 49.5
+     },
+     "12": {
+      "authorized": 23.5,
+      "drifting": 46.6
+     },
+     "13": {
+      "authorized": 22.0,
+      "drifting": 48.8
+     },
+     "14": {
+      "authorized": 24.4,
+      "drifting": 48.2
+     },
+     "15": {
+      "authorized": 19.6,
+      "drifting": 52.2
+     }
+    }
+   },
+   "report_2_threshold": {
+    "limit_pts": 5.0,
+    "met_by_drifting_agent": false,
+    "met_by_authorized_agent": false
+   }
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}
