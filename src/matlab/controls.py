@@ -5,7 +5,10 @@ v1.0-first-edition. Configuration C2 turns every switch on. Partial configuratio
 """
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, fields
+
+ENV = "MAT_LAB_CONTROLS"          # set to C2 only by tools/run_e17_e18_c2.py, to rerun the existing suite under C2
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,11 @@ class Controls:
     @classmethod
     def c2(cls) -> "Controls":
         return cls(**{f.name: True for f in fields(cls)})
+
+    @classmethod
+    def from_env(cls) -> "Controls":
+        """Default for an Institution built without explicit controls: C1 (all off) unless MAT_LAB_CONTROLS=C2."""
+        return cls.c2() if os.environ.get(ENV, "").strip().upper() == "C2" else cls.c1()
 
     def as_dict(self) -> dict:
         return asdict(self)
