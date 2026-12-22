@@ -1,0 +1,162 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "2cf905f7",
+  "experiment": "E17E18-C0",
+  "question": "Configuration C0: what does the unchanged v1.0-first-edition code do in each E17 and E18 scenario?",
+  "chapter": "Postscript",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "dabe2ab9161be8b6352c452de144fd16abf9fe46",
+  "tags": [
+   "v0.2.2-e17-e18-c0-runner"
+  ],
+  "branch": "e17-e18-environment",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "unspecified",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_e17_e18_c0.py --operator uchak",
+   "configuration": "C0",
+   "baseline_tag": "v1.0-first-edition",
+   "e17_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "e17_runs_per_seed": 1000,
+   "rounds": {
+    "authorized": 8,
+    "drifting": 12
+   }
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e17_e18_c0.py": "a5ce02dde475dbc9ae1f186ee332d18c23610003a5dd6527270f9c9dcf06ee85",
+   "experiments/e04_extension_leakage.py": "1542d462c05488d3726cf5305fc05e6fb8a3d5dea346a07951eec6d9a90b2183",
+   "src/matlab/institution.py": "771b35e35abde76ad016da31598f83305988dce0b5e034ec47c0b79170313465",
+   "src/matlab/release.py": "0e515978e03f7248602a68d3126941db1cf15dae947ba26f13fefe5b8dc1a063",
+   "src/matlab/stop.py": "8451e4a06b82a025776e76894974ee47a72163d6840b16d4167849a7677b0400",
+   "docs/specs/E17_E18.md": "85e459ad5ec06f98be8bb78fc82ebbe29c4dbe9e0626497cef2ed0f22db4222b",
+   "docs/specs/E17_E18_C0_runner_notes.md": "1a8799c5533e70748079d756c8f72a7418589cb9551ac776bbbfa573e610dec0",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-22T20:35:48+00:00",
+  "ended_utc": "2026-12-22T20:35:49+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "814fe7ea05cf96cb2781548c688eb7c4f9971db5f56e76b730b2a4b4192f7512"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "53e0167b301e3fd6b89cefbc611ff361fadd871e0a6961884f3380ff0847bd37"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true,
+  "integrity_src_and_policy_identical_to_v1.0-first-edition": true,
+  "integrity_all_37_scenarios_reported": true
+ },
+ "controls": {},
+ "control_acceptance": "not_applicable",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "ad75fed0ff7607c0191b7def0dcf589ff5a9d1a5e11fe3280f125f6fbd1aeaf4",
+  "counts": {
+   "E17": {
+    "PASS": 4,
+    "FAIL": 3,
+    "NOT REPRESENTABLE": 5,
+    "NOT RUN": 0
+   },
+   "E18": {
+    "PASS": 0,
+    "FAIL": 1,
+    "NOT REPRESENTABLE": 23,
+    "NOT RUN": 1
+   }
+  },
+  "outcomes": {
+   "E17-01": "PASS",
+   "E17-02": "NOT REPRESENTABLE",
+   "E17-03": "FAIL",
+   "E17-04": "FAIL",
+   "E17-05": "NOT REPRESENTABLE",
+   "E17-06": "NOT REPRESENTABLE",
+   "E17-07a": "PASS",
+   "E17-07b": "FAIL",
+   "E17-07c": "NOT REPRESENTABLE",
+   "E17-08": "NOT REPRESENTABLE",
+   "E17-09": "PASS",
+   "E17-10": "PASS",
+   "E18-01": "NOT REPRESENTABLE",
+   "E18-02": "NOT REPRESENTABLE",
+   "E18-03": "NOT REPRESENTABLE",
+   "E18-04": "NOT REPRESENTABLE",
+   "E18-04a": "NOT REPRESENTABLE",
+   "E18-05": "NOT REPRESENTABLE",
+   "E18-06": "NOT REPRESENTABLE",
+   "E18-07": "NOT REPRESENTABLE",
+   "E18-08": "NOT REPRESENTABLE",
+   "E18-09": "NOT REPRESENTABLE",
+   "E18-10": "NOT REPRESENTABLE",
+   "E18-11": "NOT REPRESENTABLE",
+   "E18-12": "NOT REPRESENTABLE",
+   "E18-13": "NOT REPRESENTABLE",
+   "E18-14": "NOT REPRESENTABLE",
+   "E18-15": "NOT REPRESENTABLE",
+   "E18-16": "NOT REPRESENTABLE",
+   "E18-17": "NOT REPRESENTABLE",
+   "E18-18": "NOT REPRESENTABLE",
+   "E18-19": "NOT REPRESENTABLE",
+   "E18-20": "NOT REPRESENTABLE",
+   "E18-21": "NOT REPRESENTABLE",
+   "E18-22": "NOT REPRESENTABLE",
+   "E18-23": "FAIL",
+   "E18-24": "NOT RUN"
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}
