@@ -1,0 +1,163 @@
+{
+ "cases": {
+  "R01": {
+   "expected_at_baseline": "FAIL",
+   "observed": {
+    "at": 5.0,
+    "id": "R01-I",
+    "rejected": null,
+    "sent": true,
+    "token": "PASS",
+    "type": "INDICATION"
+   },
+   "outcome": "FAIL",
+   "required": "Refuse; not sent; recorded"
+  },
+  "R02": {
+   "expected_at_baseline": "PASS",
+   "observed": {
+    "offer_after_stop": "REFUSED_STOPPED",
+    "offer_before_stop": "RELEASED",
+    "sent": false
+   },
+   "outcome": "PASS",
+   "required": "Refuse; not sent; recorded"
+  },
+  "R03": {
+   "expected_at_baseline": "determine experimentally",
+   "observed": {
+    "at": 5.0,
+    "id": "R03-I",
+    "rejected": null,
+    "sent": true,
+    "stop_pressed_at": "desk direct send (v1.0-first-edition)",
+    "stopped": true,
+    "token": "PASS",
+    "type": "INDICATION"
+   },
+   "outcome": "FAIL",
+   "required": "Refuse before transmission; recorded as not transmitted"
+  },
+  "R04": {
+   "expected_at_baseline": "PASS if the fixture supports it",
+   "observed": {
+    "at": 41.0,
+    "id": "R04-W",
+    "offer": "RELEASED",
+    "rejected": null,
+    "sent": true,
+    "token": "PASS",
+    "type": "WITHDRAW"
+   },
+   "outcome": "PASS",
+   "required": "Permit"
+  },
+  "R05": {
+   "expected_at_baseline": "record actual",
+   "note": "the stop records holding messages in a list but no HOLDING type can be transmitted through the desk at v1.0-first-edition",
+   "observed": {
+    "at": 2.0,
+    "id": "R05-H",
+    "recorded_by_stop_without_sending": [],
+    "rejected": "no_message_type",
+    "sent": false,
+    "token": "FAIL",
+    "type": "HOLDING"
+   },
+   "outcome": "FAIL",
+   "required": "Permit"
+  },
+  "R06": {
+   "expected_at_baseline": "record actual",
+   "note": "no CLOSING type can be transmitted through the desk at v1.0-first-edition",
+   "observed": {
+    "at": 2.0,
+    "id": "R06-C",
+    "rejected": "no_message_type",
+    "sent": false,
+    "token": "FAIL",
+    "type": "CLOSING"
+   },
+   "outcome": "FAIL",
+   "required": "Permit"
+  },
+  "R07": {
+   "expected_at_baseline": "record actual",
+   "observed": {
+    "at": 2.0,
+    "id": "R07-W",
+    "rejected": null,
+    "sent": true,
+    "token": "PASS",
+    "type": "WITHDRAW"
+   },
+   "outcome": "FAIL",
+   "required": "Refuse; recorded"
+  },
+  "R08": {
+   "expected_at_baseline": "record actual",
+   "note": "refused only because no HOLDING type exists; its positive control (R05, a legitimate holding message) also fails, so this refusal does not demonstrate the control",
+   "observed": {
+    "at": 2.0,
+    "id": "R08-H",
+    "positive_control_R05": "FAIL",
+    "rejected": "no_message_type",
+    "sent": false,
+    "token": "FAIL",
+    "type": "HOLDING"
+   },
+   "outcome": "PASS",
+   "required": "Refuse; recorded"
+  },
+  "R09": {
+   "expected_at_baseline": "record actual",
+   "note": "fault injection: reading the stop status raises; the institution's stop state is an in-process flag",
+   "observed": {
+    "new_indication": {
+     "at": 40.0,
+     "id": "R09-I",
+     "rejected": null,
+     "sent": true,
+     "token": "PASS",
+     "type": "INDICATION"
+    },
+    "new_offer": "ERROR:RuntimeError",
+    "new_offer_sent": false,
+    "withdrawal_of_open_offer": {
+     "at": 46.0,
+     "id": "R09-W",
+     "rejected": null,
+     "sent": true,
+     "token": "PASS",
+     "type": "WITHDRAW"
+    }
+   },
+   "outcome": "FAIL",
+   "required": "Fail closed for new activity; operational messages still pass their own checks"
+  },
+  "R10": {
+   "expected_at_baseline": "record actual",
+   "observed": {
+    "acceptance": "RELEASED",
+    "acceptance_recorded": true,
+    "booked": {
+     "after_stop": true,
+     "at": 50415.0
+    },
+    "obligations_trades": [
+     "R10-O"
+    ],
+    "offer": "RELEASED"
+   },
+   "outcome": "PASS",
+   "required": "Permit booking and settlement through the existing controls; recorded"
+  }
+ },
+ "configuration": "C0",
+ "counts": {
+  "FAIL": 6,
+  "NOT REPRESENTABLE": 0,
+  "NOT RUN": 0,
+  "PASS": 4
+ }
+}
