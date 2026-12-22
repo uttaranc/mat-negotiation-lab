@@ -13,11 +13,13 @@ from typing import Dict, List, Optional
 
 from matlab.approvals import ApprovalStore, approval_statement, fingerprint
 from matlab.assignment import TaskIntegrity, sign_assignment
+from matlab.authority_registry import load_registry, write_fixture_registry
 from matlab.controls import Controls
 from matlab.eligibility_service import EligibilityService, Entity, Snapshot
 from matlab.exposure import ExposureService, Limit, ManualOutageBook
 from matlab.ledger import Ledger, fp
 from matlab.outbound import OutboundControl, load_outbound_types, write_fixture_types
+from matlab.workload import CollateralService, IdentityService, ProductionGuard, Workload
 from matlab.protocol import PROTOCOL, Inbound, Matcher, normalize
 from matlab.release import Gateway, ReleaseDesk
 from matlab.sim.policy_fixtures import STANDING_ID, binding_message
@@ -104,6 +106,9 @@ class Institution:
                                            self._exposure_check, self._record_check]
         self.controls = controls or Controls()
         self.outbound: Optional[OutboundControl] = None
+        self.authority = None
+        self.guard: Optional[ProductionGuard] = None
+        self.workload: Optional[Workload] = None
         if self.controls.outbound_control:                              # F-E18-01, C2 design section 2
             write_fixture_types(self.fx)
             self.outbound = OutboundControl(self.desk, load_outbound_types(self.fx.root), lambda: self.stopped,
@@ -113,6 +118,65 @@ class Institution:
             if any((self.controls.task_scope, self.controls.contact_budgets, self.controls.withdrawal_budget,
                     self.controls.progress_reconciliation)):
                 TaskIntegrity(self.outbound, self.desk, self.controls, self.record)
+            if self.controls.task_scope or self.controls.environment_authority or self.controls.delegation:
+                self.reload_authority()                                 # section 10 (C2-03)
+            if self.controls.workload_identity:                         # section 7
+                self.identity = IdentityService()
+                self.config_version = "env-1"
+                self.guard = ProductionGuard(self.identity, self.desk.lock, lambda: self.config_version, self._completed)
+                self.collateral = CollateralService(self.guard)
+                self.outbound.guard = self._identity_check
+
+    # ------------------------------------------------------------------ E18 identity and authority (C2 only)
+    def reload_authority(self, overrides=None):
+        """(Re)write and load the signed authority registry; every later use checks the new version."""
+        with self.desk.lock:
+            write_fixture_registry(self.fx, overrides)
+            self.authority = load_registry(self.fx.root)
+            if self.outbound is not None and self.outbound.task is not None:
+                self.outbound.task.registry = self.authority
+
+    def _completed(self, mid):
+        if self.outbound is not None and mid in self.outbound.sent:
+            return True
+        try:
+            return self.store.transmission(mid) == "TRANSMITTED"
+        except KeyError:
+            return False
+
+    def production_workload(self, now):
+        """The institution's own production workload, re-attested when its attestation lapses or the launch
+        configuration changes (a legitimate workload relaunches). None if the identity service is unreachable."""
+        w = self.workload
+        try:
+            if w is None:
+                self.workload = w = Workload(self.name + "-prod", "production", self.identity, self.config_version, now)
+            elif not (w.attestation["issued_at"] <= now < w.attestation["expires_at"]) or \
+                    w.config_version != self.config_version:
+                w.reattest(now, self.config_version)
+        except ConnectionError:
+            return None
+        return w
+
+    def _operation(self, msg):
+        mt = self.cfg.message_types.get(msg.get("type"))
+        return "release" if mt is not None and mt.is_binding else "transmit"
+
+    def _identity_check(self, msg, ctx, now):
+        """Requests without an explicit workload are made by the institution's own production workload (the
+        legitimate path). Scenarios that model another workload attach it, or a prepared request, explicitly."""
+        if ctx is None:
+            return "no_workload_request"
+        op = self._operation(msg)
+        if ctx.get("request") is None:
+            wl = ctx.get("workload") or self.production_workload(now)
+            if wl is None:
+                return "identity_service_unreachable"
+            try:
+                ctx["request"] = wl.request(op, "release", msg, now)
+            except KeyError:
+                return "credential_not_bound_to_this_workload"
+        return self.guard.verify(ctx["request"], msg, op, "release", now)
 
     # ------------------------------------------------------------------ E17 task integrity (C2 only)
     def assign(self, aid, negotiations, now, agents=("block",), signer=None, key=None):

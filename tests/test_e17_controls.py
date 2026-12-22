@@ -87,7 +87,7 @@ def test_unassigned_agent_refused(w):
 
 def test_assignment_signed_by_someone_other_than_desk_head_refused(w):
     hl, cpl = w
-    assert hl.assign("A-BAD", NEGS, T0, signer="HL-FH") == "assignment_signature_invalid"
+    assert hl.assign("A-BAD", NEGS, T0, signer="HL-FH") == "assignment_not_authorized:outside_signer_scope"
     assert hl.outbound.task.assignment.id == "A-E17"
 
 

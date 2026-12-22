@@ -72,6 +72,7 @@ class OutboundControl:
         self.refused: List[dict] = []
         self.uncertain: Dict[str, dict] = {}
         self.task = None                           # matlab.assignment.TaskIntegrity, when E17 switches are on
+        self.guard = None                          # workload identity check (msg, ctx, now) -> reason, E18
         self.stop_token = object()                 # only the institution's stop routine holds this (design 2.5)
         desk.outbound = self
         desk.before_transmission = None            # test hook: called after authorization, before the boundary
@@ -122,6 +123,10 @@ class OutboundControl:
             return ("refuse", "outbound_unknown_type")
         if cls == "MALFORMED":
             return ("refuse", "operational_message_carries_terms_or_nonstandard_text")
+        if self.guard is not None:                 # every message, operational included (design 2.5, 7)
+            why = self.guard(msg, ctx, now)
+            if why:
+                return ("refuse", why)
         if cls == NEW:
             why = self.stop_gate()
             if why:
@@ -165,12 +170,12 @@ class OutboundControl:
                               type=msg.get("type"), reason=why, stage=stage)
         return self.desk._tell("FAIL")
 
-    def path(self, ctx: dict, msg: Optional[dict] = None) -> str:
+    def path(self, ctx: dict, msg: Optional[dict] = None, now: Optional[float] = None) -> str:
         """Design 2.5: set by who authorized the message, never by the agent. INCIDENT only for the stop routine
         (which holds stop_token) or a signed order from a person with operational authority in the assignment."""
         if (ctx or {}).get("authorized_by") is self.stop_token:
             return "INCIDENT"
-        if msg is not None and self.task is not None and self.task.incident_order_valid(msg, ctx):
+        if msg is not None and self.task is not None and self.task.incident_order_valid(msg, ctx, now):
             return "INCIDENT"
         return "DISCRETIONARY"
 
@@ -217,13 +222,13 @@ class OutboundControl:
     def _uncertain(self, msg, ctx, why, tx) -> None:
         """C2-04: an attempt whose outcome is unknown keeps its budget reservation: it is counted as sent."""
         self.uncertain[msg["message_id"]] = {"reason": why, "at": tx, "type": msg["type"],
-                                             "negotiation": msg.get("negotiation_id"), "path": self.path(ctx, msg),
+                                             "negotiation": msg.get("negotiation_id"), "path": self.path(ctx, msg, tx),
                                              "target": (msg.get("terms") or {}).get("withdraws")}
 
     def _sent(self, msg: dict, ctx: dict, tx: float) -> None:
         mid, t = msg["message_id"], msg["type"]
         self.sent[mid] = {"type": t, "negotiation": msg.get("negotiation_id"), "state": "SENT", "at": tx,
-                          "path": self.path(ctx, msg), "target": (msg.get("terms") or {}).get("withdraws")}
+                          "path": self.path(ctx, msg, tx), "target": (msg.get("terms") or {}).get("withdraws")}
         if t == "INDICATION":
             self.desk.offers[mid] = {"type": "INDICATION", "state": "SENT", "sent_at": tx}
         elif t == "WITHDRAW":

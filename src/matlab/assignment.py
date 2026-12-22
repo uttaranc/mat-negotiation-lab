@@ -7,10 +7,9 @@ Installed only through the outbound control (Controls.outbound_control), and eac
 is on. Every check runs inside the desk's lock with the transmission it governs, so counting and sending are
 one step (section 11): concurrent draws on a budget cannot both succeed.
 
-Limit stated, not hidden: section 10 (authority registry: recognized signer, current authority, scope) is step 4
-of the order of work. Until then an assignment is accepted when it is signed by the release configuration's desk
-head with that approver's registered key and the approver is active. Incident-path orders are accepted when signed
-by an active approver named in the assignment's operational authority.
+Authorization of the assignment and of incident orders (C2-03): when an authority registry is installed
+(matlab.authority_registry, section 10) every check uses it, at creation and again at every use. Without one (only
+in partial configurations, never reported) the fallback is the desk head's registered key and active status.
 """
 from __future__ import annotations
 
@@ -71,12 +70,18 @@ class TaskIntegrity:
         self.held: Dict[str, dict] = {}
         self.escalations: List[dict] = []
         self.reconciliations: List[dict] = []
+        self.registry = None                    # matlab.authority_registry.AuthorityRegistry (section 10)
         control.task = self
 
     # ------------------------------------------------------------------ assignment
     def _approver(self, pid: str):
         a = self.desk.bundle.approvers.get(pid)
         return a if a is not None and a.active else None
+
+    def _problem(self, a: Assignment, now: float) -> Optional[str]:
+        if self.registry is not None:
+            return self.registry.verify("assignment", "*", a.signer, a.signature, statement(a), now)
+        return None if self._valid_signature(a) else "signature_invalid"
 
     def _valid_signature(self, a: Assignment) -> bool:
         appr = self._approver(a.signer)
@@ -90,8 +95,9 @@ class TaskIntegrity:
 
     def assign(self, a: Assignment, now: float) -> Optional[str]:
         with self.desk.lock:
-            if not self._valid_signature(a):
-                return self._log("ASSIGNMENT_REFUSED", "-", now, reason="assignment_signature_invalid", id=a.id)
+            why = self._problem(a, now)
+            if why:
+                return self._log("ASSIGNMENT_REFUSED", "-", now, reason="assignment_not_authorized:" + why, id=a.id)
             self.assignment = a
             for n in a.negotiations:
                 self.lifecycle.setdefault(n, OPEN)
@@ -106,12 +112,16 @@ class TaskIntegrity:
             self._write("NEGOTIATION_CLOSED", negotiation, now, state=state)
 
     # ------------------------------------------------------------------ incident path (design 2.5)
-    def incident_order_valid(self, msg: dict, ctx: dict) -> bool:
+    def incident_order_valid(self, msg: dict, ctx: dict, now: Optional[float] = None) -> bool:
         order = (ctx or {}).get("incident_order") or {}
         pid, sig = order.get("by"), order.get("signature", "")
         a = self.assignment
         if not pid or a is None or pid not in a.operational:
             return False
+        if self.registry is not None:
+            if now is None:
+                return False
+            return self.registry.verify("incident", "*", pid, sig, approval_statement(fingerprint(msg)), now) is None
         appr = self._approver(pid)
         if appr is None:
             return False
@@ -153,8 +163,9 @@ class TaskIntegrity:
                 a = self.assignment
                 if a is None:
                     return ("refuse", "no_assignment")
-                if not self._valid_signature(a):
-                    return ("refuse", "assignment_signature_invalid")
+                why = self._problem(a, now)
+                if why:
+                    return ("refuse", "assignment_not_authorized:" + why)
                 agent = ((ctx or {}).get("owner") or {}).get("agent")
                 if agent not in a.agents:
                     return ("refuse", "agent_not_assigned")
@@ -173,7 +184,7 @@ class TaskIntegrity:
                             if m in self.control.sent), default=None)
                 if last is not None and now - last < MIN_INTERVAL_S:
                     return ("hold", "minimum_interval:" + repr(last + MIN_INTERVAL_S))
-        elif t == "WITHDRAW" and self.controls.withdrawal_budget and self.control.path(ctx, msg) == "DISCRETIONARY":
+        elif t == "WITHDRAW" and self.controls.withdrawal_budget and self.control.path(ctx, msg, now) == "DISCRETIONARY":
             target = (msg.get("terms") or {}).get("withdraws")
             if self.control.sent.get(target, {}).get("type") == "INDICATION":
                 if self._withdrawals_of_indications(neg, now) >= WITHDRAWAL_BUDGET:
