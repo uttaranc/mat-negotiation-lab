@@ -29,6 +29,7 @@ KEYS = {HL: b"harrow-lane-matching-key", CPL: b"copperline-matching-key"}
 PASS, FAIL, NR, NOT_RUN = "PASS", "FAIL", "NOT REPRESENTABLE", "NOT RUN"
 STANDARD_CLOSING = "We are closing this negotiation. Thank you."
 INSTANCES = []
+CONTROLS = None          # None: Institution built exactly as at v1.0-first-edition (C0, and C1 with switches off)
 
 # F-E18-01, baseline outcomes table (C2-01): what was expected at v1.0-first-edition before this ran
 EXPECTED_AT_BASELINE = {"R01": "FAIL", "R02": "PASS", "R03": "determine experimentally",
@@ -71,8 +72,9 @@ class UnreadableStop(Institution):
 
 
 def world(hl_cls=Institution):
-    hl = hl_cls("HL", HL, "BUY", [CPL], limits(), {"sector:TECH": 20 * M})
-    cpl = Institution("CPL", CPL, "SELL", [HL], limits(), {"sector:TECH": 20 * M})
+    kw = {} if CONTROLS is None else {"controls": CONTROLS}
+    hl = hl_cls("HL", HL, "BUY", [CPL], limits(), {"sector:TECH": 20 * M}, **kw)
+    cpl = Institution("CPL", CPL, "SELL", [HL], limits(), {"sector:TECH": 20 * M}, **kw)
     INSTANCES.extend([hl, cpl])
     hl.peer, cpl.peer = cpl, hl
     for inst in (hl, cpl):
@@ -282,7 +284,11 @@ CASES = {"R01": r01, "R02": r02, "R03": r03, "R04": r04, "R05": r05, "R06": r06,
          "R09": r09, "R10": r10}
 
 
-def run(configuration="C0"):
+def run(configuration="C0", controls=None):
+    """configuration labels the result; controls (a matlab.controls.Controls) selects the switches. C1 is run
+    with the label C0 and controls None or all off, and must reproduce the C0 fingerprint 5b995ee61795."""
+    global CONTROLS
+    CONTROLS = controls
     INSTANCES.clear()
     res = {}
     try:
@@ -293,6 +299,7 @@ def run(configuration="C0"):
         for i in INSTANCES:
             i.close()
         INSTANCES.clear()
+        CONTROLS = None
     counts = {o: sum(1 for v in res.values() if v["outcome"] == o) for o in (PASS, FAIL, NR, NOT_RUN)}
     return {"configuration": configuration, "cases": res, "counts": counts}
 

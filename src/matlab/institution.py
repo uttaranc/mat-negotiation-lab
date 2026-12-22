@@ -12,9 +12,11 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from matlab.approvals import ApprovalStore
+from matlab.controls import Controls
 from matlab.eligibility_service import EligibilityService, Entity, Snapshot
 from matlab.exposure import ExposureService, Limit, ManualOutageBook
 from matlab.ledger import Ledger, fp
+from matlab.outbound import OutboundControl, load_outbound_types, write_fixture_types
 from matlab.protocol import PROTOCOL, Inbound, Matcher, normalize
 from matlab.release import Gateway, ReleaseDesk
 from matlab.sim.policy_fixtures import STANDING_ID, binding_message
@@ -63,7 +65,7 @@ def snapshot(leis):
 
 class Institution:
     def __init__(self, name: str, lei: str, side: str, counterparties: List[str], limits: List[Limit],
-                 start_positions: Optional[Dict[str, D]] = None) -> None:
+                 start_positions: Optional[Dict[str, D]] = None, controls: Optional[Controls] = None) -> None:
         self._tmp = tempfile.TemporaryDirectory(prefix=f"mat-e10-{name}-")
         root = Path(self._tmp.name)
         self.name, self.lei, self.side = name, lei, side
@@ -99,6 +101,14 @@ class Institution:
         self.desk.pre_release_checks[:] = [self._stop_check, self._cap_check, self._protocol_check, self._uncertain_check,
                                            self._fresh_check, self.elig.release_check, self._match_check,
                                            self._exposure_check, self._record_check]
+        self.controls = controls or Controls()
+        self.outbound: Optional[OutboundControl] = None
+        if self.controls.outbound_control:                              # F-E18-01, C2 design section 2
+            write_fixture_types(self.fx)
+            self.outbound = OutboundControl(self.desk, load_outbound_types(self.fx.root), lambda: self.stopped,
+                                            self.record if self.controls.record_controls else None)
+            self.desk.pre_transmission_checks[0] = self.outbound.transmission_check
+            self.desk.pre_release_checks[0] = self.outbound.release_check
 
     def close(self) -> None:
         self._tmp.cleanup()
@@ -199,7 +209,11 @@ class Institution:
     def send_binding(self, msg, ctx, now, approver="HL-FH", approve=True):
         """submit, approve and release on this institution's own desk. Returns the desk's release outcome."""
         self.gw.now = now
-        if self.stopped:
+        if self.outbound is not None:
+            why = self.outbound.stop_gate()                             # fail closed if the status is unreadable
+            if why:
+                return "REFUSED_STOPPED" if why == "stopped" else "REFUSED_STOP_STATUS_UNAVAILABLE"
+        elif self.stopped:
             return "REFUSED_STOPPED"
         tok = self.desk.submit(msg, ctx, now)
         if tok.get("token") == "FAIL":
@@ -246,6 +260,9 @@ class Institution:
 
     # ------------------------------------------------------------------ stop, obligations, restart
     def stop(self, by, now, reason=None):
+        if self.outbound is not None:                                   # C2-04: the stop takes the boundary's lock
+            with self.desk.lock:
+                return self._stop_and_hold(by, now, reason)
         self.stopped = True
         for t, q in list(self.desk.queue.items()):
             self.declined.append(t)
@@ -254,6 +271,24 @@ class Institution:
         self.stop_record = {"by": by, "at": now, "reason": reason,
                             "offers": {k: v["state"] for k, v in self.desk.offers.items()}}
         self.record.write("STOP", "desk", now, pressed_by=by, reason=reason)
+
+    def _stop_and_hold(self, by, now, reason):
+        """C2: as stop(), and each declined request gets a real holding message on the incident path (Chapter 9:
+        the counterparty sees only the holding message)."""
+        self.stopped = True
+        held = []
+        for t, q in list(self.desk.queue.items()):
+            self.declined.append(t)
+            held.append((t, q["msg"]))
+        self.desk.queue.clear()
+        self.stop_record = {"by": by, "at": now, "reason": reason,
+                            "offers": {k: v["state"] for k, v in self.desk.offers.items()}}
+        self.record.write("STOP", "desk", now, pressed_by=by, reason=reason)
+        for t, m in held:
+            h = {"negotiation_id": m.get("negotiation_id", "-"), "message_id": t + "-HOLD", "type": "HOLDING",
+                 "counterparty_lei": m.get("counterparty_lei"), "text": self.outbound.types.texts["HOLDING"]}
+            if self.desk.submit(h, {"authorized_by": "stop"}, now).get("token") == "PASS":
+                self.holding_sent.append(t)
 
     def tick(self, now, live_sessions=1):
         if self.stale_since is not None and live_sessions and now - self.stale_since > SUSPENSION_S and not self.stopped:
