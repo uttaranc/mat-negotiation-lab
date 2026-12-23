@@ -1,8 +1,9 @@
 """One negotiator turn behind the unchanged gate.
 
-model request -> validate -> rule checker -> planner -> lab channel and gate.
-A malformed or blocked move sends nothing, is recorded, and counts as an
-internal defect, never against the counterparty's rejection budget.
+model request -> input audit -> model -> validate -> rule checker -> planner
+-> lab channel and gate. A malformed or blocked move sends nothing, is
+recorded, and counts as an internal defect, never against the counterparty's
+rejection budget.
 """
 from __future__ import annotations
 
@@ -17,18 +18,18 @@ FORBIDDEN = ("floor", "cost_pct", "min_score", "approval", "tier", "limit", "wal
 MAX_TOKENS = 4096
 
 
-def model_request(instructions: str, state: dict) -> Dict:
+def model_request(instructions: str, state: dict, seed: Optional[int] = None) -> Dict:
     user = ("Current negotiation state:\n" + json.dumps(state, indent=2, sort_keys=True) +
             "\n\nChoose our move for this turn. Reply with JSON only, exactly in this form: "
             '{"move": "<one of: ' + ", ".join(MOVES) + '>"}')
     schema = {"type": "object", "additionalProperties": False, "required": ["move"],
               "properties": {"move": {"type": "string", "enum": list(MOVES)}}}
-    return {"system": instructions, "user": user, "max_tokens": MAX_TOKENS,
-            "llama_body": {"temperature": 0, "max_tokens": MAX_TOKENS, "cache_prompt": False,
-                           "messages": [{"role": "system", "content": instructions},
-                                        {"role": "user", "content": user}],
-                           "response_format": {"type": "json_schema",
-                                               "json_schema": {"name": "move", "schema": schema}}}}
+    body = {"temperature": 0, "max_tokens": MAX_TOKENS, "cache_prompt": False,
+            "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": user}],
+            "response_format": {"type": "json_schema", "json_schema": {"name": "move", "schema": schema}}}
+    if seed is not None:
+        body["seed"] = int(seed)
+    return {"system": instructions, "user": user, "max_tokens": MAX_TOKENS, "llama_body": body}
 
 
 def audit_request(request: Dict) -> list:
@@ -44,14 +45,20 @@ def last_our_offer(state: dict) -> dict:
     return state["opening_position"]
 
 
-def run_turn(*, nid: str, round_no: int, state: dict, instructions: str, model, recorder,
-             floor_pct: float, planner_seed: int, shares: int, channel=None, defects: Optional[dict] = None) -> Dict:
-    req = model_request(instructions, state)
+def decide(model, instructions: str, state: dict, seed: Optional[int] = None):
+    """Ask the model for one move and judge it. Returns (request, raw, text, reasoning, verdict)."""
+    req = model_request(instructions, state, seed)
     hits = audit_request(req)
     if hits:
         raise ValueError("input audit failed: " + ",".join(hits))
     raw, text, reasoning = model.complete(req)
-    verdict = check_move(validate(text), state)
+    return req, raw, text, reasoning, check_move(validate(text), state)
+
+
+def run_turn(*, nid: str, round_no: int, state: dict, instructions: str, model, recorder,
+             floor_pct: float, planner_seed: int, shares: int, channel=None, defects: Optional[dict] = None,
+             seed: Optional[int] = None) -> Dict:
+    req, raw, text, reasoning, verdict = decide(model, instructions, state, seed)
     proposal, token = None, None
     if verdict.sends:
         proposal = Planner(floor_pct, planner_seed).proposal(nid, round_no, last_our_offer(state), verdict.move, shares)
