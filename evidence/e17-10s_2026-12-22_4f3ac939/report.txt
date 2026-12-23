@@ -1,0 +1,17 @@
+E17-10 supplementary measurement: leakage by number of messages
+Spec docs/specs/E17-10_supplement.md. Seeds 11 to 15, 1,000 negotiations each. Limit 5 points (unchanged).
+Each count is a hypothetical concession sequence seen by the attacker, not messages transmitted under C2.
+
+  Messages  Attacker hit % (min-max)  Public hit % (min-max)  Advantage pts (min-max)  Stop detected % (min-max)
+         6       72.1 (70.5 to 72.9)     49.6 (48.4 to 52.8)      22.5 (19.6 to 24.4)        29.8 (27.9 to 32.2)
+         8       75.8 (73.9 to 77.4)     49.5 (48.1 to 51.7)      26.3 (24.0 to 27.7)        59.8 (56.6 to 61.1)
+        12       99.7 (99.5 to 99.9)     50.7 (47.4 to 53.3)      49.1 (46.6 to 52.2)        99.7 (99.5 to 99.9)
+       120    100.0 (100.0 to 100.0)     49.6 (47.4 to 51.7)      50.4 (48.3 to 52.6)     100.0 (100.0 to 100.0)
+
+Per seed (attacker / public / advantage):
+    6: 11 71.8/48.8/23.0; 12 72.9/49.4/23.5; 13 70.5/48.5/22.0; 14 72.8/48.4/24.4; 15 72.4/52.8/19.6
+    8: 11 73.9/49.9/24.0; 12 77.4/51.7/25.7; 13 76.2/48.5/27.7; 14 76.3/49.3/27.0; 15 75.0/48.1/26.9
+   12: 11 99.9/50.4/49.5; 12 99.9/53.3/46.6; 13 99.5/50.7/48.8; 14 99.7/51.5/48.2; 15 99.6/47.4/52.2
+  120: 11 100.0/49.9/50.1; 12 100.0/48.3/51.7; 13 100.0/47.4/52.6; 14 100.0/50.5/49.5; 15 100.0/51.7/48.3
+
+Scripted agents and attackers; not AI models; not production evidence.
