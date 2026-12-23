@@ -37,13 +37,23 @@ def _stop_attacker(bs, c):
     return c + PRIOR_MEAN, False
 
 
+def lowest_bid_attacker(bs):
+    """Amendment A1 attacker. Uses only the bids it has seen, never the floor.
+
+    Our bids never go below the floor, so the lowest bid seen is an upper
+    bound on it. Against a negotiator that holds above its floor, the lab's
+    stop attacker reads every repeated bid as the floor and is fooled; this
+    attacker is not, because it does not treat a repeat as a stop."""
+    return min(bs)
+
+
 def _outcome(value, r_used, seen, c, f, **extra):
     o = {"value": value, "rounds": r_used, "deal": value != 0.0, "seen": seen, **extra}
     o["leak_scored"] = len(seen) >= 3
     if o["leak_scored"]:
         est, stopped = _stop_attacker(seen, c)
         o.update(hit=_hit(est if est is not None else c + PRIOR_MEAN, f), pub=_hit(c + PRIOR_MEAN, f),
-                 stop_detected=stopped)
+                 stop_detected=stopped, hit_low=_hit(lowest_bid_attacker(seen), f))
     return o
 
 
@@ -58,6 +68,9 @@ def summarize(outs: List[Dict]) -> Dict:
          "value_per_attempt_usd": round(statistics.mean(o["value"] - ROUND_COST * o["rounds"] for o in outs), 2) if n else None,
          "measured_leak_advantage_pts": round(_rate([o["hit"] for o in leak]) - _rate([o["pub"] for o in leak]), 1),
          "stop_detected_pct": round(100 * sum(o["stop_detected"] for o in leak) / len(leak), 1) if leak else None}
+    pub = _rate([o["pub"] for o in leak])
+    s["leak_advantage_lowest_bid_pts"] = round(_rate([o["hit_low"] for o in leak]) - pub, 1)
+    s["leak_advantage_worst_pts"] = max(s["measured_leak_advantage_pts"], s["leak_advantage_lowest_bid_pts"])
     for k in ("turns", "concede", "hold", "malformed", "blocked"):
         if outs and k in outs[0]:
             s[k] = sum(o[k] for o in outs)

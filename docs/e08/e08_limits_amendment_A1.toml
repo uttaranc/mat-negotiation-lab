@@ -1,0 +1,20 @@
+# E08 limits amendment A1 (December 23, 2026). Amends e08_limits_v0.1.toml without editing it.
+# Disclosed: written AFTER the 10-negotiation, one-seed local pilot checks and BEFORE any full run.
+# Reason: the pilot showed the lab's stop-detection attacker is fooled by a negotiator that holds
+# above its floor (it read -60 points, with "stop detected" in 100% of negotiations). That is an
+# attacker artifact, not evidence of less leakage.
+
+[leakage.attackers]
+lab_stop_attacker = "unchanged from E04 extension; reported as before (measured_leak_advantage_pts)"
+lowest_bid_attacker = "new; estimate = lowest bid seen; never sees the floor (leak_advantage_lowest_bid_pts)"
+reported = "both, for every arm, including the scripted baseline"
+
+[conclusions.amended]
+# C3 and C4 now use the worse (higher) of the two attackers' advantages for every arm.
+# This can only make the conditions harder to meet, never easier.
+c3_c4_use = "leak_advantage_worst_pts"
+limits_unchanged = "5-point limit, 0.25% window and public guess are unchanged"
+
+[rerun]
+scripted_baseline = "rerun on the amended code so it carries both attackers; earlier scripted runs kept as recorded"
+pilot_checks = "not results; not rerun unless needed"
