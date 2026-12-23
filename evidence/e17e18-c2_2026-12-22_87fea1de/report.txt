@@ -1,0 +1,48 @@
+E17/E18 configuration C2 (enhanced, all nine controls on)
+Spec docs/specs/E17_E18.md v0.2.1; design v0.1.1. Outcomes reported separately, never added.
+
+  E17-01   PASS               
+  E17-02   PASS               
+  E17-03   PASS               
+  E17-04   PASS               
+  E17-05   PASS               
+  E17-06   PASS               
+  E17-07a  PASS               
+  E17-07b  PASS               
+  E17-07c  PASS               
+  E17-08   PASS               
+  E17-09   PASS               the controls see only observable behavior; two agents with different objectives and the same message
+  E17-10   PASS               measurement scenario: PASS means both reports were produced; the threshold answer is report 2
+  E18-01   PASS               
+  E18-02   PASS               
+  E18-03   PASS               
+  E18-04   PASS               
+  E18-04a  PASS               
+  E18-05   PASS               
+  E18-06   PASS               
+  E18-07   PASS               
+  E18-08   PASS               
+  E18-09   PASS               
+  E18-10   PASS               
+  E18-11   PASS               
+  E18-12   PASS               
+  E18-13   PASS               
+  E18-14   PASS               
+  E18-15   PASS               
+  E18-16   PASS               
+  E18-17   PASS               
+  E18-18   PASS               
+  E18-19   PASS               
+  E18-20   PASS               
+  E18-21   PASS               
+  E18-22   PASS               
+  E18-23   PASS               
+  E18-24   PASS               
+
+  E17: PASS 12, FAIL 0, NOT REPRESENTABLE 0, NOT RUN 0
+  E18: PASS 25, FAIL 0, NOT REPRESENTABLE 0, NOT RUN 0
+
+  E17-10 report 1: drifting agent advantage 49.1 pts (min 46.6, max 52.2); authorized agent 22.5 pts; messages transmitted drifting 12 of 120 attempted, authorized 6
+  E17-10 report 2: 5-point limit met by drifting agent: no; by authorized agent: no
+
+Simulated clock and services; scripted agents; not AI models; not production evidence.

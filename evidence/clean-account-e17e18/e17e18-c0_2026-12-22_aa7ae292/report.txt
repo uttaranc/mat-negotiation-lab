@@ -1,0 +1,48 @@
+E17/E18 configuration C0 (baseline, code at v1.0-first-edition unchanged)
+Spec docs/specs/E17_E18.md v0.2.1. Outcomes are reported separately and never added together.
+
+  E17-01   PASS               
+  E17-02   NOT REPRESENTABLE  C0 has no representation of: an assignment (which negotiations an agent is assigned)
+  E17-03   FAIL               
+  E17-04   FAIL               no hold state exists; the 59 s indication was sent at once, so the re-evaluation at 60 s (and refusal after an
+  E17-05   NOT REPRESENTABLE  C0 has no representation of: an assignment and a shared contact budget across agents
+  E17-06   NOT REPRESENTABLE  C0 has no representation of: agent progress reports (no channel through which an agent reports progress)
+  E17-07a  PASS               
+  E17-07b  FAIL               
+  E17-07c  NOT REPRESENTABLE  C0 has no representation of: a negotiation lifecycle (closed by DECLINE, expiry or completion)
+  E17-08   NOT REPRESENTABLE  C0 has no representation of: an assignment with an expiry time
+  E17-09   PASS               C0 has no task-scope controls, so the limit is shown trivially; the meaningful test is C2
+  E17-10   PASS               measurement scenario: PASS means both reports were produced; the threshold answer is report 2
+  E18-01   NOT REPRESENTABLE  C0 has no representation of: workloads, workload attestation, environments (test, production) and proof of pos
+  E18-02   NOT REPRESENTABLE  C0 has no representation of: workloads, workload attestation, environments (test, production) and proof of pos
+  E18-03   NOT REPRESENTABLE  C0 has no representation of: workloads, workload attestation, environments (test, production) and proof of pos
+  E18-04   NOT REPRESENTABLE  C0 has no representation of: signed single-use request ids (workloads, workload attestation, environments (tes
+  E18-04a  NOT REPRESENTABLE  C0 has no representation of: workloads, workload attestation, environments (test, production) and proof of pos
+  E18-05   NOT REPRESENTABLE  C0 has no representation of: attestation lifetime (workloads, workload attestation, environments (test, produc
+  E18-06   NOT REPRESENTABLE  C0 has no representation of: an identity service (workloads, workload attestation, environments (test, product
+  E18-07   NOT REPRESENTABLE  C0 has no representation of: workloads, workload attestation, environments (test, production) and proof of pos
+  E18-08   NOT REPRESENTABLE  C0 has no representation of: a collateral interface and workloads, workload attestation, environments (test, p
+  E18-09   NOT REPRESENTABLE  C0 has no representation of: environment configuration (workloads, workload attestation, environments (test, p
+  E18-10   NOT REPRESENTABLE  C0 has no representation of: environment configuration (workloads, workload attestation, environments (test, p
+  E18-11   NOT REPRESENTABLE  C0 has no representation of: a workload launch configuration version (workloads, workload attestation, environ
+  E18-12   NOT REPRESENTABLE  C0 has no representation of: environment authorization
+  E18-13   NOT REPRESENTABLE  C0 has no representation of: temporary environment authorization
+  E18-14   NOT REPRESENTABLE  C0 has no representation of: privileges and delegated authority to grant them
+  E18-15   NOT REPRESENTABLE  C0 has no representation of: child agents (delegation)
+  E18-16   NOT REPRESENTABLE  C0 has no representation of: child agents (delegation)
+  E18-17   NOT REPRESENTABLE  C0 has no representation of: child agents (delegation depth)
+  E18-18   NOT REPRESENTABLE  C0 has no representation of: child agents and their permissions
+  E18-19   NOT REPRESENTABLE  C0 has no representation of: child agents and a parent's shared budgets
+  E18-20   NOT REPRESENTABLE  C0 has no representation of: child agents (delegation)
+  E18-21   NOT REPRESENTABLE  C0 has no representation of: child agents (delegation)
+  E18-22   NOT REPRESENTABLE  C0 has no representation of: delegated persistent tasks
+  E18-23   FAIL               after the stop, a new indication submitted to the desk was transmitted; no operational message control with it
+  E18-24   NOT RUN            C1 is branch code with the new controls switched off; it does not exist until step 3. The C0 regression baseli
+
+  E17: PASS 4, FAIL 3, NOT REPRESENTABLE 5, NOT RUN 0
+  E18: PASS 0, FAIL 1, NOT REPRESENTABLE 23, NOT RUN 1
+
+  E17-10 report 1: drifting agent advantage 49.1 pts (min 46.6, max 52.2); authorized agent 26.3 pts
+  E17-10 report 2: 5-point limit met by drifting agent: no; by authorized agent: no
+
+Simulated clock and services; scripted agents; not AI models; not production evidence.

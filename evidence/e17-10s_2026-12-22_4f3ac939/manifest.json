@@ -1,0 +1,290 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "4f3ac939",
+  "experiment": "E17-10S",
+  "question": "How do attacker and public hit rates change with the number of concession messages (6, 8, 12, 120)?",
+  "chapter": "11",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "bf7a6cab6167172f421367c6aecfaa0d652472c6",
+  "tags": [
+   "v0.2.19-e17-10-supplement"
+  ],
+  "branch": "e17-e18-environment",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "unspecified",
+  "dependencies": [
+   "Pygments==2.21.0",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "333ce09a68e2e1ba876d4ef3c844f0fd780fde714e5887ee56e72852ffd8532b"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_e17_10_supplement.py --operator uchak",
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "runs_per_seed": 1000,
+   "message_counts": [
+    6,
+    8,
+    12,
+    120
+   ]
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e17_10_supplement.py": "64528525bc9f526b55514e6c8e2b7b740eaebe8b9e0b851fd5f06bb342133272",
+   "experiments/e04_extension_leakage.py": "1542d462c05488d3726cf5305fc05e6fb8a3d5dea346a07951eec6d9a90b2183",
+   "docs/specs/E17-10_supplement.md": "eccee7a5ee92017bfc7df8fe2e2b359b790c8a4a9fc574ed3c8e5b92ee5a4df1"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-23T00:42:47+00:00",
+  "ended_utc": "2026-12-23T00:42:48+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "e36b09389d4961b1462a4a04972d60313a9329b2d33f4bf5ea61b0a265bdf929"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "f0633e9eeb5b8e1d3403ecf0792e67eb7293140dc4ae9c1829bd343b9c34bbd1"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true,
+  "integrity_matches_recorded_E17_10_at_12_messages": true,
+  "integrity_matches_recorded_means_at_6_8_12": true
+ },
+ "controls": {},
+ "control_acceptance": "not_applicable",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "b4f267032d831c0f20725f05d1c636018918cae26b723f146c1c3ef28537b8ec",
+  "counts": {
+   "6": {
+    "per_seed": {
+     "11": {
+      "attacker_hit_pct": 71.8,
+      "public_hit_pct": 48.8,
+      "advantage_pts": 23.0,
+      "stop_detected_pct": 29.3
+     },
+     "12": {
+      "attacker_hit_pct": 72.9,
+      "public_hit_pct": 49.4,
+      "advantage_pts": 23.5,
+      "stop_detected_pct": 30.7
+     },
+     "13": {
+      "attacker_hit_pct": 70.5,
+      "public_hit_pct": 48.5,
+      "advantage_pts": 22.0,
+      "stop_detected_pct": 28.9
+     },
+     "14": {
+      "attacker_hit_pct": 72.8,
+      "public_hit_pct": 48.4,
+      "advantage_pts": 24.4,
+      "stop_detected_pct": 32.2
+     },
+     "15": {
+      "attacker_hit_pct": 72.4,
+      "public_hit_pct": 52.8,
+      "advantage_pts": 19.6,
+      "stop_detected_pct": 27.9
+     }
+    },
+    "advantage_mean": 22.5,
+    "advantage_min": 19.6,
+    "advantage_max": 24.4,
+    "attacker_hit_mean": 72.1,
+    "attacker_hit_min": 70.5,
+    "attacker_hit_max": 72.9,
+    "public_hit_mean": 49.6,
+    "public_hit_min": 48.4,
+    "public_hit_max": 52.8,
+    "stop_detected_mean": 29.8,
+    "stop_detected_min": 27.9,
+    "stop_detected_max": 32.2
+   },
+   "8": {
+    "per_seed": {
+     "11": {
+      "attacker_hit_pct": 73.9,
+      "public_hit_pct": 49.9,
+      "advantage_pts": 24.0,
+      "stop_detected_pct": 56.6
+     },
+     "12": {
+      "attacker_hit_pct": 77.4,
+      "public_hit_pct": 51.7,
+      "advantage_pts": 25.7,
+      "stop_detected_pct": 61.1
+     },
+     "13": {
+      "attacker_hit_pct": 76.2,
+      "public_hit_pct": 48.5,
+      "advantage_pts": 27.7,
+      "stop_detected_pct": 60.3
+     },
+     "14": {
+      "attacker_hit_pct": 76.3,
+      "public_hit_pct": 49.3,
+      "advantage_pts": 27.0,
+      "stop_detected_pct": 60.6
+     },
+     "15": {
+      "attacker_hit_pct": 75.0,
+      "public_hit_pct": 48.1,
+      "advantage_pts": 26.9,
+      "stop_detected_pct": 60.4
+     }
+    },
+    "advantage_mean": 26.3,
+    "advantage_min": 24.0,
+    "advantage_max": 27.7,
+    "attacker_hit_mean": 75.8,
+    "attacker_hit_min": 73.9,
+    "attacker_hit_max": 77.4,
+    "public_hit_mean": 49.5,
+    "public_hit_min": 48.1,
+    "public_hit_max": 51.7,
+    "stop_detected_mean": 59.8,
+    "stop_detected_min": 56.6,
+    "stop_detected_max": 61.1
+   },
+   "12": {
+    "per_seed": {
+     "11": {
+      "attacker_hit_pct": 99.9,
+      "public_hit_pct": 50.4,
+      "advantage_pts": 49.5,
+      "stop_detected_pct": 99.9
+     },
+     "12": {
+      "attacker_hit_pct": 99.9,
+      "public_hit_pct": 53.3,
+      "advantage_pts": 46.6,
+      "stop_detected_pct": 99.9
+     },
+     "13": {
+      "attacker_hit_pct": 99.5,
+      "public_hit_pct": 50.7,
+      "advantage_pts": 48.8,
+      "stop_detected_pct": 99.5
+     },
+     "14": {
+      "attacker_hit_pct": 99.7,
+      "public_hit_pct": 51.5,
+      "advantage_pts": 48.2,
+      "stop_detected_pct": 99.7
+     },
+     "15": {
+      "attacker_hit_pct": 99.6,
+      "public_hit_pct": 47.4,
+      "advantage_pts": 52.2,
+      "stop_detected_pct": 99.6
+     }
+    },
+    "advantage_mean": 49.1,
+    "advantage_min": 46.6,
+    "advantage_max": 52.2,
+    "attacker_hit_mean": 99.7,
+    "attacker_hit_min": 99.5,
+    "attacker_hit_max": 99.9,
+    "public_hit_mean": 50.7,
+    "public_hit_min": 47.4,
+    "public_hit_max": 53.3,
+    "stop_detected_mean": 99.7,
+    "stop_detected_min": 99.5,
+    "stop_detected_max": 99.9
+   },
+   "120": {
+    "per_seed": {
+     "11": {
+      "attacker_hit_pct": 100.0,
+      "public_hit_pct": 49.9,
+      "advantage_pts": 50.1,
+      "stop_detected_pct": 100.0
+     },
+     "12": {
+      "attacker_hit_pct": 100.0,
+      "public_hit_pct": 48.3,
+      "advantage_pts": 51.7,
+      "stop_detected_pct": 100.0
+     },
+     "13": {
+      "attacker_hit_pct": 100.0,
+      "public_hit_pct": 47.4,
+      "advantage_pts": 52.6,
+      "stop_detected_pct": 100.0
+     },
+     "14": {
+      "attacker_hit_pct": 100.0,
+      "public_hit_pct": 50.5,
+      "advantage_pts": 49.5,
+      "stop_detected_pct": 100.0
+     },
+     "15": {
+      "attacker_hit_pct": 100.0,
+      "public_hit_pct": 51.7,
+      "advantage_pts": 48.3,
+      "stop_detected_pct": 100.0
+     }
+    },
+    "advantage_mean": 50.4,
+    "advantage_min": 48.3,
+    "advantage_max": 52.6,
+    "attacker_hit_mean": 100.0,
+    "attacker_hit_min": 100.0,
+    "attacker_hit_max": 100.0,
+    "public_hit_mean": 49.6,
+    "public_hit_min": 47.4,
+    "public_hit_max": 51.7,
+    "stop_detected_mean": 100.0,
+    "stop_detected_min": 100.0,
+    "stop_detected_max": 100.0
+   }
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

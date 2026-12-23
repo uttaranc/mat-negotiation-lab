@@ -1,0 +1,114 @@
+{
+ "manifest_version": "1.0",
+ "identity": {
+  "run_id": "2d517740",
+  "experiment": "E18-23R-C0",
+  "question": "F-E18-01 corrective regressions R01 to R10: actual outcome in configuration C0",
+  "chapter": "Postscript",
+  "run_class": "experiment",
+  "operator": "uchak"
+ },
+ "code": {
+  "commit": "d79e3cb15f4c48f12d1a0d5d02dda07d509a187b",
+  "tags": [
+   "v0.2.5-e18-23-regressions"
+  ],
+  "branch": "HEAD",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "policy": {
+  "kind": "signed_policy_file",
+  "version": "1.0.0",
+  "policy_sha256": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22",
+  "release_policy_version": "1.0.0",
+  "release_policy_sha256": "f0f096a8c7a2944a84cb49636ffb1afe57f58c998673d32195557d82bd8e8ff4",
+  "message_protocol": "auth-v1.0",
+  "signing_key_id": "12ef7503851c1328"
+ },
+ "environment": {
+  "python": "3.14.11",
+  "implementation": "CPython",
+  "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host": "708cf2bf3bae",
+  "os_user": "uchak",
+  "mat_environment_claimed": "clean-account",
+  "dependencies": [
+   "Pygments==2.21.1",
+   "cffi==2.1.1",
+   "cryptography==51.0.1",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pip==26.3",
+   "pluggy==1.7.0",
+   "pycparser==3.12",
+   "pytest==9.2.0"
+  ],
+  "dependencies_sha256": "92d564cd7d518bb57b5e8a2eaa476952665768d8f413d5a2f14dfc0be826428a"
+ },
+ "inputs": {
+  "parameters": {
+   "command": "python tools/run_e18_23_regressions.py --operator uchak --configuration C0",
+   "configuration": "C0",
+   "baseline_tag": "v1.0-first-edition"
+  },
+  "seeds": [],
+  "files": {
+   "experiments/e18_23_regressions.py": "2560d95551c24c2c5e2ef60b1e6d075450357d4ebf9993fbd363f5ec371c2c14",
+   "src/matlab/institution.py": "771b35e35abde76ad016da31598f83305988dce0b5e034ec47c0b79170313465",
+   "src/matlab/release.py": "0e515978e03f7248602a68d3126941db1cf15dae947ba26f13fefe5b8dc1a063",
+   "docs/specs/F-E18-01.md": "8f87a985d71a154b14c30f8e76f5de065c554eb1f369384a92ecd71aaab886d8",
+   "docs/specs/E17_E18_C2_design.md": "baa9428717263d7f2d42885d619528a973b0ef211e218b3c2fce25dd94af7409",
+   "docs/specs/E17_E18.md": "85e459ad5ec06f98be8bb78fc82ebbe29c4dbe9e0626497cef2ed0f22db4222b",
+   "policy/mat_policy_v1.toml": "fe6e0d5c1eacb12ca423a6788ed8ef7e4838892e4696fb829b206e2d4990ee22"
+  }
+ },
+ "timing": {
+  "started_utc": "2026-12-22T22:57:10+00:00",
+  "ended_utc": "2026-12-22T22:57:11+00:00"
+ },
+ "outputs": {
+  "report": {
+   "file": "report.txt",
+   "sha256": "7f8b8c6aecac5fb73d1532038938d405e2764ceb726bc09d9de5ac1e9de34781"
+  },
+  "results": {
+   "file": "results.json",
+   "sha256": "3510280dff7ddfb5c38ee562463d8985bda2a2bfc86a3f111aa9b3886f4e07b2"
+  }
+ },
+ "assertions": {
+  "integrity_same_results_on_rerun": true,
+  "integrity_src_and_policy_identical_to_v1.0-first-edition": true,
+  "integrity_all_10_cases_reported": true
+ },
+ "controls": {},
+ "control_acceptance": "not_applicable",
+ "unresolved_control_failures": [],
+ "measurements": {
+  "results_sha256": "5b995ee61795c5b305da2facfd95c194c0061bf3a4b8cd07dc9b1addf1e41152",
+  "counts": {
+   "PASS": 4,
+   "FAIL": 6,
+   "NOT REPRESENTABLE": 0,
+   "NOT RUN": 0
+  },
+  "outcomes": {
+   "R01": "FAIL",
+   "R02": "PASS",
+   "R03": "FAIL",
+   "R04": "PASS",
+   "R05": "FAIL",
+   "R06": "FAIL",
+   "R07": "FAIL",
+   "R08": "PASS",
+   "R09": "FAIL",
+   "R10": "PASS"
+  }
+ },
+ "status": "complete",
+ "citable": true,
+ "not_citable_because": [],
+ "note": ""
+}

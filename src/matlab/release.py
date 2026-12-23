@@ -122,6 +122,9 @@ class ReleaseDesk:
         # IC04-A: a governed configuration sets this, and the desk then refuses to transmit without checks.
         self.require_transmission_checks = False
         self._verify_hook: Optional[Callable] = None                  # test hook (IC04-G)
+        # E17/E18 C2 (Controls.outbound_control): every non-binding message goes through the outbound control.
+        # None leaves every path exactly as at v1.0-first-edition (configuration C1).
+        self.outbound = None
 
     # -------------------------------------------------------------- negotiator view (E06-10)
     def _tell(self, token: str, instruction: Optional[str] = None) -> dict:
@@ -135,6 +138,8 @@ class ReleaseDesk:
     # -------------------------------------------------------------- submit
     def submit(self, msg: dict, ctx: dict, now: float) -> dict:
         mtype = self.cfg.message_types.get(msg.get("type"))
+        if self.outbound is not None and (mtype is None or not mtype.is_binding):    # F-E18-01
+            return self.outbound.submit(msg, ctx, now)
         if mtype is None:                                            # E06-03
             self.rejected[msg.get("message_id", "?")] = "no_message_type"
             return self._tell("FAIL")

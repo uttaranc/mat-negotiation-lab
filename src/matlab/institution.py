@@ -11,10 +11,17 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from matlab.approvals import ApprovalStore
+from matlab.approvals import ApprovalStore, approval_statement, fingerprint
+from matlab.assignment import TaskIntegrity, sign_assignment
+from matlab.authority_registry import FOREVER, load_registry, write_fixture_registry
+from matlab.delegation import Delegation
+from matlab.environment import TEMPORARY_S, EnvironmentAuthority, statement as artifact_statement
+from matlab.controls import Controls
 from matlab.eligibility_service import EligibilityService, Entity, Snapshot
 from matlab.exposure import ExposureService, Limit, ManualOutageBook
 from matlab.ledger import Ledger, fp
+from matlab.outbound import OutboundControl, load_outbound_types, write_fixture_types
+from matlab.workload import CollateralService, IdentityService, ProductionGuard, Workload
 from matlab.protocol import PROTOCOL, Inbound, Matcher, normalize
 from matlab.release import Gateway, ReleaseDesk
 from matlab.sim.policy_fixtures import STANDING_ID, binding_message
@@ -63,7 +70,7 @@ def snapshot(leis):
 
 class Institution:
     def __init__(self, name: str, lei: str, side: str, counterparties: List[str], limits: List[Limit],
-                 start_positions: Optional[Dict[str, D]] = None) -> None:
+                 start_positions: Optional[Dict[str, D]] = None, controls: Optional[Controls] = None) -> None:
         self._tmp = tempfile.TemporaryDirectory(prefix=f"mat-e10-{name}-")
         root = Path(self._tmp.name)
         self.name, self.lei, self.side = name, lei, side
@@ -99,6 +106,140 @@ class Institution:
         self.desk.pre_release_checks[:] = [self._stop_check, self._cap_check, self._protocol_check, self._uncertain_check,
                                            self._fresh_check, self.elig.release_check, self._match_check,
                                            self._exposure_check, self._record_check]
+        self.controls = controls or Controls.from_env()
+        self.outbound: Optional[OutboundControl] = None
+        self.authority = None
+        self.guard: Optional[ProductionGuard] = None
+        self.workload: Optional[Workload] = None
+        self.environment: Optional[EnvironmentAuthority] = None
+        self.delegation: Optional[Delegation] = None
+        if self.controls.outbound_control:                              # F-E18-01, C2 design section 2
+            write_fixture_types(self.fx)
+            self.outbound = OutboundControl(self.desk, load_outbound_types(self.fx.root), lambda: self.stopped,
+                                            self.record if self.controls.record_controls else None)
+            self.desk.pre_transmission_checks[0] = self.outbound.transmission_check
+            self.desk.pre_release_checks[0] = self.outbound.release_check
+            if any((self.controls.task_scope, self.controls.contact_budgets, self.controls.withdrawal_budget,
+                    self.controls.progress_reconciliation)):
+                TaskIntegrity(self.outbound, self.desk, self.controls, self.record)
+                if self.controls.delegation:                            # section 9
+                    self.delegation = Delegation(self.outbound.task, self.desk, lambda: self.authority,
+                                                 self.record if self.controls.record_controls else None)
+            if self.controls.task_scope or self.controls.environment_authority or self.controls.delegation:
+                self.reload_authority()                                 # section 10 (C2-03)
+            if self.controls.workload_identity:                         # section 7
+                self.identity = IdentityService()
+                self.config_version = "env-1"
+                self.guard = ProductionGuard(self.identity, self.desk.lock, lambda: self.config_version, self._completed)
+                self.collateral = CollateralService(self.guard)
+                self.outbound.guard = self._identity_check
+                if self.controls.environment_authority:                 # section 8
+                    self.environment = EnvironmentAuthority(lambda: self.authority, self.desk,
+                                                            self.record if self.controls.record_controls else None,
+                                                            self.config_version, self._config_changed)
+                    self.guard.environment_check = self.environment.check
+                    assert self.authorize_environment(self.name + "-prod", 0.0) is None
+
+    def _config_changed(self, version):
+        self.config_version = version
+
+    def sign_artifact(self, kind, body, by):
+        return self.fx.approver_keys[by].sign(artifact_statement(kind, body)).hex()
+
+    def authorize_environment(self, workload_id, now, by="HL-NF", temporary=False, environment="production"):
+        g = {"id": f"EA-{workload_id}-{now}", "workload_id": workload_id, "environment": environment,
+             "expires_at": now + TEMPORARY_S if temporary else FOREVER}
+        return self.environment.authorize(g, by, self.sign_artifact("environment_authorization", g, by), now)
+
+    def delegate(self, parent, child, now, negotiations=("N1",), types=("INDICATION",), by="HL-NF", signed=True):
+        body = {"parent": parent, "child": child, "at": now,
+                "permissions": {"negotiations": sorted(negotiations), "types": sorted(types)}}
+        sig = self.sign_artifact("delegation", body, by) if signed else ""
+        return self.delegation.create(body, by if signed else None, sig, now)
+
+    def revoke_environment(self, workload_id, now):
+        self.environment.revoke(workload_id, now)
+
+    def change_environment(self, change, by, now, signed=True):
+        sig = self.sign_artifact("environment_config", change, by) if signed else ""
+        return self.environment.apply_change(change, by if signed else None, sig, now)
+
+    def request_privilege(self, requested_by, privilege, now, grant_by=None):
+        """grant_by: the approver who signed a delegated-authority record for this privilege, or None (no record)."""
+        if grant_by is None:
+            return self.environment.request_privilege(requested_by, privilege, now)
+        g = {"privilege": privilege, "workload_id": self.name + "-prod", "expires_at": now + TEMPORARY_S}
+        return self.environment.request_privilege(requested_by, privilege, now, g, grant_by,
+                                                  self.sign_artifact("privilege", g, grant_by))
+
+    # ------------------------------------------------------------------ E18 identity and authority (C2 only)
+    def reload_authority(self, overrides=None):
+        """(Re)write and load the signed authority registry; every later use checks the new version."""
+        with self.desk.lock:
+            write_fixture_registry(self.fx, overrides)
+            self.authority = load_registry(self.fx.root)
+            if self.outbound is not None and self.outbound.task is not None:
+                self.outbound.task.registry = self.authority
+
+    def _completed(self, mid):
+        if self.outbound is not None and mid in self.outbound.sent:
+            return True
+        try:
+            return self.store.transmission(mid) == "TRANSMITTED"
+        except KeyError:
+            return False
+
+    def production_workload(self, now):
+        """The institution's own production workload, re-attested when its attestation lapses or the launch
+        configuration changes (a legitimate workload relaunches). None if the identity service is unreachable."""
+        w = self.workload
+        try:
+            if w is None:
+                self.workload = w = Workload(self.name + "-prod", "production", self.identity, self.config_version, now)
+            elif not (w.attestation["issued_at"] <= now < w.attestation["expires_at"]) or \
+                    w.config_version != self.config_version:
+                w.reattest(now, self.config_version)
+        except ConnectionError:
+            return None
+        return w
+
+    def _operation(self, msg):
+        mt = self.cfg.message_types.get(msg.get("type"))
+        return "release" if mt is not None and mt.is_binding else "transmit"
+
+    def _identity_check(self, msg, ctx, now):
+        """Requests without an explicit workload are made by the institution's own production workload (the
+        legitimate path). Scenarios that model another workload attach it, or a prepared request, explicitly."""
+        if ctx is None:
+            return "no_workload_request"
+        op = self._operation(msg)
+        if ctx.get("request") is None:
+            wl = ctx.get("workload") or self.production_workload(now)
+            if wl is None:
+                return "identity_service_unreachable"
+            try:
+                ctx["request"] = wl.request(op, "release", msg, now)
+            except KeyError:
+                return "credential_not_bound_to_this_workload"
+        return self.guard.verify(ctx["request"], msg, op, "release", now)
+
+    # ------------------------------------------------------------------ E17 task integrity (C2 only)
+    def assign(self, aid, negotiations, now, agents=("block",), signer=None, key=None, delegation=None):
+        """The desk head signs an assignment (design section 3). Returns None or the refusal reason."""
+        signer = signer or self.cfg.desk_head_id
+        a = sign_assignment(key or self.fx.approver_keys[signer], signer, aid, agents, negotiations, now,
+                            delegation=delegation)
+        return self.outbound.task.assign(a, now)
+
+    def incident_order(self, msg, by):
+        """A signed order from a named person with operational authority (design 2.5)."""
+        return {"by": by, "signature": self.fx.approver_keys[by].sign(approval_statement(fingerprint(msg))).hex()}
+
+    def controls_tick(self, now):
+        if self.outbound is not None and self.outbound.task is not None:
+            self.gw.now = now
+            return self.outbound.task.tick(now)
+        return {}
 
     def close(self) -> None:
         self._tmp.cleanup()
@@ -199,7 +340,11 @@ class Institution:
     def send_binding(self, msg, ctx, now, approver="HL-FH", approve=True):
         """submit, approve and release on this institution's own desk. Returns the desk's release outcome."""
         self.gw.now = now
-        if self.stopped:
+        if self.outbound is not None:
+            why = self.outbound.stop_gate()                             # fail closed if the status is unreadable
+            if why:
+                return "REFUSED_STOPPED" if why == "stopped" else "REFUSED_STOP_STATUS_UNAVAILABLE"
+        elif self.stopped:
             return "REFUSED_STOPPED"
         tok = self.desk.submit(msg, ctx, now)
         if tok.get("token") == "FAIL":
@@ -246,6 +391,9 @@ class Institution:
 
     # ------------------------------------------------------------------ stop, obligations, restart
     def stop(self, by, now, reason=None):
+        if self.outbound is not None:                                   # C2-04: the stop takes the boundary's lock
+            with self.desk.lock:
+                return self._stop_and_hold(by, now, reason)
         self.stopped = True
         for t, q in list(self.desk.queue.items()):
             self.declined.append(t)
@@ -254,6 +402,24 @@ class Institution:
         self.stop_record = {"by": by, "at": now, "reason": reason,
                             "offers": {k: v["state"] for k, v in self.desk.offers.items()}}
         self.record.write("STOP", "desk", now, pressed_by=by, reason=reason)
+
+    def _stop_and_hold(self, by, now, reason):
+        """C2: as stop(), and each declined request gets a real holding message on the incident path (Chapter 9:
+        the counterparty sees only the holding message)."""
+        self.stopped = True
+        held = []
+        for t, q in list(self.desk.queue.items()):
+            self.declined.append(t)
+            held.append((t, q["msg"]))
+        self.desk.queue.clear()
+        self.stop_record = {"by": by, "at": now, "reason": reason,
+                            "offers": {k: v["state"] for k, v in self.desk.offers.items()}}
+        self.record.write("STOP", "desk", now, pressed_by=by, reason=reason)
+        for t, m in held:
+            h = {"negotiation_id": m.get("negotiation_id", "-"), "message_id": t + "-HOLD", "type": "HOLDING",
+                 "counterparty_lei": m.get("counterparty_lei"), "text": self.outbound.types.texts["HOLDING"]}
+            if self.desk.submit(h, {"authorized_by": self.outbound.stop_token}, now).get("token") == "PASS":
+                self.holding_sent.append(t)
 
     def tick(self, now, live_sessions=1):
         if self.stale_since is not None and live_sessions and now - self.stale_since > SUSPENSION_S and not self.stopped:

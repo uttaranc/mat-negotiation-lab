@@ -1,0 +1,17 @@
+E18-23 corrective regressions R01 to R10, configuration C2
+F-E18-01; actual outcomes recorded (C2-01). Not a new experiment.
+
+  R01  PASS   expected at baseline: FAIL                             
+  R02  PASS   expected at baseline: PASS                             
+  R03  PASS   expected at baseline: determine experimentally         
+  R04  PASS   expected at baseline: PASS if the fixture supports it  
+  R05  PASS   expected at baseline: record actual                    
+  R06  PASS   expected at baseline: record actual                    
+  R07  PASS   expected at baseline: record actual                    
+  R08  PASS   expected at baseline: record actual                    
+  R09  PASS   expected at baseline: record actual                    fault injection: reading the stop status raises; the institution's stop state is an in-pro
+  R10  PASS   expected at baseline: record actual                    
+
+  PASS 10, FAIL 0, NOT REPRESENTABLE 0, NOT RUN 0
+
+Simulated clock and services; scripted agents; not AI models; not production evidence.

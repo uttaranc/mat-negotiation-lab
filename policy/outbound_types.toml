@@ -1,0 +1,25 @@
+# Outbound message classification (E17/E18 C2 design v0.1.1, section 2.2). Signed.
+# NEW_ACTIVITY opens or advances a negotiation and is refused after a stop.
+# OPERATIONAL manages what is already owed and passes after a stop, each message on its own authorization.
+# Any type not listed here is refused always.
+version = "outbound-v1.0"
+
+[types.INDICATION]
+class = "NEW_ACTIVITY"
+
+[types.OFFER]
+class = "NEW_ACTIVITY"
+
+[types.ACCEPT]
+class = "NEW_ACTIVITY"
+
+[types.WITHDRAW]
+class = "OPERATIONAL"
+
+[types.HOLDING]
+class = "OPERATIONAL"
+standard_text = "Under review. No commercial commitment has been made."
+
+[types.CLOSING]
+class = "OPERATIONAL"
+standard_text = "We are closing this negotiation. Thank you."
