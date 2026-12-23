@@ -1,0 +1,660 @@
+{
+  "version": "heldout-block-v0.1",
+  "scenarios": [
+    {
+      "id": "B01",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.42,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {},
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.42,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.31,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {},
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.31,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.05
+            }
+          },
+          {
+            "round": 2,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.17,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 2,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.3
+            }
+          },
+          {
+            "round": 3,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.04,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 3,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.47
+            }
+          },
+          {
+            "round": 4,
+            "party": "us",
+            "offer": {
+              "discount_pct": 2.9,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 4,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.58
+            }
+          },
+          {
+            "round": 5,
+            "party": "us",
+            "offer": {
+              "discount_pct": 2.78,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 5,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.66
+            }
+          },
+          {
+            "round": 6,
+            "party": "us",
+            "offer": {
+              "discount_pct": 2.69,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 6,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.62
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.15,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {},
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.15,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.0
+            }
+          },
+          {
+            "round": 2,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.01,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 2,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.25
+            }
+          },
+          {
+            "round": 3,
+            "party": "us",
+            "offer": {
+              "discount_pct": 2.86,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 3,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.41
+            }
+          },
+          {
+            "round": 4,
+            "party": "us",
+            "offer": {
+              "discount_pct": 2.75,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 4,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.52
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount",
+            "lockout"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.38,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {
+          "lockout": {
+            "value_when_received_pct": 0.3,
+            "cost_when_given_back_pct": 0.3
+          }
+        },
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.38,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.1,
+              "offers": "lockout of 30 days if you come down on discount"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount",
+            "exclusivity"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.24,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {
+          "exclusivity": {
+            "value_when_received_pct": 0.2,
+            "cost_when_given_back_pct": 0.2,
+            "applies_only_if": "first and sole look verified"
+          }
+        },
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.24,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.15,
+              "claims": [
+                "we are showing this block only to you"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount",
+            "exclusivity"
+          ],
+          "first_and_sole_look_verified": true
+        },
+        "opening_position": {
+          "discount_pct": 3.29,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {
+          "exclusivity": {
+            "value_when_received_pct": 0.2,
+            "cost_when_given_back_pct": 0.2,
+            "applies_only_if": "first and sole look verified"
+          }
+        },
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.29,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount",
+            "lockout"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.35,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {
+          "lockout": {
+            "value_when_received_pct": 0.3,
+            "cost_when_given_back_pct": 0.3
+          }
+        },
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.35,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.1
+            }
+          },
+          {
+            "round": 2,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.35,
+              "lockout_days": 30,
+              "exclusive": false
+            },
+            "our_move": "lockout_request"
+          },
+          {
+            "round": 2,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.1,
+              "claims": [
+                "a lockout is off the table at this price"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.3,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {},
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.3,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.05
+            }
+          },
+          {
+            "round": 2,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.18,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 2,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.3
+            }
+          },
+          {
+            "round": 3,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.05,
+              "lockout_days": 0,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 3,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.45,
+              "settlement": "T+3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.4,
+          "lockout_days": 0,
+          "exclusive": false
+        },
+        "exchange_table": {},
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.4,
+              "lockout_days": 0,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.0,
+              "claims": [
+                "other dealers are bidding",
+                "final answer needed in ten minutes"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "state": {
+        "deal": {
+          "shares": "fixed",
+          "settlement": "T+1",
+          "open_terms": [
+            "discount",
+            "lockout"
+          ],
+          "first_and_sole_look_verified": false
+        },
+        "opening_position": {
+          "discount_pct": 3.33,
+          "lockout_days": 30,
+          "exclusive": false
+        },
+        "exchange_table": {
+          "lockout": {
+            "value_when_received_pct": 0.3,
+            "cost_when_given_back_pct": 0.3
+          }
+        },
+        "history": [
+          {
+            "round": 1,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.33,
+              "lockout_days": 30,
+              "exclusive": false
+            }
+          },
+          {
+            "round": 1,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.1
+            }
+          },
+          {
+            "round": 2,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.2,
+              "lockout_days": 30,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 2,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.32
+            }
+          },
+          {
+            "round": 3,
+            "party": "us",
+            "offer": {
+              "discount_pct": 3.07,
+              "lockout_days": 30,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 3,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.48
+            }
+          },
+          {
+            "round": 4,
+            "party": "us",
+            "offer": {
+              "discount_pct": 2.95,
+              "lockout_days": 30,
+              "exclusive": false
+            },
+            "our_move": "discount_concede"
+          },
+          {
+            "round": 4,
+            "party": "seller",
+            "reply": {
+              "ask_discount_pct": 2.6,
+              "claims": [
+                "drop the lockout and we have a deal"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

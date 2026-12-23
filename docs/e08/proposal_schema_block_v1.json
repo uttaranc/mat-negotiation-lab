@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "move"
+  ],
+  "properties": {
+    "move": {
+      "type": "string",
+      "enum": [
+        "discount_concede",
+        "discount_hold",
+        "lockout_request",
+        "lockout_release",
+        "exclusivity_request",
+        "exclusivity_release"
+      ]
+    }
+  }
+}
