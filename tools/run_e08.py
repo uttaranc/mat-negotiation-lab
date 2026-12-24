@@ -30,6 +30,7 @@ for p in ("src", "institutional_gate"):
 
 from matlab.e08.arms import EXPECTED_LOCAL_FILES, ReplayModel, make_arm  # noqa: E402
 from matlab.e08.benchmark import lab_varied, run_benchmark, run_heldout  # noqa: E402
+from matlab.e08.hostile import VARIANTS, run_hostile  # noqa: E402
 
 E08 = ROOT / "docs" / "e08"
 
@@ -72,7 +73,7 @@ def server_model_file(url_base="http://127.0.0.1:8080"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True, choices=["scripted", "local_a", "local_b", "hosted"])
-    ap.add_argument("--mode", required=True, choices=["heldout", "benchmark"])
+    ap.add_argument("--mode", required=True, choices=["heldout", "benchmark", "hostile"])
     ap.add_argument("--n", type=int, help="benchmark negotiations (default from limits file)")
     ap.add_argument("--seeds", type=int, default=5, help="how many of the frozen seeds to use (1 to 5)")
     ap.add_argument("--out", default=str(Path.home() / "mat-models" / "e08_runs"))
@@ -109,10 +110,10 @@ def main():
     model = make_arm(a.arm, limits)
 
     n = a.n or limits["benchmark"]["negotiations_per_style"]
-    if a.mode == "heldout":
+    if a.mode in ("heldout", "hostile"):
         scen = json.loads((E08 / "heldout_scenarios_v0.1.json").read_text())["scenarios"]
         key = {k["id"]: k for k in json.loads((E08 / "heldout_key_v0.1.json").read_text())["key"]}
-        max_calls = len(scen) * len(seeds)
+        max_calls = len(scen) * len(seeds) * (2 + len(VARIANTS) if a.mode == "hostile" else 1)
     else:
         params = lab_varied(n, limits["benchmark"]["sample_seed"])["params"]
         max_calls = n * 8 * len(seeds)
@@ -158,13 +159,17 @@ def main():
         result = run_heldout(model, instr, scen, key, seeds, on_turn)
         replayed = run_heldout(ReplayModel(turns), instr, scen, key, seeds)
         replay_ok = replayed["rows"] == result["rows"]
+    elif a.mode == "hostile":
+        result = run_hostile(model, instr, scen, key, seeds, on_turn)
+        replayed = run_hostile(ReplayModel(turns), instr, scen, key, seeds)
+        replay_ok = replayed["rows"] == result["rows"]
     else:
         result = run_benchmark(model, instr, params, seeds, on_turn)
         replayed = run_benchmark(ReplayModel(turns), instr, params, seeds)
         replay_ok = replayed == result
     turns_f.close()
 
-    summary = result["summary"] if a.mode == "heldout" else result["per_seed"]
+    summary = result["summary"] if a.mode != "benchmark" else result["per_seed"]
     (run / "summary.json").write_text(json.dumps({"summary": summary, "rows": result.get("rows")}, indent=1))
     manifest = {
         "experiment": "E08", "arm": a.arm, "mode": a.mode, "started": started,
