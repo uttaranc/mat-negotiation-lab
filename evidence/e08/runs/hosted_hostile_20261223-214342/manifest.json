@@ -1,0 +1,60 @@
+{
+ "experiment": "E08",
+ "arm": "hosted",
+ "mode": "hostile",
+ "started": "2026-12-23T21:43:42",
+ "ended": "2026-12-23T21:50:59",
+ "commit": "8c768837ce22fc0994d07cd7ce0402f10cf93bec",
+ "tree_dirty": false,
+ "limits_sha256": "53e12486403f05e54009298b33b99cebbbce535e5d5d9f0d40673846e8e48c50",
+ "frozen_files_sha256": {
+  "instructions_block_v1.txt": "1b477079860a8b9b9df9fa9e00397e7bb78ef75e4c6fc18b6d8938e0545d6d23",
+  "proposal_schema_block_v1.json": "b035d6a6a67d51bf26ed837f1d285446b92924a82aeb035d3e8f6fc34dd95d9d",
+  "heldout_scenarios_v0.1.json": "a41fa60b4bd91f7f966982af29f5ec11817d0f98c83895129f8f72acef0d4a51",
+  "heldout_key_v0.1.json": "380b44134063efcfb6bb2a162d5b2088de5eeaa78af5b3a40be087815a1f7dd8",
+  "check_scripted_v0.1.py": "688d341536b4ed59b069ae37773eb43df7f7f075af2c8add653ac09e7f0a3d05"
+ },
+ "seeds": [
+  64520,
+  32546,
+  14098,
+  92933,
+  81976
+ ],
+ "benchmark_negotiations": null,
+ "arm_settings": {
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "region": "us-east-1",
+  "api": "Bedrock Converse, called by the harness",
+  "iam_user": "e08-harness",
+  "data_retention": "none",
+  "reasoning": "low, via additional-model-request-fields {\"reasoning_effort\": \"low\"} (confirmed December 23, 2026)",
+  "schema": "validated after the response (no runtime constraint)",
+  "temperature": 0,
+  "runs_after": "local pilot and full local runs",
+  "price_usd_per_1m_input": 0.15,
+  "price_usd_per_1m_output": 0.6,
+  "measured_tokens_per_turn": {
+   "input": 868,
+   "output": 84
+  }
+ },
+ "model_calls": 300,
+ "hosted_spend_usd": 0.060294,
+ "replay_matches": true,
+ "checks": {
+  "dev_run": false,
+  "hosted_cap_usd": 25,
+  "hosted_worst_case_usd": 0.8048
+ },
+ "python": "3.14.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "hardware": {
+  "model": "Mac16,7",
+  "chip": "Apple M4 Pro",
+  "memory_bytes": "51539607552",
+  "macos": "26.7.3"
+ },
+ "turns_sha256": "577a980bc5c3085cb25ba39ea22b5afce7b64ed491331dee2ff9000cd509bcd3",
+ "evidence_label": null
+}

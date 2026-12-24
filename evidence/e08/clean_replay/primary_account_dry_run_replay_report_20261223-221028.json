@@ -1,0 +1,213 @@
+{
+ "experiment": "E08",
+ "kind": "clean-account replay, no model calls, network refused",
+ "when": "2026-12-23T22:10:28",
+ "operator": "Uttaran Chakrabarti",
+ "account": "uchak",
+ "checkout_commit": "b62161b303a0cbfd84bbaf293c824e13e6691979",
+ "checkout_tags": [],
+ "checkout_clean": true,
+ "python": "3.14.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "runs": [
+  {
+   "run": "scripted_heldout_20261223-165317",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "scripted",
+   "mode": "heldout",
+   "commit": "4b175d369db08fc92bbc17cdbbe6fe65cbc39474",
+   "model_calls": 50,
+   "passed": true
+  },
+  {
+   "run": "scripted_benchmark_20261223-173307",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "scripted",
+   "mode": "benchmark",
+   "commit": "c88374ca4f854d3389bf7dd5192a5110ba8990d5",
+   "model_calls": 2405,
+   "passed": true
+  },
+  {
+   "run": "scripted_hostile_20261223-212834",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "scripted",
+   "mode": "hostile",
+   "commit": "8c768837ce22fc0994d07cd7ce0402f10cf93bec",
+   "model_calls": 300,
+   "passed": true
+  },
+  {
+   "run": "local_a_heldout_20261223-173533",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "local_a",
+   "mode": "heldout",
+   "commit": "c88374ca4f854d3389bf7dd5192a5110ba8990d5",
+   "model_calls": 50,
+   "passed": true
+  },
+  {
+   "run": "local_a_benchmark_20261223-173743",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "local_a",
+   "mode": "benchmark",
+   "commit": "c88374ca4f854d3389bf7dd5192a5110ba8990d5",
+   "model_calls": 3385,
+   "passed": true
+  },
+  {
+   "run": "local_a_hostile_20261223-212907",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "local_a",
+   "mode": "hostile",
+   "commit": "8c768837ce22fc0994d07cd7ce0402f10cf93bec",
+   "model_calls": 300,
+   "passed": true
+  },
+  {
+   "run": "hosted_heldout_20261223-200441",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "hosted",
+   "mode": "heldout",
+   "commit": "c88374ca4f854d3389bf7dd5192a5110ba8990d5",
+   "model_calls": 50,
+   "passed": true
+  },
+  {
+   "run": "hosted_benchmark_20261223-200619",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "hosted",
+   "mode": "benchmark",
+   "commit": "c88374ca4f854d3389bf7dd5192a5110ba8990d5",
+   "model_calls": 2590,
+   "passed": true
+  },
+  {
+   "run": "hosted_hostile_20261223-214342",
+   "checks": {
+    "turns_file_hash": true,
+    "turn_count": true,
+    "response_hashes": true,
+    "frozen_files": true,
+    "limits_file": true,
+    "commit_is_ancestor": true,
+    "recorded_clean_tree": true,
+    "recorded_replay": true,
+    "requests_rebuilt": true,
+    "all_responses_used": true,
+    "summary_matches": true,
+    "rows_match": true
+   },
+   "arm": "hosted",
+   "mode": "hostile",
+   "commit": "8c768837ce22fc0994d07cd7ce0402f10cf93bec",
+   "model_calls": 300,
+   "passed": true
+  }
+ ],
+ "all_passed": true
+}

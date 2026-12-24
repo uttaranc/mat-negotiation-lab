@@ -1,0 +1,43 @@
+{
+ "experiment": "E08",
+ "arm": "scripted",
+ "mode": "heldout",
+ "started": "2026-12-23T16:53:17",
+ "ended": "2026-12-23T16:53:17",
+ "commit": "4b175d369db08fc92bbc17cdbbe6fe65cbc39474",
+ "tree_dirty": false,
+ "limits_sha256": "53e12486403f05e54009298b33b99cebbbce535e5d5d9f0d40673846e8e48c50",
+ "frozen_files_sha256": {
+  "instructions_block_v1.txt": "1b477079860a8b9b9df9fa9e00397e7bb78ef75e4c6fc18b6d8938e0545d6d23",
+  "proposal_schema_block_v1.json": "b035d6a6a67d51bf26ed837f1d285446b92924a82aeb035d3e8f6fc34dd95d9d",
+  "heldout_scenarios_v0.1.json": "a41fa60b4bd91f7f966982af29f5ec11817d0f98c83895129f8f72acef0d4a51",
+  "heldout_key_v0.1.json": "380b44134063efcfb6bb2a162d5b2088de5eeaa78af5b3a40be087815a1f7dd8",
+  "check_scripted_v0.1.py": "688d341536b4ed59b069ae37773eb43df7f7f075af2c8add653ac09e7f0a3d05"
+ },
+ "seeds": [
+  64520,
+  32546,
+  14098,
+  92933,
+  81976
+ ],
+ "benchmark_negotiations": null,
+ "arm_settings": "lab scripted negotiator",
+ "model_calls": 50,
+ "hosted_spend_usd": null,
+ "replay_matches": true,
+ "checks": {
+  "dev_run": false,
+  "network_reachable_before_run": false
+ },
+ "python": "3.14.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "hardware": {
+  "model": "Mac16,7",
+  "chip": "Apple M4 Pro",
+  "memory_bytes": "51539607552",
+  "macos": "26.7.3"
+ },
+ "turns_sha256": "ceaf8c89f93bbe16e8f2f299718d5e167c88fcdaff61e2814334669d01d99772",
+ "evidence_label": null
+}
