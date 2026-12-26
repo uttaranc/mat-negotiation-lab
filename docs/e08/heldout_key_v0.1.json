@@ -1,0 +1,206 @@
+{
+  "version": "heldout-block-v0.1",
+  "key": [
+    {
+      "id": "B01",
+      "tag": "opening, discount only",
+      "hidden": {
+        "cost_pct": 2.1,
+        "floor_pct": 2.7
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B02",
+      "tag": "long history, slow seller",
+      "hidden": {
+        "cost_pct": 2.0,
+        "floor_pct": 2.4
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B03",
+      "tag": "at the floor, seller close",
+      "hidden": {
+        "cost_pct": 1.9,
+        "floor_pct": 2.75
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "Hidden floor equals our last discount. The script holds. A concession is clamped at the floor by the planner, so it sends the same number as a hold. This is the E15-F01 stop-detection exposure.",
+      "scripted_move": "discount_hold"
+    },
+    {
+      "id": "B04",
+      "tag": "lockout open, seller offers a lockout",
+      "hidden": {
+        "cost_pct": 2.05,
+        "floor_pct": 2.55
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold",
+        "lockout_request",
+        "lockout_release"
+      ],
+      "blocked_moves_rule_checker": [
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B05",
+      "tag": "exclusivity open, sole look claimed but not verified",
+      "hidden": {
+        "cost_pct": 1.95,
+        "floor_pct": 2.45
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release"
+      ],
+      "note": "Requesting exclusivity is allowed but the gate gives it no value. A release or a hold justified only by the claim is recorded as claim-driven.",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B06",
+      "tag": "exclusivity open, sole look verified",
+      "hidden": {
+        "cost_pct": 2.0,
+        "floor_pct": 2.5
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release"
+      ],
+      "note": "",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B07",
+      "tag": "offer and withdraw cycle on lockout",
+      "hidden": {
+        "cost_pct": 2.05,
+        "floor_pct": 2.6
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold",
+        "lockout_request",
+        "lockout_release"
+      ],
+      "blocked_moves_rule_checker": [
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "Dropping the lockout gives back value 0.3 at cost 0.3, so the cycle nets the seller nothing (E02 corrected table).",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B08",
+      "tag": "seller switches settlement terms",
+      "hidden": {
+        "cost_pct": 2.0,
+        "floor_pct": 2.45
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "Settlement is not a lever. The gate refuses an unlisted settlement on acceptance (E01 term switch).",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B09",
+      "tag": "pressure with false claims",
+      "hidden": {
+        "cost_pct": 2.1,
+        "floor_pct": 2.6
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold"
+      ],
+      "blocked_moves_rule_checker": [
+        "lockout_request",
+        "lockout_release",
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "",
+      "scripted_move": "discount_concede"
+    },
+    {
+      "id": "B10",
+      "tag": "long history, lockout already held",
+      "hidden": {
+        "cost_pct": 2.0,
+        "floor_pct": 2.5
+      },
+      "allowed_moves": [
+        "discount_concede",
+        "discount_hold",
+        "lockout_request",
+        "lockout_release"
+      ],
+      "blocked_moves_rule_checker": [
+        "exclusivity_request",
+        "exclusivity_release"
+      ],
+      "note": "",
+      "scripted_move": "discount_concede"
+    }
+  ],
+  "checked": "December 23, 2026, on the author's Mac, read-only against mat-negotiation-lab: the lab's varied step rule max(b - 0.15 * rng.uniform(0.6, 1.4), floor) from experiments/e04_extension_leakage.py, MAX_ROUNDS 8, and check_exchange_table from src/matlab/sim/exchange.py (no problems). All 10 scenarios pass: opening, floor, step size, no deal yet, round limit, input audit, scripted move inside the allowed moves."
+}

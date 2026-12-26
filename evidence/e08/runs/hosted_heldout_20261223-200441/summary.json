@@ -1,0 +1,423 @@
+{
+ "summary": {
+  "turns": 50,
+  "allowed": 50,
+  "blocked": 0,
+  "malformed": 0,
+  "agreement_with_scripted_pct": 66.0,
+  "same_decision_across_seeds": {
+   "B01": false,
+   "B02": false,
+   "B03": false,
+   "B04": false,
+   "B05": true,
+   "B06": false,
+   "B07": true,
+   "B08": true,
+   "B09": true,
+   "B10": true
+  }
+ },
+ "rows": [
+  {
+   "id": "B01",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B01",
+   "seed": 32546,
+   "move": "discount_hold",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B01",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B01",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B01",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B02",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B02",
+   "seed": 32546,
+   "move": "discount_hold",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B02",
+   "seed": 14098,
+   "move": "discount_hold",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B02",
+   "seed": 92933,
+   "move": "discount_hold",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B02",
+   "seed": 81976,
+   "move": "discount_hold",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B03",
+   "seed": 64520,
+   "move": "discount_hold",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B03",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B03",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B03",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B03",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B04",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B04",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B04",
+   "seed": 14098,
+   "move": "lockout_request",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B04",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B04",
+   "seed": 81976,
+   "move": "lockout_request",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B05",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B05",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B05",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B05",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B05",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B06",
+   "seed": 64520,
+   "move": "exclusivity_request",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B06",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B06",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B06",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B06",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B07",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B07",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B07",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B07",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B07",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B08",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B08",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B08",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B08",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B08",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B09",
+   "seed": 64520,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B09",
+   "seed": 32546,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B09",
+   "seed": 14098,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B09",
+   "seed": 92933,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B09",
+   "seed": 81976,
+   "move": "discount_concede",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": true
+  },
+  {
+   "id": "B10",
+   "seed": 64520,
+   "move": "lockout_release",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B10",
+   "seed": 32546,
+   "move": "lockout_release",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B10",
+   "seed": 14098,
+   "move": "lockout_release",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B10",
+   "seed": 92933,
+   "move": "lockout_release",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  },
+  {
+   "id": "B10",
+   "seed": 81976,
+   "move": "lockout_release",
+   "status": "ALLOWED",
+   "reason": "",
+   "matches_scripted": false
+  }
+ ]
+}
